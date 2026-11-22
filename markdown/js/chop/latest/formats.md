@@ -32,6 +32,21 @@ AVIF costs more CPU to encode than WebP. `CHOP_AUTO_FORMATS` (chop 0.2.0 or late
 
 See [Set quality and strip metadata](quality-and-metadata.md).
 
+### Serve the smallest format
+
+chop 0.4.0 compares what the client accepts. A browser that lists AVIF and WebP can get AVIF, WebP or the original format, and `auto` serves whichever is smallest. The `Chop-Candidates` header lists the sizes that were compared, in order of preference:
+
+```text
+HTTP/1.1 200 OK
+content-type: image/avif
+content-length: 4342
+chop-candidates: avif=4342,webp=10654,jpeg=12071
+```
+
+The first request for a variant encodes each format that its client accepts and keeps the sizes. Later requests encode only the smallest, or nothing with a [cache](caching.md#cache-in-chop). The sizes are kept in memory, in a directory or in S3 (`--index`), so the same URL keeps getting the same format, which the one year `Cache-Control` needs. A client that accepts only WebP is compared on WebP and the original format, and never causes an AVIF encode.
+
+The first request is slower, because it encodes up to three formats. By default, a format later in the order of `autoFormats` replaces an earlier one only when it is more than 5% smaller, so near-ties keep the better-supported format. Set `CHOP_AUTO_TOLERANCE` to another percent to change that, or to `0` to always take the smallest. To go back to the order of `autoFormats` without comparing, set `CHOP_AUTO_SELECT=preference`.
+
 ### Serve transparent PNGs and animated GIFs
 
 See [Serve transparent and animated images](animated-and-transparent.md).
@@ -40,17 +55,19 @@ See [Serve transparent and animated images](animated-and-transparent.md).
 
 ### How `auto` chooses
 
-For a still image, `auto` chooses among the formats of `autoFormats` (`avif,webp` by default). It picks AVIF if it's listed and the output is lossy, or WebP if it's listed and the output fits the 16383 pixel limit of WebP, and otherwise the fallback format. The fallback is GIF for a GIF source, PNG for lossless or transparent output, and JPEG otherwise.
+For a still image, the candidates are the formats of `autoFormats` (`avif,webp` by default) that the client accepts, then the fallback format. AVIF is a candidate if it's listed and the output is lossy, and WebP if it's listed and the output fits the 16383 pixel limit of WebP. The fallback is GIF for a GIF source, PNG for lossless or transparent output, and JPEG otherwise.
 
-When the client lists both, the format with the highest `q` is used, and the earlier format of `autoFormats` wins a tie. Browsers send no `q` for image types, so they get the first format of `autoFormats` that they accept, and a header like `image/avif;q=0.5,image/webp` gives WebP.
+The candidates are ordered by the `q` of the client, and the earlier format of `autoFormats` comes first for equal values. Browsers send no `q` for image types, so the order is the order of `autoFormats`, and a header like `image/avif;q=0.5,image/webp` puts WebP first. With `autoSelect=preference` the first candidate is served. With the default, `smallest`, every candidate is encoded once, and the smallest is served. A later candidate has to be smaller by more than `autoTolerance` percent (5 by default) to replace an earlier one, so equal sizes go to the earlier format.
 
 The header is parsed per RFC 9110, ignoring whitespace and case, and a type with `q=0` is not accepted. Entries with an invalid `q` are ignored, and a listed type counts only if every entry of it has `q` above 0. `image/*` and `*/*` never make AVIF or WebP acceptable. Only a listed `image/avif` or `image/webp` does, so clients that don't list them get a format that they can display.
 
+The table shows what the candidates are, and with `autoSelect=preference` the first one is served. With the default, `smallest`, the smallest of the candidates is served, so a PNG that compresses better than its lossless WebP stays a PNG.
+
 | Source | `Accept` lists `image/avif` and `image/webp` | `Accept` lists `image/webp` | No `Accept`, or `image/*` |
 | --- | --- | --- | --- |
-| JPEG, lossy WebP, AVIF | AVIF | WebP | JPEG (PNG with transparency) |
-| PNG, lossless WebP | Lossless WebP | Lossless WebP | PNG |
-| GIF | Lossless WebP | Lossless WebP | GIF |
-| Animated GIF or WebP | Animated WebP | Animated WebP | GIF |
+| JPEG, lossy WebP, AVIF | AVIF, WebP, JPEG | WebP, JPEG | JPEG (PNG with transparency) |
+| PNG, lossless WebP | Lossless WebP, PNG | Lossless WebP, PNG | PNG |
+| GIF | Lossless WebP, GIF | Lossless WebP, GIF | GIF |
+| Animated GIF or WebP | Animated WebP, GIF | Animated WebP, GIF | GIF |
 
 Every successful response has `Vary: Accept`, also when it ends up in the source format. JPEG, PNG, GIF, WebP and AVIF are read. Other content is a `415`, and an unreadable or corrupt file is a `422`. The encoders use the sharp defaults, except for progressive JPEG, WebP `effort` 4 and PNG `compressionLevel` 9.

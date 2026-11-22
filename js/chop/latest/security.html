@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/security.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/security.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/security.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/security.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -193,7 +194,7 @@ chop listening on http://0.0.0.0:8080, serving /home/me/uploads</code></pre>
 <h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference">Reference</a></h2>
 <h3 id="remote-originals-in-practice" tabindex="-1"><a class="header-anchor" href="#remote-originals-in-practice">Remote originals in practice</a></h3>
 <ul>
-<li>chop doesn't cache originals. The proxy caches the output, and a request that isn't cached downloads the original again.</li>
+<li>chop doesn't cache originals. For an origin that sends an <code>ETag</code> or <code>Last-Modified</code>, a request for a known URL asks the origin if it changed, and downloads the original only when chop has to encode it. Otherwise it downloads the original again.</li>
 <li>An original that changes at the same URL stays stale until the cached outputs expire or are purged. Use new URLs for new versions, as WordPress uploads do, or a short <code>CHOP_MAX_AGE</code>. chop ignores the upstream <code>Cache-Control</code>, <code>ETag</code> and <code>Last-Modified</code>.</li>
 <li>A <code>502</code> and a <code>504</code> have <code>Cache-Control: no-store</code>, and the proxy must not cache them. The <a href="nginx-cache.html">nginx recipe</a> caches only <code>200</code>.</li>
 <li>Redirects aren't followed. An origin that redirects, such as a CDN that moves an object or adds a trailing slash, needs the final URL in <code>CHOP_ORIGIN</code>.</li>

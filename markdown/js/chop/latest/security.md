@@ -44,7 +44,7 @@ Prefer the configured origin. You fix the host, so a client can only choose a pa
 
 ### Remote originals in practice
 
-- chop doesn't cache originals. The proxy caches the output, and a request that isn't cached downloads the original again.
+- chop doesn't cache originals. For an origin that sends an `ETag` or `Last-Modified`, a request for a known URL asks the origin if it changed, and downloads the original only when chop has to encode it. Otherwise it downloads the original again.
 - An original that changes at the same URL stays stale until the cached outputs expire or are purged. Use new URLs for new versions, as WordPress uploads do, or a short `CHOP_MAX_AGE`. chop ignores the upstream `Cache-Control`, `ETag` and `Last-Modified`.
 - A `502` and a `504` have `Cache-Control: no-store`, and the proxy must not cache them. The [nginx recipe](nginx-cache.md) caches only `200`.
 - Redirects aren't followed. An origin that redirects, such as a CDN that moves an object or adds a trailing slash, needs the final URL in `CHOP_ORIGIN`.

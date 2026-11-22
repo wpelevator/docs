@@ -104,6 +104,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/index.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/index.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/index.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/index.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -175,7 +176,9 @@
 <ul>
 <li>Resizing, cropping and padding from query arguments such as <code>w</code>, <code>resize</code> and <code>lb</code>, or from Cloudflare-style <code>/cdn-cgi/image/</code> URLs. See <a href="resize-and-crop.html">Resize, crop and pad images</a> and <a href="from-cloudflare.html">Migrate from Cloudflare Image Resizing</a>.</li>
 <li>AVIF or WebP when the client lists them in <code>Accept</code>, with <code>Vary: Accept</code>, a strong <code>ETag</code> and a one year <code>Cache-Control</code>. See <a href="formats.html">Serve AVIF and WebP</a>.</li>
-<li>Read-only access. chop never writes to the data directory or any other directory, and with a data directory, the default, it makes no network requests.</li>
+<li>The smallest of AVIF, WebP and the original format for <code>format=auto</code>, found by encoding each once and remembering the sizes, with the sizes in the <code>Chop-Candidates</code> header.</li>
+<li>An optional <a href="caching.html#cache-in-chop">cache in chop</a>, in a directory or an S3 bucket, that serves a variant without encoding it again, with <code>chop cache purge</code> and <code>chop cache prune</code> and an opt-in <code>PURGE</code> request to clean it.</li>
+<li>Read-only access. chop never writes to the data directory, and without a cache or index directory it writes nothing. With a data directory, the default, and no S3 cache or index, it makes no network requests.</li>
 <li>Opt-in remote originals with <a href="security.html">safeguards</a>: no redirects, checked addresses, a size cap and timeouts.</li>
 <li>A command line server and a <a href="library.html">library</a> with a request handler that doesn't depend on an HTTP framework. sharp is the only runtime dependency.</li>
 </ul>

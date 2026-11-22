@@ -12,6 +12,7 @@ etag: "<etag>"
 cache-control: public, max-age=31536000
 vary: Accept
 chop-status: transformed
+chop-candidates: <sizes>
 x-content-type-options: nosniff
 chop-bytes-saved: 516645
 ```
@@ -45,6 +46,8 @@ Invalid path.
 A success is `200` with the `Content-Type` of the output, `Content-Length`, `Cache-Control: public, max-age=<maxAge>`, `Vary: Accept`, `X-Content-Type-Options: nosniff` and a strong `ETag` based on a SHA-256 of the image bytes and the Chop header values. An `If-None-Match` that matches the `ETag` (weak comparison, lists and `*`) gets `304` with the same `ETag`, `Cache-Control` and `Vary` and no body. A `HEAD` response has the headers of the `GET` response, including `Content-Length`, and no body.
 
 - `Chop-Status` is `transformed` when Chop serves the encoded image, even if it is larger than the original. It is `passthrough` when Chop serves the original bytes. The header appears on image responses, including `HEAD` and `304`, and its value contains no Chop version.
+- `Chop-Candidates` lists the size in bytes of each format that was compared, in order of preference, like `avif=4342,webp=10654,jpeg=12071`. With `CHOP_AUTO_SELECT=preference` or an explicit `format`, it lists only the format that was served. It is for debugging, it isn't part of the `ETag`, and it appears on image responses, including `304`. Added in 0.4.0.
+- `Chop-Cache` is `hit` when the image came from the [cache of chop](caching.md#cache-in-chop) and `miss` when it was encoded for this request. It appears only when a cache is set, and on a `304` it says whether the choice was known. Added in 0.4.0.
 - `Chop-Bytes-Saved` is the original size minus the output size, in bytes. It appears on `200` image responses only when the output is smaller. If your client reads `X-Bytes-Saved`, [update the client and check your caches](caching.md#upgrade-from-x-bytes-saved).
 
 Errors are plain text with a short message that doesn't reveal file system paths, `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
@@ -55,7 +58,8 @@ Errors are plain text with a short message that doesn't reveal file system paths
 | --- | --- | --- |
 | `400` | `Invalid "w" argument: expected a whole number.`, `Invalid path.` | Invalid request: an unsafe path, a malformed argument, a size over `maxOutputDimension` or a width that isn't in `allowedWidths`. |
 | `404` | `Not found.` | Not found: a missing file, a directory, or a path that resolves outside the data directory, which all look the same. For a remote origin also an upstream `404`, `410`, `401`, `403` or `407`, a URL source that isn't allowed and a destination at a blocked address. |
-| `405` | `Method not allowed.` | A method other than `GET` and `HEAD`, with `Allow: GET, HEAD`. |
+| `401` | `Unauthorized.` | A `PURGE` or `DELETE` request without the bearer token of `purgeToken`, with `WWW-Authenticate: Bearer`. |
+| `405` | `Method not allowed.` | A method other than `GET` and `HEAD`, with `Allow: GET, HEAD`. With `purgeToken` set, `PURGE` and `DELETE` are allowed and listed in `Allow`. |
 | `413` | `The original image is too large.` | The original is over `maxInputBytes`, which is checked before the file is read. |
 | `415` | `This file is not a supported image.` | The file is not a JPEG, PNG, GIF, WebP or AVIF image. |
 | `422` | `The image can not be processed.`, `The image can not be read.` | The image is corrupt, or has more than `maxInputPixels` pixels. |

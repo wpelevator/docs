@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/library.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/library.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/library.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/library.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -196,7 +197,7 @@
 <tbody>
 <tr>
 <td><code>createHandler( settings? )</code></td>
-<td>Returns <code>( request ) =&gt; Promise&lt; Response &gt;</code>. The request is <code>{ method, url, headers }</code>, where <code>url</code> is the path and query string and <code>headers</code> is a plain object with lower-case names. The response is <code>{ status, headers, body }</code> with a <code>Buffer</code> body. It doesn't depend on <code>node:http</code>, never throws for a request (errors become responses) and takes optional callbacks, because the library never logs: <code>onError( error )</code> for unexpected errors, <code>onWarning( message )</code> for each risky setting (like <code>allowedHosts: [ '*' ]</code>) when the handler is created, and <code>onOriginError( error )</code> for a refused or failed origin, where <code>error.detail</code> says why and has no credentials. Pass the settings that you want to change, such as <code>{ origin: 'https://uploads.example.com' }</code>. Don't pass the result of <code>createConfig()</code> together with an <code>origin</code>, because <code>createConfig()</code> fills in the default <code>dataDir</code>, and a data directory together with an origin is an invalid setting.</td>
+<td>Returns <code>( request ) =&gt; Promise&lt; Response &gt;</code>, which also has <code>flush()</code>, a promise for the writes to the cache and the index that follow responses, so call it before a graceful shutdown or in a test that reads the cache. <code>cache</code> and <code>index</code> can be a directory, an <code>s3://</code> location or your own store, an object with <code>get( key )</code>, <code>put( key, body )</code>, <code>list( prefix )</code> and <code>delete( key )</code>, which <code>createDiskStore( dir, { maxBytes } )</code> and <code>createS3Store( location, settings )</code> also make. The request is <code>{ method, url, headers }</code>, where <code>url</code> is the path and query string and <code>headers</code> is a plain object with lower-case names. The response is <code>{ status, headers, body }</code> with a <code>Buffer</code> body. It doesn't depend on <code>node:http</code>, never throws for a request (errors become responses) and takes optional callbacks, because the library never logs: <code>onError( error )</code> for unexpected errors, <code>onWarning( message )</code> for each risky setting (like <code>allowedHosts: [ '*' ]</code>) when the handler is created, and <code>onOriginError( error )</code> for a refused or failed origin, where <code>error.detail</code> says why and has no credentials. Pass the settings that you want to change, such as <code>{ origin: 'https://uploads.example.com' }</code>. Don't pass the result of <code>createConfig()</code> together with an <code>origin</code>, because <code>createConfig()</code> fills in the default <code>dataDir</code>, and a data directory together with an origin is an invalid setting.</td>
 </tr>
 <tr>
 <td><code>createConfig( overrides? )</code>, <code>configWarnings( settings )</code></td>
@@ -223,8 +224,8 @@
 <td>The building blocks of the safeguards, for code that wants to apply the same checks.</td>
 </tr>
 <tr>
-<td><code>DEFAULT_SETTINGS</code>, <code>INPUT_FORMATS</code>, <code>AUTO_FORMATS</code></td>
-<td>The default settings, the readable input formats and the formats that <code>auto</code> can negotiate.</td>
+<td><code>DEFAULT_SETTINGS</code>, <code>INPUT_FORMATS</code>, <code>AUTO_FORMATS</code>, <code>AUTO_SELECTS</code></td>
+<td>The default settings, the readable input formats, the formats that <code>auto</code> can negotiate and the values of <code>autoSelect</code>.</td>
 </tr>
 <tr>
 <td><code>parseAccept( header )</code>, <code>acceptsType( header, type )</code></td>
@@ -270,6 +271,10 @@
 <tr>
 <td><code>ERR_METHOD_NOT_ALLOWED</code></td>
 <td>405</td>
+</tr>
+<tr>
+<td><code>ERR_UNAUTHORIZED</code></td>
+<td>401</td>
 </tr>
 <tr>
 <td><code>ERR_INPUT_TOO_LARGE</code></td>

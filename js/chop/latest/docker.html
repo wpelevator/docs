@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/docker.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/docker.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/docker.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/index.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -236,7 +237,7 @@
 <h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference">Reference</a></h2>
 <ul>
 <li>The process runs as the unprivileged <code>node</code> user (UID 1000), which only needs read access to the files in <code>/data</code>. Use <code>--user</code> for another UID that can read them.</li>
-<li>chop never writes to disk, so the container runs with <code>--read-only</code> and <code>--cap-drop ALL</code>, and doesn't need a writable <code>/tmp</code>.</li>
+<li>chop never writes to disk unless you set <code>CHOP_CACHE</code> or <code>CHOP_INDEX</code> to a directory, so the container runs with <code>--read-only</code> and <code>--cap-drop ALL</code>, and doesn't need a writable <code>/tmp</code>. For a cache, mount a volume at <code>/cache</code>, which the <code>node</code> user of the image owns, such as <code>-v chop-cache:/cache -e CHOP_CACHE=/cache</code>, or use an <code>s3://</code> location, which needs no volume.</li>
 <li><code>chop</code> is the entrypoint, so it is PID 1 and receives <code>SIGTERM</code> from <code>docker stop</code>, stops accepting connections, finishes running requests and exits with <code>0</code>.</li>
 <li>The image is based on <code>node:24-trixie-slim</code>. Building and releasing the image are described in the <a href="https://github.com/wpelevator/basement/tree/main/packages/docker/chop">chop Docker README</a>.</li>
 </ul>

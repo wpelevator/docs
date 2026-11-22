@@ -63,6 +63,22 @@ See [Serve AVIF and WebP](formats.md) and [Set quality and strip metadata](quali
 | `allowedInputFormats` | `CHOP_ALLOWED_INPUT_FORMATS` (comma separated) | `jpeg,png,gif,webp,avif` | The formats of the originals that are processed (`jpeg` or `jpg`, `png`, `gif`, `webp`, `avif`). Others are a `415`. An empty list or an unknown name is an invalid setting. Added in 0.2.0. |
 | `autoFormats` | `CHOP_AUTO_FORMATS` (comma separated, or `none`) | `avif,webp` | The formats that `format=auto` can negotiate, in order of preference (`avif`, `webp`). An empty list (`none` in the environment) disables the upgrades. Unknown or repeated names are an invalid setting. Added in 0.2.0. |
 
+| `autoSelect` | `CHOP_AUTO_SELECT` | `smallest` | How `format=auto` picks among the accepted formats: `smallest` encodes each candidate once and serves the smallest, and `preference` serves the first format of `autoFormats` that the client accepts. Added in 0.4.0. |
+| `autoTolerance` | `CHOP_AUTO_TOLERANCE` | `5` | With `smallest`, the percent (0 to 100) by which a later format must be smaller to replace an earlier one. Added in 0.4.0. |
+
+### Cache and index
+
+See [Cache images](caching.md#cache-in-chop). A directory or an S3 location uses the `s3*` settings and credentials of [Serve images from S3](s3.md).
+
+| Setting | Environment variable | Default | Description |
+| --- | --- | --- | --- |
+| `cache` | `CHOP_CACHE`, `--cache` | unset | Where to keep the encoded images: a directory or `s3://bucket/prefix`. Unset means every request is encoded. Added in 0.4.0. |
+| `index` | `CHOP_INDEX`, `--index` | `cache` | Where to keep the sizes of the formats and the choice for each variant: a directory or `s3://bucket/prefix`. Without `index` and `cache`, they are only kept in memory. Added in 0.4.0. |
+| `cacheMaxBytes` | `CHOP_CACHE_MAX_BYTES` | `1073741824` | The most bytes of a cache or index directory, over which the least recently used files are deleted. `0` means no limit. It doesn't apply to S3. Added in 0.4.0. |
+| `indexEntries` | `CHOP_INDEX_ENTRIES` | `200000` | Records of sizes and choices that are kept in memory. A variant takes up to three records for the sizes of its formats, and one for each bucket of the `Accept` header, up to five. Added in 0.4.0. |
+| `cacheTimeout` | `CHOP_CACHE_TIMEOUT` | `2000` | Milliseconds that a read or a write of the cache or the index may take. A store that is slower or fails is skipped for 10 seconds and requests are answered by encoding, so a hung bucket never hangs chop. Added in 0.4.0. |
+| `purgeToken` | `CHOP_PURGE_TOKEN` | unset | Secret of 16 to 256 characters that lets `PURGE` and `DELETE` requests for an image URL delete everything kept for it, sent as `Authorization: Bearer <token>`. Without it those methods are a `405`. See [Purge over HTTP](caching.md#purge-over-http). Added in 0.4.0. |
+
 ### Caching headers
 
 See [Cache images](caching.md).

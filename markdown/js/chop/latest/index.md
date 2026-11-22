@@ -18,7 +18,9 @@ A browser that accepts AVIF and requests `/2026/05/photo.jpg?w=300` gets a 300 p
 
 - Resizing, cropping and padding from query arguments such as `w`, `resize` and `lb`, or from Cloudflare-style `/cdn-cgi/image/` URLs. See [Resize, crop and pad images](resize-and-crop.md) and [Migrate from Cloudflare Image Resizing](from-cloudflare.md).
 - AVIF or WebP when the client lists them in `Accept`, with `Vary: Accept`, a strong `ETag` and a one year `Cache-Control`. See [Serve AVIF and WebP](formats.md).
-- Read-only access. chop never writes to the data directory or any other directory, and with a data directory, the default, it makes no network requests.
+- The smallest of AVIF, WebP and the original format for `format=auto`, found by encoding each once and remembering the sizes, with the sizes in the `Chop-Candidates` header.
+- An optional [cache in chop](caching.md#cache-in-chop), in a directory or an S3 bucket, that serves a variant without encoding it again, with `chop cache purge` and `chop cache prune` and an opt-in `PURGE` request to clean it.
+- Read-only access. chop never writes to the data directory, and without a cache or index directory it writes nothing. With a data directory, the default, and no S3 cache or index, it makes no network requests.
 - Opt-in remote originals with [safeguards](security.md): no redirects, checked addresses, a size cap and timeouts.
 - A command line server and a [library](library.md) with a request handler that doesn't depend on an HTTP framework. sharp is the only runtime dependency.
 

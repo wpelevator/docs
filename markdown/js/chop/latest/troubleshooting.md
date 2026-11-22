@@ -61,6 +61,14 @@ chop writes the code from the XML body of an S3 error to the standard error, for
 
 A cache in front of chop must key on `Accept`. Every response has `Vary: Accept`, but many CDNs ignore `Vary` unless configured, and a cached AVIF can reach a browser that can't display it. See [Cache at a CDN](caching.md#at-a-cdn). A client that sends only `image/*` or `*/*` gets the source format, because only a listed `image/avif` or `image/webp` makes those formats acceptable.
 
+## The cache doesn't fill or the server logs S3 errors
+
+`Chop-Cache` is `miss` on every request when chop can't write to the cache. The standard error has the reason for each failure, such as `S3 PUT answered 403 AccessDenied.` for credentials without `s3:PutObject` on the prefix, or `EACCES` for a directory that the user of the process can't write. chop keeps answering by encoding while it is broken. A `403` on a read is treated as a miss, because S3 answers it for a missing key when the credentials can't list the bucket.
+
+## A purge returns 401 or 405
+
+A `401` means the `Authorization: Bearer` header is missing or its token isn't `CHOP_PURGE_TOKEN`. A `405` means the server runs without `CHOP_PURGE_TOKEN`. See [Purge over HTTP](caching.md#purge-over-http).
+
 ## A replaced image still shows the old one
 
 Responses are cached for a year by default. Change the URL, for example with `?ver=3`. See [Serve responsive images](responsive-images.md).
@@ -75,4 +83,5 @@ Responses are cached for a year by default. Change the URL, for example with `?v
 | `2` | `The setting autoFormats must be list of unique formats (avif, webp), got "gif".` | A value that can't be used, named with the setting |
 | `2` | `The setting schemes must be a list of scheme names (query, cloudflare), got "nope".` | An unknown scheme |
 | `2` | `Set either dataDir (CHOP_DATA_DIR, --data) or origin (CHOP_ORIGIN, --origin), not both.` | Both a data directory and an origin |
-| `2` | `An S3 origin on AWS needs a region: set s3Region (CHOP_S3_REGION or AWS_REGION).` | A missing region on AWS |
+| `2` | `An S3 location on AWS needs a region: set s3Region (CHOP_S3_REGION or AWS_REGION).` | A missing region on AWS, for an origin, a cache or an index |
+| `2` | `The setting cache is an S3 location, which needs s3AccessKeyId and s3SecretAccessKey, since chop writes to it.` | A cache or index in S3 without credentials |

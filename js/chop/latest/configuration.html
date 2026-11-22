@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/configuration.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/configuration.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/configuration.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/configuration.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -318,6 +319,60 @@
 <td><code>CHOP_AUTO_FORMATS</code> (comma separated, or <code>none</code>)</td>
 <td><code>avif,webp</code></td>
 <td>The formats that <code>format=auto</code> can negotiate, in order of preference (<code>avif</code>, <code>webp</code>). An empty list (<code>none</code> in the environment) disables the upgrades. Unknown or repeated names are an invalid setting. Added in 0.2.0.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>| <code>autoSelect</code> | <code>CHOP_AUTO_SELECT</code> | <code>smallest</code> | How <code>format=auto</code> picks among the accepted formats: <code>smallest</code> encodes each candidate once and serves the smallest, and <code>preference</code> serves the first format of <code>autoFormats</code> that the client accepts. Added in 0.4.0. |
+| <code>autoTolerance</code> | <code>CHOP_AUTO_TOLERANCE</code> | <code>5</code> | With <code>smallest</code>, the percent (0 to 100) by which a later format must be smaller to replace an earlier one. Added in 0.4.0. |</p>
+<h3 id="cache-and-index" tabindex="-1"><a class="header-anchor" href="#cache-and-index">Cache and index</a></h3>
+<p>See <a href="caching.html#cache-in-chop">Cache images</a>. A directory or an S3 location uses the <code>s3*</code> settings and credentials of <a href="s3.html">Serve images from S3</a>.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Environment variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cache</code></td>
+<td><code>CHOP_CACHE</code>, <code>--cache</code></td>
+<td>unset</td>
+<td>Where to keep the encoded images: a directory or <code>s3://bucket/prefix</code>. Unset means every request is encoded. Added in 0.4.0.</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td><code>CHOP_INDEX</code>, <code>--index</code></td>
+<td><code>cache</code></td>
+<td>Where to keep the sizes of the formats and the choice for each variant: a directory or <code>s3://bucket/prefix</code>. Without <code>index</code> and <code>cache</code>, they are only kept in memory. Added in 0.4.0.</td>
+</tr>
+<tr>
+<td><code>cacheMaxBytes</code></td>
+<td><code>CHOP_CACHE_MAX_BYTES</code></td>
+<td><code>1073741824</code></td>
+<td>The most bytes of a cache or index directory, over which the least recently used files are deleted. <code>0</code> means no limit. It doesn't apply to S3. Added in 0.4.0.</td>
+</tr>
+<tr>
+<td><code>indexEntries</code></td>
+<td><code>CHOP_INDEX_ENTRIES</code></td>
+<td><code>200000</code></td>
+<td>Records of sizes and choices that are kept in memory. A variant takes up to three records for the sizes of its formats, and one for each bucket of the <code>Accept</code> header, up to five. Added in 0.4.0.</td>
+</tr>
+<tr>
+<td><code>cacheTimeout</code></td>
+<td><code>CHOP_CACHE_TIMEOUT</code></td>
+<td><code>2000</code></td>
+<td>Milliseconds that a read or a write of the cache or the index may take. A store that is slower or fails is skipped for 10 seconds and requests are answered by encoding, so a hung bucket never hangs chop. Added in 0.4.0.</td>
+</tr>
+<tr>
+<td><code>purgeToken</code></td>
+<td><code>CHOP_PURGE_TOKEN</code></td>
+<td>unset</td>
+<td>Secret of 16 to 256 characters that lets <code>PURGE</code> and <code>DELETE</code> requests for an image URL delete everything kept for it, sent as <code>Authorization: Bearer &lt;token&gt;</code>. Without it those methods are a <code>405</code>. See <a href="caching.html#purge-over-http">Purge over HTTP</a>. Added in 0.4.0.</td>
 </tr>
 </tbody>
 </table>

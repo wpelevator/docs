@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/troubleshooting.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/troubleshooting.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/troubleshooting.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/index.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -308,6 +309,10 @@ The image can not be processed.</code></pre>
 <p><code>NoSuchKey</code> is an ordinary missing image, and chop doesn't report it.</p>
 <h2 id="a-browser-gets-the-wrong-format" tabindex="-1"><a class="header-anchor" href="#a-browser-gets-the-wrong-format">A browser gets the wrong format</a></h2>
 <p>A cache in front of chop must key on <code>Accept</code>. Every response has <code>Vary: Accept</code>, but many CDNs ignore <code>Vary</code> unless configured, and a cached AVIF can reach a browser that can't display it. See <a href="caching.html#at-a-cdn">Cache at a CDN</a>. A client that sends only <code>image/*</code> or <code>*/*</code> gets the source format, because only a listed <code>image/avif</code> or <code>image/webp</code> makes those formats acceptable.</p>
+<h2 id="the-cache-doesnt-fill-or-the-server-logs-s3-errors" tabindex="-1"><a class="header-anchor" href="#the-cache-doesnt-fill-or-the-server-logs-s3-errors">The cache doesn't fill or the server logs S3 errors</a></h2>
+<p><code>Chop-Cache</code> is <code>miss</code> on every request when chop can't write to the cache. The standard error has the reason for each failure, such as <code>S3 PUT answered 403 AccessDenied.</code> for credentials without <code>s3:PutObject</code> on the prefix, or <code>EACCES</code> for a directory that the user of the process can't write. chop keeps answering by encoding while it is broken. A <code>403</code> on a read is treated as a miss, because S3 answers it for a missing key when the credentials can't list the bucket.</p>
+<h2 id="a-purge-returns-401-or-405" tabindex="-1"><a class="header-anchor" href="#a-purge-returns-401-or-405">A purge returns 401 or 405</a></h2>
+<p>A <code>401</code> means the <code>Authorization: Bearer</code> header is missing or its token isn't <code>CHOP_PURGE_TOKEN</code>. A <code>405</code> means the server runs without <code>CHOP_PURGE_TOKEN</code>. See <a href="caching.html#purge-over-http">Purge over HTTP</a>.</p>
 <h2 id="a-replaced-image-still-shows-the-old-one" tabindex="-1"><a class="header-anchor" href="#a-replaced-image-still-shows-the-old-one">A replaced image still shows the old one</a></h2>
 <p>Responses are cached for a year by default. Change the URL, for example with <code>?ver=3</code>. See <a href="responsive-images.html">Serve responsive images</a>.</p>
 <h2 id="the-server-doesnt-start" tabindex="-1"><a class="header-anchor" href="#the-server-doesnt-start">The server doesn't start</a></h2>
@@ -353,8 +358,13 @@ The image can not be processed.</code></pre>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td><code>An S3 origin on AWS needs a region: set s3Region (CHOP_S3_REGION or AWS_REGION).</code></td>
-<td>A missing region on AWS</td>
+<td><code>An S3 location on AWS needs a region: set s3Region (CHOP_S3_REGION or AWS_REGION).</code></td>
+<td>A missing region on AWS, for an origin, a cache or an index</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>The setting cache is an S3 location, which needs s3AccessKeyId and s3SecretAccessKey, since chop writes to it.</code></td>
+<td>A cache or index in S3 without credentials</td>
 </tr>
 </tbody>
 </table>

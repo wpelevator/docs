@@ -95,6 +95,6 @@ Use the recipe of [Cache with nginx](nginx-cache.md) as `nginx.conf`. It already
 ## Reference
 
 - The process runs as the unprivileged `node` user (UID 1000), which only needs read access to the files in `/data`. Use `--user` for another UID that can read them.
-- chop never writes to disk, so the container runs with `--read-only` and `--cap-drop ALL`, and doesn't need a writable `/tmp`.
+- chop never writes to disk unless you set `CHOP_CACHE` or `CHOP_INDEX` to a directory, so the container runs with `--read-only` and `--cap-drop ALL`, and doesn't need a writable `/tmp`. For a cache, mount a volume at `/cache`, which the `node` user of the image owns, such as `-v chop-cache:/cache -e CHOP_CACHE=/cache`, or use an `s3://` location, which needs no volume.
 - `chop` is the entrypoint, so it is PID 1 and receives `SIGTERM` from `docker stop`, stops accepting connections, finishes running requests and exits with `0`.
 - The image is based on `node:24-trixie-slim`. Building and releasing the image are described in the [chop Docker README](https://github.com/wpelevator/basement/tree/main/packages/docker/chop).

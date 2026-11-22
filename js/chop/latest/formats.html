@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/formats.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/formats.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/formats.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/formats.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -206,13 +207,23 @@
 <p><code>CHOP_ALLOWED_INPUT_FORMATS=jpeg,png,webp</code> makes any other source a <code>415</code> before a pixel is decoded. <code>jpg</code> is accepted as an alias of <code>jpeg</code>, and the format is detected from the content of the file, never the extension. The <code>415</code> message is the same as for any unsupported file, so it doesn't reveal which formats are allowed.</p>
 <h3 id="set-the-quality-or-keep-the-original-bytes" tabindex="-1"><a class="header-anchor" href="#set-the-quality-or-keep-the-original-bytes">Set the quality or keep the original bytes</a></h3>
 <p>See <a href="quality-and-metadata.html">Set quality and strip metadata</a>.</p>
+<h3 id="serve-the-smallest-format" tabindex="-1"><a class="header-anchor" href="#serve-the-smallest-format">Serve the smallest format</a></h3>
+<p>chop 0.4.0 compares what the client accepts. A browser that lists AVIF and WebP can get AVIF, WebP or the original format, and <code>auto</code> serves whichever is smallest. The <code>Chop-Candidates</code> header lists the sizes that were compared, in order of preference:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">HTTP/1.1 200 OK
+content-type: image/avif
+content-length: 4342
+chop-candidates: avif=4342,webp=10654,jpeg=12071</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The first request for a variant encodes each format that its client accepts and keeps the sizes. Later requests encode only the smallest, or nothing with a <a href="caching.html#cache-in-chop">cache</a>. The sizes are kept in memory, in a directory or in S3 (<code>--index</code>), so the same URL keeps getting the same format, which the one year <code>Cache-Control</code> needs. A client that accepts only WebP is compared on WebP and the original format, and never causes an AVIF encode.</p>
+<p>The first request is slower, because it encodes up to three formats. By default, a format later in the order of <code>autoFormats</code> replaces an earlier one only when it is more than 5% smaller, so near-ties keep the better-supported format. Set <code>CHOP_AUTO_TOLERANCE</code> to another percent to change that, or to <code>0</code> to always take the smallest. To go back to the order of <code>autoFormats</code> without comparing, set <code>CHOP_AUTO_SELECT=preference</code>.</p>
 <h3 id="serve-transparent-pngs-and-animated-gifs" tabindex="-1"><a class="header-anchor" href="#serve-transparent-pngs-and-animated-gifs">Serve transparent PNGs and animated GIFs</a></h3>
 <p>See <a href="animated-and-transparent.html">Serve transparent and animated images</a>.</p>
 <h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference">Reference</a></h2>
 <h3 id="how-auto-chooses" tabindex="-1"><a class="header-anchor" href="#how-auto-chooses">How <code>auto</code> chooses</a></h3>
-<p>For a still image, <code>auto</code> chooses among the formats of <code>autoFormats</code> (<code>avif,webp</code> by default). It picks AVIF if it's listed and the output is lossy, or WebP if it's listed and the output fits the 16383 pixel limit of WebP, and otherwise the fallback format. The fallback is GIF for a GIF source, PNG for lossless or transparent output, and JPEG otherwise.</p>
-<p>When the client lists both, the format with the highest <code>q</code> is used, and the earlier format of <code>autoFormats</code> wins a tie. Browsers send no <code>q</code> for image types, so they get the first format of <code>autoFormats</code> that they accept, and a header like <code>image/avif;q=0.5,image/webp</code> gives WebP.</p>
+<p>For a still image, the candidates are the formats of <code>autoFormats</code> (<code>avif,webp</code> by default) that the client accepts, then the fallback format. AVIF is a candidate if it's listed and the output is lossy, and WebP if it's listed and the output fits the 16383 pixel limit of WebP. The fallback is GIF for a GIF source, PNG for lossless or transparent output, and JPEG otherwise.</p>
+<p>The candidates are ordered by the <code>q</code> of the client, and the earlier format of <code>autoFormats</code> comes first for equal values. Browsers send no <code>q</code> for image types, so the order is the order of <code>autoFormats</code>, and a header like <code>image/avif;q=0.5,image/webp</code> puts WebP first. With <code>autoSelect=preference</code> the first candidate is served. With the default, <code>smallest</code>, every candidate is encoded once, and the smallest is served. A later candidate has to be smaller by more than <code>autoTolerance</code> percent (5 by default) to replace an earlier one, so equal sizes go to the earlier format.</p>
 <p>The header is parsed per RFC 9110, ignoring whitespace and case, and a type with <code>q=0</code> is not accepted. Entries with an invalid <code>q</code> are ignored, and a listed type counts only if every entry of it has <code>q</code> above 0. <code>image/*</code> and <code>*/*</code> never make AVIF or WebP acceptable. Only a listed <code>image/avif</code> or <code>image/webp</code> does, so clients that don't list them get a format that they can display.</p>
+<p>The table shows what the candidates are, and with <code>autoSelect=preference</code> the first one is served. With the default, <code>smallest</code>, the smallest of the candidates is served, so a PNG that compresses better than its lossless WebP stays a PNG.</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
 <thead>
@@ -226,26 +237,26 @@
 <tbody>
 <tr>
 <td>JPEG, lossy WebP, AVIF</td>
-<td>AVIF</td>
-<td>WebP</td>
+<td>AVIF, WebP, JPEG</td>
+<td>WebP, JPEG</td>
 <td>JPEG (PNG with transparency)</td>
 </tr>
 <tr>
 <td>PNG, lossless WebP</td>
-<td>Lossless WebP</td>
-<td>Lossless WebP</td>
+<td>Lossless WebP, PNG</td>
+<td>Lossless WebP, PNG</td>
 <td>PNG</td>
 </tr>
 <tr>
 <td>GIF</td>
-<td>Lossless WebP</td>
-<td>Lossless WebP</td>
+<td>Lossless WebP, GIF</td>
+<td>Lossless WebP, GIF</td>
 <td>GIF</td>
 </tr>
 <tr>
 <td>Animated GIF or WebP</td>
-<td>Animated WebP</td>
-<td>Animated WebP</td>
+<td>Animated WebP, GIF</td>
+<td>Animated WebP, GIF</td>
 <td>GIF</td>
 </tr>
 </tbody>

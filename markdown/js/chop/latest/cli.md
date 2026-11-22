@@ -27,6 +27,19 @@ chop listening on http://0.0.0.0:8080, serving /home/me/uploads
 
 The width of 300 is not in the list, so it is a `400`. The `path` has no query string, and `duration` is in milliseconds.
 
+## Delete the cache
+
+`chop cache purge` and `chop cache prune` delete what the cache and the index keep. They read the same `CHOP_CACHE`, `CHOP_INDEX` and `CHOP_ORIGIN` variables as the server. See [Purge and prune](caching.md#purge-and-prune).
+
+| Command | What it does |
+| --- | --- |
+| `chop cache purge <path\|url>...` | Deletes every size and format of the originals. A path is the path of the image URL, like `/2026/05/photo.jpg`. |
+| `chop cache purge --all` | Deletes everything in the cache and the index. |
+| `chop cache prune --max-age <time>` | Deletes entries not written or used for a time like `90m`, `12h`, `30d` or `2w`. |
+| `chop cache prune --max-bytes <n>` | Deletes the oldest images until they are under `n` bytes. |
+
+Add `--dry-run` (`-n`) to print what would be deleted. `--cache`, `--index` and `--origin` override the variables. The exit code is `0` on success, `1` when a store fails and `2` for invalid options. Added in 0.4.0.
+
 ## Common tasks
 
 ### Listen on one interface
@@ -63,6 +76,8 @@ The data directory "/home/me/nope" doesn't exist.
 | `-o`, `--origin <url>` | Serve the images of this `https://` origin (`http://` with `CHOP_ORIGIN_ALLOW_HTTP`), like `https://uploads.example.com/base`, or of an S3 bucket, like `s3://my-bucket/uploads`, instead of a directory. Defaults to `CHOP_ORIGIN`. See [Sources](sources.md) and [Serve images from S3](s3.md). | `chop --origin https://uploads.example.com` |
 | `-p`, `--port <n>` | Port to listen on. Defaults to `PORT`, then `CHOP_PORT`, then `8080`. Use `0` for a free port. | `chop -p 3000` |
 | `--host <address>` | Address to listen on. Defaults to `CHOP_HOST`, then `0.0.0.0`. | `chop --host 127.0.0.1` |
+| `--cache <dir\|s3>` | Keep the encoded images in a directory or in `s3://bucket[/prefix]`. Overrides `CHOP_CACHE`. See [Cache in chop](caching.md#cache-in-chop). | `chop --cache ./chop-cache` |
+| `--index <dir\|s3>` | Keep the sizes of the formats in a directory or in `s3://bucket[/prefix]`, `--cache` by default, or only in memory. Overrides `CHOP_INDEX`. | `chop --index ./chop-index` |
 | `--scheme <name>` | URL scheme, `query` or `cloudflare`. Repeat it to enable several, tried in order, and list `query` last. Overrides `CHOP_SCHEMES`. See [URL schemes](from-cloudflare.md). | `chop --scheme cloudflare --scheme query` |
 | `-h`, `--help` | Show the usage. | `chop --help` |
 

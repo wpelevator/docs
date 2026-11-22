@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/production-checklist.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/production-checklist.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/production-checklist.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/index.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -186,13 +187,15 @@ The original image is too large.</code></pre>
 <p>That output came from <code>CHOP_MAX_INPUT_BYTES=1000</code> and a 1.3 MB test image.</p>
 <h2 id="checklist" tabindex="-1"><a class="header-anchor" href="#checklist">Checklist</a></h2>
 <ul>
-<li><strong>Cache in front.</strong> Responses are built on request and are not stored. Run <a href="nginx-cache.html">nginx</a> or a <a href="caching.html#at-a-cdn">CDN</a> so each variant is built once, and let only the cache reach chop.</li>
+<li><strong>Cache in front.</strong> By default responses are built on request and are not stored. Run <a href="nginx-cache.html">nginx</a> or a <a href="caching.html#at-a-cdn">CDN</a> so each variant is built once, and let only the cache reach chop. <code>CHOP_CACHE</code> stores them in chop itself, and it works with a cache in front too. See <a href="caching.html#cache-in-chop">Cache in chop</a>.</li>
+<li><strong>Keep the sizes.</strong> With the default <code>CHOP_AUTO_SELECT=smallest</code>, the first request for a variant encodes every format that the client accepts, and the sizes are kept in memory. Set <code>CHOP_INDEX</code> to a directory or an S3 location so that a restart or a new container doesn't repeat it.</li>
+<li><strong>Plan for purges.</strong> <code>chop cache purge</code> and <code>chop cache prune</code> clean the cache, and <code>CHOP_PURGE_TOKEN</code> enables <code>PURGE</code> for tools like a media-replace hook. Keep the token secret, and let only the proxy reach chop. See <a href="caching.html#purge-and-prune">Purge and prune</a>.</li>
 <li><strong>Collapse concurrent misses.</strong> Without a lock, every request for an uncached variant makes chop build it. The nginx recipe sets the lock and its timeouts, serves stale copies while one request refreshes them, and shows how to warm a cleared cache. See <a href="nginx-cache.html#avoid-stampedes">Avoid stampedes</a>.</li>
 <li><strong>Limit the widths.</strong> <code>CHOP_ALLOWED_WIDTHS</code> bounds the number of variants that anyone can make. See <a href="responsive-images.html">Serve responsive images</a>.</li>
 <li><strong>Lower the input limits.</strong> <code>CHOP_MAX_INPUT_BYTES</code> (default <code>52428800</code>) and <code>CHOP_MAX_INPUT_PIXELS</code> (default <code>120000000</code>) bound what one request can make chop decode. Set them to the largest original that you serve.</li>
 <li><strong>Size the concurrency.</strong> <code>CHOP_MAX_CONCURRENCY</code> images are processed at once, by default the number of CPUs, and <code>CHOP_MAX_QUEUE</code> (default <code>64</code>) more wait. A full queue is a <code>503</code> with <code>Retry-After: 1</code>. For a remote origin, the memory in use can reach <code>CHOP_ORIGIN_CONCURRENCY</code> (default <code>4</code>) times <code>CHOP_MAX_INPUT_BYTES</code>, so lower one of them on a small machine.</li>
 <li><strong>Decide on AVIF.</strong> AVIF takes more CPU to encode than WebP. <code>CHOP_AUTO_FORMATS=webp</code> avoids it, and an explicit <code>format=avif</code> still works. See <a href="formats.html">Serve AVIF and WebP</a>.</li>
-<li><strong>Run read-only.</strong> chop never writes to disk, so a container can run with <code>--read-only --cap-drop ALL</code>. See <a href="docker.html">Run chop in Docker</a>.</li>
+<li><strong>Run read-only.</strong> Without <code>CHOP_CACHE</code> or <code>CHOP_INDEX</code> set to a directory, chop never writes to disk, so a container can run with <code>--read-only --cap-drop ALL</code>. Mount a writable volume for a cache or index directory. See <a href="docker.html">Run chop in Docker</a>.</li>
 <li><strong>Pin the version.</strong> Use a version tag of the image or of the npm package, and not <code>latest</code>.</li>
 <li><strong>Check the startup warnings.</strong> Each risky setting prints a <code>warning:</code> line on the standard error: <code>CHOP_ALLOWED_HOSTS=*</code>, <code>CHOP_ORIGIN_ALLOW_HTTP</code>, <code>CHOP_ORIGIN_ALLOW_PRIVATE</code> and an S3 origin without credentials. Fix them or accept them on purpose.</li>
 <li><strong>Watch the origin failures.</strong> The reason for a refused or failed origin request goes to the standard error as <code>origin &lt;code&gt;: &lt;reason&gt;</code>, and never to the client. See <a href="troubleshooting.html">Troubleshoot chop</a>.</li>

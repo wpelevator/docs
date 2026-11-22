@@ -105,6 +105,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/chop/latest/cli.html" selected>latest</option>
+      <option value="/docs/js/chop/v0.3.0/cli.html">v0.3.0</option>
       <option value="/docs/js/chop/v0.2.2/cli.html">v0.2.2</option>
       <option value="/docs/js/chop/v0.2.1/cli.html">v0.2.1</option>
       <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
@@ -180,6 +181,37 @@
 {&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/healthz&quot;,&quot;status&quot;:200,&quot;duration&quot;:0,&quot;bytes&quot;:2}</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>The width of 300 is not in the list, so it is a <code>400</code>. The <code>path</code> has no query string, and <code>duration</code> is in milliseconds.</p>
+<h2 id="delete-the-cache" tabindex="-1"><a class="header-anchor" href="#delete-the-cache">Delete the cache</a></h2>
+<p><code>chop cache purge</code> and <code>chop cache prune</code> delete what the cache and the index keep. They read the same <code>CHOP_CACHE</code>, <code>CHOP_INDEX</code> and <code>CHOP_ORIGIN</code> variables as the server. See <a href="caching.html#purge-and-prune">Purge and prune</a>.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chop cache purge &lt;path|url&gt;...</code></td>
+<td>Deletes every size and format of the originals. A path is the path of the image URL, like <code>/2026/05/photo.jpg</code>.</td>
+</tr>
+<tr>
+<td><code>chop cache purge --all</code></td>
+<td>Deletes everything in the cache and the index.</td>
+</tr>
+<tr>
+<td><code>chop cache prune --max-age &lt;time&gt;</code></td>
+<td>Deletes entries not written or used for a time like <code>90m</code>, <code>12h</code>, <code>30d</code> or <code>2w</code>.</td>
+</tr>
+<tr>
+<td><code>chop cache prune --max-bytes &lt;n&gt;</code></td>
+<td>Deletes the oldest images until they are under <code>n</code> bytes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Add <code>--dry-run</code> (<code>-n</code>) to print what would be deleted. <code>--cache</code>, <code>--index</code> and <code>--origin</code> override the variables. The exit code is <code>0</code> on success, <code>1</code> when a store fails and <code>2</code> for invalid options. Added in 0.4.0.</p>
 <h2 id="common-tasks" tabindex="-1"><a class="header-anchor" href="#common-tasks">Common tasks</a></h2>
 <h3 id="listen-on-one-interface" tabindex="-1"><a class="header-anchor" href="#listen-on-one-interface">Listen on one interface</a></h3>
 <p><code>chop --host 127.0.0.1 --port 3000</code> accepts connections from the same machine only.</p>
@@ -224,6 +256,16 @@
 <td><code>--host &lt;address&gt;</code></td>
 <td>Address to listen on. Defaults to <code>CHOP_HOST</code>, then <code>0.0.0.0</code>.</td>
 <td><code>chop --host 127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>--cache &lt;dir|s3&gt;</code></td>
+<td>Keep the encoded images in a directory or in <code>s3://bucket[/prefix]</code>. Overrides <code>CHOP_CACHE</code>. See <a href="caching.html#cache-in-chop">Cache in chop</a>.</td>
+<td><code>chop --cache ./chop-cache</code></td>
+</tr>
+<tr>
+<td><code>--index &lt;dir|s3&gt;</code></td>
+<td>Keep the sizes of the formats in a directory or in <code>s3://bucket[/prefix]</code>, <code>--cache</code> by default, or only in memory. Overrides <code>CHOP_INDEX</code>.</td>
+<td><code>chop --index ./chop-index</code></td>
 </tr>
 <tr>
 <td><code>--scheme &lt;name&gt;</code></td>
