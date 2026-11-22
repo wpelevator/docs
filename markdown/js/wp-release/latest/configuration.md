@@ -38,7 +38,7 @@ A config file is needed for monorepos, deploy targets, translation settings and 
 | `readmeChangelog`, `changelogInsertAfter` | Whether the plugin readme gets the changelog too, and where entries are inserted. | [Version a release](changesets.md#version-a-release) |
 | `baseBranch`, `remote` | The branch that `changeset status` compares against and the remote that tags are pushed to. | [Single-project repositories](changesets.md#single-project-repositories) |
 | `changesets` | The changeset directory, `.changeset` by default. | [Single-project repositories](changesets.md#single-project-repositories) |
-| `dependents` | Packages that are re-released when a package that they bundle releases. | [Re-release packages that bundle a package](monorepo-releases.md#re-release-packages-that-bundle-a-package) |
+| `dependents` | Packages that are re-released when a package that they bundle releases, and those that take its version. | [Re-release packages that bundle a package](monorepo-releases.md#re-release-packages-that-bundle-a-package) |
 | `files` | The ignore file and patterns that every package's deploys use. | [Deploy configured packages](deploy-packages.md#target-options) |
 | `integrity` | The checksums format, placement and signing for ZIPs. | [Write a checksums manifest](checksums.md#configuration-and-custom-codecs) |
 | `i18n` | Defaults for POT extraction. | [Extract a POT file](internationalization.md#configure-extraction) |

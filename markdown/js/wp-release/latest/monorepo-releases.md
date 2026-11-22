@@ -62,8 +62,11 @@ Configure `dependents` to re-release packages that bundle a package when it rele
 dependents: {
 	bump: 'patch', // Default
 	exclude: [ 'actions/wp-release-sign' ], // Package paths under root, or globs over them
+	follow: [ 'docker/*' ], // Dependents that take the version of their source
 },
 ```
+
+A dependent that matches `follow` takes the version of the source that it bundles instead of a bump, like a Docker image that has the version of the package that it installs. That holds whether it releases only because of its source or also for its own changesets, and its `bump` becomes the bump of the source. A dependent that releases for its own reasons without its source gets an ordinary bump. The release fails with a message when the version of a source isn't above the current version of the dependent, or when several bundled sources release different versions, so a duplicate or lower version is never tagged.
 
 Excluded packages still release with their own changesets and stay out of the automatic re-releases.
 
