@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.22.0 (2026-11-22)
+
+- Add the `follow` option of `dependents`, which gives a dependent such as a Docker image the version of the source that it bundles instead of a bump, and fails when that version is not above the current version of the dependent. ([`876111e`](https://github.com/wpelevator/basement/commit/876111e694e4c848cf99270a5d0d329bc342ee84))
+
 ## 0.21.1 (2026-11-15)
 
 - Start each documentation page with a `# Title` heading instead of a `title` in the front matter, so that the Markdown pages read well on GitHub and in `node_modules`. ([`ca287e4`](https://github.com/wpelevator/basement/commit/ca287e459833429482d3e033eb3eab81eaea3757))

@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.4.0 (2026-11-22)
+
+- Add a variant index, a smallest-format pick for format=auto and an optional result cache. chop now remembers the size of each format it encodes for a variant, in memory or in a directory or S3 bucket (index), and format=auto serves the smallest accepted format instead of the first, which also works behind a proxy. The new Chop-Candidates header lists the sizes that were compared. A cache (directory or S3 bucket) keeps encoded images, answers 304s without encoding and shares one encode between concurrent first requests for a variant, and Chop-Cache shows hit or miss. Settings: autoSelect, autoTolerance (5 percent by default), cache, index (a directory, an S3 location or your own store object), cacheMaxBytes, indexEntries, cacheTimeout. A slow or failing store is skipped for a while, so it never hangs a request, and writes happen after the response. HEAD no longer reads the image. Set autoSelect to preference for the previous behavior. Add chop cache purge and chop cache prune to delete what the cache and index keep, on disk or in S3, and opt-in PURGE and DELETE requests with a CHOP_PURGE_TOKEN that purge an original from a running server. For an HTTPS or S3 origin, chop remembers the ETag or Last-Modified of each original and revalidates it with a conditional request, so an original that didn't change is not downloaded again unless it has to be encoded. ([`11df88f`](https://github.com/wpelevator/basement/commit/11df88f41e71971bab6619355e9f8ef3b0616ba6))
+
 ## 0.3.0 (2026-11-20)
 
 - Add the versionless `Chop-Status` response header and rename `X-Bytes-Saved` to `Chop-Bytes-Saved`. Image ETags now account for the Chop headers so revalidation refreshes stale metadata. Update clients that read the old header and purge cached image variants or change their URLs if clients need the new header immediately. ([`7f8fbfc`](https://github.com/wpelevator/basement/commit/7f8fbfc729f8a27a2fe45f80318d9c67dcf90a53))
