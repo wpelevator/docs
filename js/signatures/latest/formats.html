@@ -166,6 +166,7 @@
 </table>
 </div>
 <p>The WordPress format is the base64 signature of the raw SHA-384 digest of the file, one signature per line, and a file is valid when any line matches so that a key rotation window can carry two signatures. The minisign format signs the BLAKE2b-512 digest and also signs the trusted comment. The SSH format uses a SHA-512 digest. A 32-byte seed, the base64 public key, the minisign public key and the <code>ssh-ed25519</code> public key are forms of the same key, and any of them verifies every format.</p>
+<p>Only Ed25519 minisign keys and signatures are supported. minisign 2 generates SLH-DSA keys by default, with <code>.minisig2</code> signatures that a separate SLH-DSA key signs, so <code>parsePublicKey()</code> rejects an SLH-DSA public key with <code>ERR_INVALID_PUBLIC_KEY</code> and the minisign verification throws <code>ERR_UNSUPPORTED_SIGNATURE</code> for an SLH-DSA signature. Create an Ed25519 key with <code>minisign -G -E</code>.</p>
 
   </div>
 </article>

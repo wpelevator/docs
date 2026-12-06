@@ -29,4 +29,4 @@ The core functions take bytes and strings: `signBytes()`, `verifyBytes()`, `sign
 
 `signFiles()` reads the key from `input.key`, or from the environment variable named by `input.keyEnv`, which is `SIGNING_KEY` by default. Pass `keyEnv` to use another variable. The key is a base64 32-byte seed or a 64-byte libsodium secret key.
 
-Verification returns `false` for a signature that doesn't match. Invalid input throws a `SigningError` with a Node.js style `code`: `ERR_INVALID_SIGNING_KEY`, `ERR_INVALID_PUBLIC_KEY`, `ERR_MISSING_SIGNING_KEY`, `ERR_SIGNATURE_EXISTS`, `ERR_NOT_A_FILE` or `ERR_KEY_EXPORT`. Use `isSignatureError( error )` instead of `instanceof`, which fails when two copies of the package are installed.
+Verification returns `false` for a signature that doesn't match. Invalid input throws a `SigningError` with a Node.js style `code`: `ERR_INVALID_SIGNING_KEY`, `ERR_INVALID_PUBLIC_KEY`, `ERR_UNSUPPORTED_SIGNATURE`, `ERR_MISSING_SIGNING_KEY`, `ERR_SIGNATURE_EXISTS`, `ERR_NOT_A_FILE` or `ERR_KEY_EXPORT`. Use `isSignatureError( error )` instead of `instanceof`, which fails when two copies of the package are installed.
