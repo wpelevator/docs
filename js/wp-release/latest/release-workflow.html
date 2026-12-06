@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -200,7 +201,7 @@ Add a settings page.</code></pre>
 <p>The sections below have the workflows, the data they pass between steps and what to do when the tag must contain built files. Install the CLI in your project first:</p>
 <div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/wp-release</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<p>Projects without Node.js can run the same flow with <a href="../../../php/php-changesets/latest/index.html">PHP Changesets</a>.</p>
+<p>Projects without Node.js can run the same flow with <a href="https://wpelevator.github.io/docs/php/php-changesets/latest/">PHP Changesets</a>.</p>
 <h2 id="check-pull-requests" tabindex="-1"><a class="header-anchor" href="#check-pull-requests">Check pull requests</a></h2>
 <p>There are no dedicated build or changeset wrapper actions. Install the CLI in your project and run it directly. A root npm package can check a pull request with:</p>
 <div class="code"><pre class="language-yaml" tabindex="0"><code class="language-yaml">      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v7

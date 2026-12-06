@@ -5,7 +5,7 @@ Extract the translatable strings of a plugin or theme into a reproducible POT fi
 `i18n pot` reads the PHP, JavaScript, `block.json` and `theme.json` files of a plugin or theme and writes a POT file. It needs no PHP, WordPress installation, WP-CLI or network.
 
 ```sh
-npx @wpelevator/wp-release i18n pot .
+npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release i18n pot .
 ```
 
 ```text
@@ -48,13 +48,13 @@ msgstr[1] ""
 `--check` fails when the POT is missing or stale, so CI can enforce it:
 
 ```sh
-npx @wpelevator/wp-release i18n pot . --check
+npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release i18n pot . --check
 ```
 
 `i18n audit` reads the same source and reports problems without writing files:
 
 ```sh
-npx @wpelevator/wp-release i18n audit .
+npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release i18n audit .
 ```
 
 ```text
@@ -63,6 +63,30 @@ Warning: Add a translators: comment explaining the placeholders. Message: "%d it
 ```
 
 To turn a translated PO file into the files WordPress loads, see [Compile translations](compile-translations.md).
+
+## Install the translation tools
+
+The `i18n` commands need the [`@wpelevator/wp-gettext`](https://www.npmjs.com/package/@wpelevator/wp-gettext) package next to `@wpelevator/wp-release`. It's an optional peer dependency, so that projects that only zip, sign and deploy don't install its PHP and JavaScript parsers. Add both to your project:
+
+```sh
+npm install --save-dev @wpelevator/wp-release @wpelevator/wp-gettext
+```
+
+Without it, every `i18n` command stops before it reads any file and exits with `2`:
+
+```text
+Error: Translations need the optional @wpelevator/wp-gettext package, which isn't installed. Install it next to @wpelevator/wp-release with: npm install --save-dev @wpelevator/wp-gettext
+```
+
+`@wpelevator/wp-release` declares the versions of `@wpelevator/wp-gettext` that it works with as the range of its peer dependency, like `^0.2.2`. An installed version that lacks a module it imports stops the `i18n` commands with exit code `2` and the range to install:
+
+```text
+Error: The installed @wpelevator/wp-gettext 0.1.0 isn't compatible with this version of @wpelevator/wp-release, which needs @wpelevator/wp-gettext@^0.2.2. Install it with: npm install --save-dev @wpelevator/wp-gettext@^0.2.2
+```
+
+TypeScript projects that import `@wpelevator/wp-release` need `@wpelevator/wp-gettext` installed too, even when they never translate: the type declarations of the translation functions import its types. Without it, a project that checks library types (`skipLibCheck: false`) fails with `TS2307: Cannot find module '@wpelevator/wp-gettext'`.
+
+The zero-install examples on this page use `npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release`, which fetches both packages. After installing them, `npx wp-release i18n pot .` is enough. Before version 0.23.0, `@wpelevator/wp-release` installed `@wpelevator/wp-gettext` itself.
 
 ## Choose what to extract
 
@@ -101,6 +125,12 @@ This file is distributed under the same license as the Example plugin.`,
 		},
 	} ],
 } );
+```
+
+Loading the config only checks that each `i18n` setting is an object, so that commands like `zip` work without `@wpelevator/wp-gettext`. The `i18n` commands with `--package` or `--all` check the options in full and report an unknown or invalid option with its place in the config:
+
+```text
+Error: /home/me/project/wp-release.config.mjs.packages[0].i18n.strict must be a boolean.
 ```
 
 Precedence is defaults, root configuration, package group/individual entry, then explicit command options. Scalars override, lists replace inherited lists, and gettext headers merge by key, case-insensitively, preserving intentionally empty values. A header set to `false` is removed, like `'Project-Id-Version': false` to keep the plugin version out of the POT so that it changes only when strings change; a later layer can set it again. `Content-Type` can't be removed, since it declares the UTF-8 charset. Options include `enabled`, `domain`, `allDomains`, `include`, `exclude`, `destination`, `headers`, `fileComment`, `location`, `strict`, `legacyGlobals` and audit `suppress`. `fileComment` adds static text above the POT header; each line is emitted as a gettext comment, and no copyright year is generated. The CLI accepts the same setting with `--file-comment`. Repeat `--include` or `--exclude` for multiple globs; these use case-sensitive [minimatch](https://github.com/isaacs/minimatch) semantics with `/` paths, `**`, brace expansion and dotfile matching, without gitignore negation or comma splitting. Default excludes cover dependency directories, dot directories, tests, minified files and generated translations. Source/build exclusions are a repository choice; this repository excludes `build`, `tools` and isolated vendors in its config.

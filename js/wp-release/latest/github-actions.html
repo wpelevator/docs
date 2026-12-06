@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -238,7 +239,7 @@
 </tbody>
 </table>
 </div>
-<p>Pass <code>--log-format text</code> for plain text in GitHub Actions. The GitHub Actions always use the <code>github</code> log format. Only the CLI checks <code>GITHUB_ACTIONS</code>: the library classes don't read the environment, and choose the format by the <a href="library.html#logging">writer</a> they get.</p>
+<p>Pass <code>--log-format text</code> for plain text in GitHub Actions. The GitHub Actions always use the <code>github</code> log format. Only the CLI checks <code>GITHUB_ACTIONS</code>: <code>execute()</code>, <code>deploySvn()</code> and <code>deployGit()</code> of the <a href="library.html">library</a> don't read the environment, and log plain text.</p>
 <p>Errors, warnings and notices are printed as <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands">workflow commands</a>, so they show up as annotations on the run and on the files of a pull request:</p>
 <ul>
 <li><code>version-check</code> and <code>deploy svn</code> annotate each version mismatch on the file and line of the version: the <code>Version</code> header, the readme <code>Stable tag</code> or the PHP constant.</li>

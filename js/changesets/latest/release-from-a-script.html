@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Release from a script – changesets | WP Elevator Docs</title>
+  <meta name="description" content="Add changesets, check a branch for missing ones, version the packages and tag the releases with the library functions or the ChangesetRelease class.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/latest/release-from-a-script.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Release from a script – changesets">
+  <meta property="og:description" content="Add changesets, check a branch for missing ones, version the packages and tag the releases with the library functions or the ChangesetRelease class.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html#article",
+      "headline": "Release from a script",
+      "description": "Add changesets, check a branch for missing ones, version the packages and tag the releases with the library functions or the ChangesetRelease class.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Release from a script", "item": "https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/latest/release-from-a-script.html" aria-current="page">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/latest/coming-from-changesets.html">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/latest/configuration.html">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/latest/api.html">API reference</a></li>
+    <li><a href="/docs/js/changesets/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Release from a script</h1><p class="lede">Add changesets, check a branch for missing ones, version the packages and tag the releases with the library functions or the ChangesetRelease class.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/latest/release-from-a-script.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/latest/release-from-a-script.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>A release has four steps, and each one is a function: <code>addChangeset()</code> records a change, <code>getChangesetStatus()</code> checks a branch, <code>versionChangesets()</code> applies the changesets, and <code>tagChangesets()</code> tags the release once the versioned files are committed.</p>
+<p>After the version step of the <a href="./index.html">overview</a> is committed, this <code>tag.js</code> tags the release:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> tagChangesets <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> tags <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">tagChangesets</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span> <span class="token keyword">const</span> tag <span class="token keyword">of</span> tags <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> tag<span class="token punctuation">.</span>title <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> tag<span class="token punctuation">.</span>created <span class="token operator">?</span> <span class="token string">'created'</span> <span class="token operator">:</span> <span class="token string">'exists'</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+	console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> tag<span class="token punctuation">.</span>notes <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">1.5.0: created
+- Add a settings page.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The repository has the tag <code>v1.5.0</code>: a single root project tags <code>v{version}</code> by default. The notes are the <code>CHANGELOG.md</code> section of the version, ready for the body of a GitHub Release.</p>
+<h2 id="check-a-branch-for-a-missing-changeset" tabindex="-1"><a class="header-anchor" href="#check-a-branch-for-a-missing-changeset">Check a branch for a missing changeset</a></h2>
+<p><code>getChangesetStatus()</code> lists the packages with files changed since a ref and the ones among them without a changeset. With <code>uncommitted: true</code> it also reads the working tree, as before adding a changeset. After a change to <code>my-plugin.php</code>:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> getChangesetStatus <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> changedPackages<span class="token punctuation">,</span> missingChangesets <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">getChangesetStatus</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">since</span><span class="token operator">:</span> <span class="token string">'v1.5.0'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">uncommitted</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> changedPackages<span class="token punctuation">,</span> missingChangesets <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{
+  changedPackages: [ 'my-plugin' ],
+  missingChangesets: [ 'my-plugin' ]
+}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Fail the pull request check when <code>missingChangesets</code> isn't empty. Without <code>since</code>, the status compares with <code>&lt;remote&gt;/&lt;baseBranch&gt;</code> of the config, or lists only the pending releases when there's no <code>baseBranch</code>.</p>
+<h2 id="run-several-steps-on-one-repository" tabindex="-1"><a class="header-anchor" href="#run-several-steps-on-one-repository">Run several steps on one repository</a></h2>
+<p><code>ChangesetRelease</code> has a method for each step and binds the repository and the Git runner to them. Each call reads the config, the packages and the pending changesets again, so one instance can version and then tag:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> ChangesetRelease <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> release <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ChangesetRelease</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> missingChangesets <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">getStatus</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">since</span><span class="token operator">:</span> <span class="token string">'origin/main'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> releases <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">version</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">dryRun</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> tags <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">tag</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">dryRun</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>It also has <code>add()</code>, <code>getPlan()</code>, which lists the pending releases without changing files, <code>getPackages()</code>, which lists the packages with their current versions, and <code>getConfiguredPackages()</code>, which lists every package of the config with its package group, including the groups without a version. The functions <code>addChangeset()</code>, <code>getChangesetStatus()</code>, <code>versionChangesets()</code>, <code>tagChangesets()</code>, <code>getChangesetReleasePlan()</code>, <code>getChangesetPackages()</code> and <code>getConfiguredPackages()</code> create an instance and call its method.</p>
+<h2 id="options" tabindex="-1"><a class="header-anchor" href="#options">Options</a></h2>
+<p>Every function and the <code>ChangesetRelease</code> constructor take the repository options:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cwd</code></td>
+<td>required</td>
+<td>The repository root.</td>
+</tr>
+<tr>
+<td><code>configFile</code></td>
+<td><code>wp-release.config.js</code>, <code>.mjs</code> or <code>.cjs</code> in <code>cwd</code></td>
+<td>The config file, relative to <code>cwd</code>. An explicit file that doesn't load fails instead of falling back to detection.</td>
+</tr>
+<tr>
+<td><code>tagFormat</code></td>
+<td>the <code>tagFormat</code> of the config</td>
+<td>A tag format that replaces the one of the config.</td>
+</tr>
+<tr>
+<td><code>singleProject</code></td>
+<td>detected</td>
+<td>Settings for a repository without a config file; see <a href="./configuration.html#single-projects">single projects</a>. Fails when a config file exists.</td>
+</tr>
+<tr>
+<td><code>loadConfig</code></td>
+<td><code>loadChangesetConfig()</code></td>
+<td>A function that loads the config, for tools that add their own settings; see <a href="./configuration.html#add-your-own-settings">add your own settings</a>.</td>
+</tr>
+<tr>
+<td><code>optionNames</code></td>
+<td>the library names</td>
+<td>How error messages name the config and the options, for a tool that sets them another way, like a command line; see <a href="./configuration.html#name-the-options-in-messages">name the options in messages</a>.</td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td>spawns <code>git</code></td>
+<td>The function that runs Git, a <code>GitRunner</code>, so that tests can replace it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>addChangeset()</code> and <code>add()</code>:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>packages</code></td>
+<td>The bump of each package, like <code>{ 'my-plugin': 'minor' }</code>, by package name or path under the root. Empty for a change that needs no release.</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>The release note.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The file name without <code>.md</code>, random by default.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>versionChangesets()</code> and <code>version()</code>:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dryRun</code></td>
+<td><code>false</code></td>
+<td>Plan the releases without changing files.</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>today, in UTC</td>
+<td>The date of the changelog heading, like <code>2026-12-06</code>.</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>all</td>
+<td>Version only these packages, by name or path, and leave the other changesets pending.</td>
+</tr>
+<tr>
+<td><code>dependents</code></td>
+<td><code>true</code></td>
+<td>Whether the selected packages release their dependents.</td>
+</tr>
+<tr>
+<td><code>prerelease</code></td>
+<td>none</td>
+<td>Release pre-releases with this identifier, like <code>rc</code> or <code>rc.2</code>. Without a number, it's one above the highest existing tag.</td>
+</tr>
+<tr>
+<td><code>snapshot</code></td>
+<td>none</td>
+<td>Release snapshots with this identifier and the UTC time, like <code>1.5.0-pr-251.20261012183005</code>, for builds that aren't committed.</td>
+</tr>
+<tr>
+<td><code>snapshotTime</code></td>
+<td>now</td>
+<td>The time of a snapshot.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The result has the applied <code>changesets</code>, the <code>releases</code> with their <code>package</code>, <code>bump</code>, <code>currentVersion</code>, <code>nextVersion</code>, <code>changesets</code> and <code>changelog</code>, the <code>date</code>, and <code>changed</code>, which is false when there was nothing to release. Pre-releases and snapshots keep the readme <code>Stable tag</code> at the last stable version. The <a href="https://wpelevator.github.io/docs/js/wp-release/latest/prereleases.html">pre-release guide of wp-release</a> explains the numbering.</p>
+<p><code>getChangesetStatus()</code> and <code>getStatus()</code>:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>since</code></td>
+<td><code>&lt;remote&gt;/&lt;baseBranch&gt;</code> of the config</td>
+<td>The ref to compare with.</td>
+</tr>
+<tr>
+<td><code>uncommitted</code></td>
+<td><code>false</code></td>
+<td>Include the uncommitted and untracked files.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The result has the base ref as <code>since</code>, the pending <code>changesets</code> and <code>releases</code>, <code>changedPackages</code>, the changed files of each package in <code>changedPackageFiles</code>, <code>missingChangesets</code> and <code>warnings</code>.</p>
+<p><code>tagChangesets()</code> and <code>tag()</code>:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dryRun</code></td>
+<td><code>false</code></td>
+<td>Compute the tags and notes without creating tags.</td>
+</tr>
+<tr>
+<td><code>untagged</code></td>
+<td><code>false</code></td>
+<td>List only the releases without a tag, without creating any. Can't be combined with <code>push</code>.</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td><code>false</code></td>
+<td>Push the created tags to the <code>remote</code> of the config, <code>origin</code> by default.</td>
+</tr>
+<tr>
+<td><code>since</code></td>
+<td>none</td>
+<td>Tag only the packages with files changed since this ref, like the merge base of a release pull request.</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>all</td>
+<td>Tag only these packages, by name or path.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>none</td>
+<td>The version that the one package in <code>packages</code>, or the only package, must have; it fails for another version. A package versioned by its Git tags gets this version, or else the newest version of its <code>CHANGELOG.md</code>.</td>
+</tr>
+<tr>
+<td><code>releaseTitle</code></td>
+<td>the <code>releaseTitle</code> of the config</td>
+<td>A title template with <code>{name}</code>, <code>{path}</code>, <code>{version}</code> and <code>{tag}</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each entry of <code>tags</code> has the <code>package</code>, <code>version</code>, <code>tag</code>, <code>title</code>, <code>previousTag</code>, whether it's a <code>prerelease</code>, whether it already <code>exists</code> or was <code>created</code>, and the release <code>notes</code>.</p>
+<h2 id="next-steps" tabindex="-1"><a class="header-anchor" href="#next-steps">Next steps</a></h2>
+<ul>
+<li><a href="./configuration.html">Configure packages</a> for a monorepo.</li>
+<li>Run the same steps from a terminal or GitHub Actions with the <a href="https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html"><code>changeset</code> commands of wp-release</a>.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/latest/index.html"><small>Previous</small>Overview</a><a rel="next" href="/docs/js/changesets/latest/coming-from-changesets.html"><small>Next</small>Coming from @changesets/cli</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

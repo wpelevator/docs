@@ -5,7 +5,7 @@ Compile a translated PO file into MO, script JSON and WordPress .l10n.php files,
 WordPress loads compiled catalogs, not PO files. `i18n mo`, `i18n php` and `i18n json` compile a translated PO file and never change it:
 
 ```sh
-npx @wpelevator/wp-release i18n mo languages/my-plugin-lv.po
+npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release i18n mo languages/my-plugin-lv.po
 ```
 
 ```text
@@ -13,7 +13,7 @@ npx @wpelevator/wp-release i18n mo languages/my-plugin-lv.po
 ```
 
 ```sh
-npx @wpelevator/wp-release i18n php languages/my-plugin-lv.po
+npx -p @wpelevator/wp-release -p @wpelevator/wp-gettext wp-release i18n php languages/my-plugin-lv.po
 ```
 
 ```text
@@ -21,6 +21,8 @@ npx @wpelevator/wp-release i18n php languages/my-plugin-lv.po
 ```
 
 Each command prints the path that it wrote. Add `--check` to compare the outputs without writing, which exits with `2` on a missing or stale file. To produce the POT that translators start from, see [Extract a POT file](internationalization.md).
+
+The compilers need the optional `@wpelevator/wp-gettext` package, like the other `i18n` commands. Install it next to `@wpelevator/wp-release` with `npm install --save-dev @wpelevator/wp-gettext`; without it, the commands exit with `2` and print that install command, as described in [Install the translation tools](internationalization.md#install-the-translation-tools).
 
 ## Details
 
@@ -46,6 +48,6 @@ A script map is a JSON object from normalized package-relative source references
 
 JSON filenames are `<domain>-<Language>-<md5(runtime-path)>.json`; the WordPress `default` domain uses `<Language>-<md5(runtime-path)>.json`. WordPress's `.min.js` normalization applies consistently to grouping, hashing and the JSON `source`. Jed keys preserve context through `\u0004`, plural arrays contain all translated forms, and revision dates come from the PO metadata. `.l10n.php` writes safely escaped data arrays with NUL-separated plural translations; catalog text is never treated as executable PHP.
 
-The extraction and compilation primitives are in the standalone [`@wpelevator/wp-gettext`](https://www.npmjs.com/package/@wpelevator/wp-gettext) package, without the repository and release tooling, and `wp-release` depends on it. See its README to use them in your own scripts.
+The extraction and compilation primitives are in the standalone [`@wpelevator/wp-gettext`](https://www.npmjs.com/package/@wpelevator/wp-gettext) package, without the repository and release tooling, which `wp-release` imports when an `i18n` command runs. See its README to use them in your own scripts.
 
 The package can be installed and used in any WordPress plugin or theme project; repository package selection is optional, and directory mode works without a wp-release config.

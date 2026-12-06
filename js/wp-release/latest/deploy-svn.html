@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -310,7 +311,7 @@ wp-release deploy svn --from-zip my-plugin.1.2.0.zip <span class="token paramete
 <li><code>--version</code> defaults to <code>--svn-tag</code>, then the <code>Version</code> header of the deployed files; when <code>--version</code> and <code>--svn-tag</code> are both set they must match.</li>
 <li>Pre-release versions like <code>1.0.0-rc.1</code> can be tagged, but syncing one to <code>trunk/</code> warns, since trunk is for the development version.</li>
 <li><code>--trunk</code> without <code>--svn-tag</code> works but warns, to remind you that updating trunk alone doesn't create a version tag for stable downloads.</li>
-<li>A version mismatch throws a <code>VersionMismatchError</code>, a <code>ValidationError</code> with the <code>mismatches</code> and a problem for each, with its file and line. See <a href="library.html#logging">Logging</a>.</li>
+<li>A version mismatch throws a <code>VersionMismatchError</code>, a <code>ValidationError</code> with the <code>mismatches</code> and a problem for each, with its file and line. See <a href="library.html#handle-errors">Handle errors</a>.</li>
 </ul>
 
   </div>

@@ -41,7 +41,7 @@ With the `github` log format, the CLI uses current GitHub Actions features to re
 | `text` | Plain text. The default outside GitHub Actions. |
 | `github` | GitHub Actions annotations and job summaries. The default when `GITHUB_ACTIONS=true`. `--ci` is a shorthand for it. |
 
-Pass `--log-format text` for plain text in GitHub Actions. The GitHub Actions always use the `github` log format. Only the CLI checks `GITHUB_ACTIONS`: the library classes don't read the environment, and choose the format by the [writer](library.md#logging) they get.
+Pass `--log-format text` for plain text in GitHub Actions. The GitHub Actions always use the `github` log format. Only the CLI checks `GITHUB_ACTIONS`: `execute()`, `deploySvn()` and `deployGit()` of the [library](library.md) don't read the environment, and log plain text.
 
 Errors, warnings and notices are printed as [workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands), so they show up as annotations on the run and on the files of a pull request:
 

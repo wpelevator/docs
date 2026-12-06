@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -140,7 +141,9 @@
     </div>
   </header>
   <div class="prose">
-    <p>This package has no command. <a href="https://www.npmjs.com/package/@wpelevator/wp-release"><code>@wpelevator/wp-release</code></a> provides <code>i18n pot</code>, <code>i18n audit</code>, <code>i18n mo</code>, <code>i18n json</code> and <code>i18n php</code> commands that use it, with configuration for monorepo packages.</p>
+    <p>This package has no command. <a href="https://www.npmjs.com/package/@wpelevator/wp-release"><code>@wpelevator/wp-release</code></a> provides <code>i18n pot</code>, <code>i18n audit</code>, <code>i18n mo</code>, <code>i18n json</code> and <code>i18n php</code> commands that use it, with configuration for monorepo packages. wp-release lists this package as an optional peer dependency, so install both to run them:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/wp-release @wpelevator/wp-gettext</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
   </div>
 </article>

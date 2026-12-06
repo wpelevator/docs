@@ -46,7 +46,7 @@ The sections below have the workflows, the data they pass between steps and what
 npm install --save-dev @wpelevator/wp-release
 ```
 
-Projects without Node.js can run the same flow with [PHP Changesets](../../../php/php-changesets/docs/index.md).
+Projects without Node.js can run the same flow with [PHP Changesets](https://wpelevator.github.io/docs/php/php-changesets/latest/).
 
 ## Check pull requests
 

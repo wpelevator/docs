@@ -86,6 +86,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -234,12 +235,15 @@ All versions match 1.4.2.
 </table>
 </div>
 <p>WordPress.org themes are released by uploading a ZIP, so <code>deploy svn</code> is for plugins only. Use <a href="build-a-zip.html"><code>zip</code></a> to build a theme upload.</p>
-<p>Projects without Node.js can use <a href="../../../php/php-changesets/latest/index.html">PHP Changesets</a> (<code>wpelevator/php-changesets</code>), which runs the same changeset workflow with PHP and Git alone.</p>
+<p>To release from your own scripts without the command line, use the changeset engine of wp-release on its own, <a href="https://wpelevator.github.io/docs/js/changesets/latest/"><code>@wpelevator/changesets</code></a>. Projects without Node.js can use <a href="https://wpelevator.github.io/docs/php/php-changesets/latest/">PHP Changesets</a> (<code>wpelevator/php-changesets</code>), which runs the same changeset workflow with PHP and Git alone.</p>
 <h2 id="install" tabindex="-1"><a class="header-anchor" href="#install">Install</a></h2>
 <p>Run commands with <code>npx</code> as above, or add the package to your project:</p>
 <div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/wp-release</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>Node.js 22.12 or later is required. SVN deployments also need the <code>svn</code> command line client. Git deployments and changeset commands need Git.</p>
+<p>The <a href="internationalization.html"><code>i18n</code> commands</a> also need <code>@wpelevator/wp-gettext</code>, an optional peer dependency that brings the PHP and JavaScript parsers. Projects that don't extract or compile translations don't install it, and no other command loads it:</p>
+<div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/wp-gettext</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>The package is an ES module with TypeScript declarations. CommonJS projects can load it with <code>require( '@wpelevator/wp-release' )</code> on Node.js 22.12 or later.</p>
 <p>Zero-install examples in these docs use <code>npx @wpelevator/wp-release</code>, because <code>npx wp-release</code> alone runs an unrelated npm package until this one is installed. After <code>npm install</code>, <code>npx wp-release</code> and <code>wp-release</code> in npm scripts are the same command.</p>
 <h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference">Reference</a></h2>

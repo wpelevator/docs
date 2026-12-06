@@ -73,7 +73,7 @@ Created v1.5.0
 
 To run these steps in GitHub Actions, see [Release from GitHub Actions](release-workflow.md). For several packages in one repository, see [Release a monorepo](monorepo-releases.md). For release candidates and test builds, see [Pre-releases and snapshots](prereleases.md). The commands read Changesets-style Markdown and keep to its frontmatter format, with `package-name: patch|minor|major` entries, rather than general YAML or the Changesets pre mode.
 
-Projects that don't use Node.js can run the same workflow with [PHP Changesets](../../../php/php-changesets/docs/index.md), a Composer package that needs only PHP and Git. Its `changeset add`, `changeset status`, `changeset version` and `changeset tag` commands take the options of the commands here, read the same changeset files and print the same release plans, with a PHP config file in place of `wp-release.config.*`. Use `wp-release` when the project already builds with Node.js, or to also build ZIPs, translations and WordPress.org deploys; see the [comparison](../../../php/php-changesets/docs/comparison.md) for the differences.
+Projects that don't use Node.js can run the same workflow with [PHP Changesets](https://wpelevator.github.io/docs/php/php-changesets/latest/), a Composer package that needs only PHP and Git. Its `changeset add`, `changeset status`, `changeset version` and `changeset tag` commands take the options of the commands here, read the same changeset files and print the same release plans, with a PHP config file in place of `wp-release.config.*`. Use `wp-release` when the project already builds with Node.js, or to also build ZIPs, translations and WordPress.org deploys; see the [comparison](https://wpelevator.github.io/docs/php/php-changesets/latest/comparison.html) for the differences.
 
 ## Add a changeset
 
@@ -98,7 +98,7 @@ changelogEntry: ( { changeset, commit } ) =>
 		: changeset.summary,
 ```
 
-The `changeset version` result lists each release with its `package`, `bump`, `currentVersion`, `nextVersion` and `changelog` entries, a Markdown list like the one added to `CHANGELOG.md`. Use it to name and describe the release pull request in a repository script, or call `versionChangesets()` from the library and format the entries of each release with `formatChangelogEntries( release.changesets )`.
+The `changeset version` result lists each release with its `package`, `bump`, `currentVersion`, `nextVersion` and `changelog` entries, a Markdown list like the one added to `CHANGELOG.md`. Use it to name and describe the release pull request in a repository script, or call `versionChangesets()` from the library and format the entries of each release with `formatChangelogEntries( release.changesets )`. The library functions come from [`@wpelevator/changesets`](https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html), which you can also install on its own to release from a script without the command line.
 
 ## Tag a release
 

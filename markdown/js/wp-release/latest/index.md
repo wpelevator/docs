@@ -43,7 +43,7 @@ No config file is needed to start. [Try it on your plugin in a minute](quickstar
 
 WordPress.org themes are released by uploading a ZIP, so `deploy svn` is for plugins only. Use [`zip`](build-a-zip.md) to build a theme upload.
 
-Projects without Node.js can use [PHP Changesets](../../../php/php-changesets/docs/index.md) (`wpelevator/php-changesets`), which runs the same changeset workflow with PHP and Git alone.
+To release from your own scripts without the command line, use the changeset engine of wp-release on its own, [`@wpelevator/changesets`](https://wpelevator.github.io/docs/js/changesets/latest/). Projects without Node.js can use [PHP Changesets](https://wpelevator.github.io/docs/php/php-changesets/latest/) (`wpelevator/php-changesets`), which runs the same changeset workflow with PHP and Git alone.
 
 ## Install
 
@@ -54,6 +54,12 @@ npm install --save-dev @wpelevator/wp-release
 ```
 
 Node.js 22.12 or later is required. SVN deployments also need the `svn` command line client. Git deployments and changeset commands need Git.
+
+The [`i18n` commands](internationalization.md) also need `@wpelevator/wp-gettext`, an optional peer dependency that brings the PHP and JavaScript parsers. Projects that don't extract or compile translations don't install it, and no other command loads it:
+
+```bash
+npm install --save-dev @wpelevator/wp-gettext
+```
 
 The package is an ES module with TypeScript declarations. CommonJS projects can load it with `require( '@wpelevator/wp-release' )` on Node.js 22.12 or later.
 

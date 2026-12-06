@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -229,7 +230,7 @@ wp-release deploy <span class="token function">git</span> packages/my-plugin --s
 </ol>
 <p>To release a tag again, for example after a release with the wrong files, delete the tag in the repository (<code>git push &lt;url&gt; :refs/tags/&lt;tag&gt;</code>) and run the deploy again. There's no flag for replacing a tag, since installs, Composer and GitHub Actions pins trust that a published tag doesn't change.</p>
 <h2 id="messages-and-credentials" tabindex="-1"><a class="header-anchor" href="#messages-and-credentials">Messages and credentials</a></h2>
-<p><code>--dry-run</code> runs everything except the push. <code>--message</code> sets the commit message, which defaults to <code>Release &lt;tag or branch&gt; from &lt;source commit&gt;</code>. Credentials come from git, like a credential helper or an SSH key, and credentials in URLs are never printed. For an HTTPS repository on <code>github.com</code>, or on the host of <code>GITHUB_SERVER_URL</code> like GitHub Enterprise Server, the <code>GITHUB_TOKEN</code> environment variable is sent as an authorization header, like <code>actions/checkout</code> does, so the token stays out of the URL, the git arguments and the repository config, and it replaces the header that <code>actions/checkout</code> persists. Pass <code>token</code> to <code>resolveGitDeployOptions()</code> for another HTTPS host. The commit needs a git identity (<code>user.name</code> and <code>user.email</code>).</p>
+<p><code>--dry-run</code> runs everything except the push. <code>--message</code> sets the commit message, which defaults to <code>Release &lt;tag or branch&gt; from &lt;source commit&gt;</code>. Credentials come from git, like a credential helper or an SSH key, and credentials in URLs are never printed. For an HTTPS repository on <code>github.com</code>, or on the host of <code>GITHUB_SERVER_URL</code> like GitHub Enterprise Server, the <code>GITHUB_TOKEN</code> environment variable is sent as an authorization header, like <code>actions/checkout</code> does, so the token stays out of the URL, the git arguments and the repository config, and it replaces the header that <code>actions/checkout</code> persists. Pass <code>token</code> to <code>deployGit()</code> for another HTTPS host. The commit needs a git identity (<code>user.name</code> and <code>user.email</code>).</p>
 
   </div>
 </article>

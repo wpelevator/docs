@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html">chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -212,7 +213,7 @@
 </table>
 </div>
 <h2 id="config-reference" tabindex="-1"><a class="header-anchor" href="#config-reference">Config reference</a></h2>
-<p><code>defineConfig()</code> takes these top-level keys. Only <code>packages</code> is required.</p>
+<p><code>defineConfig()</code> takes these top-level keys. Only <code>packages</code> is required. The keys for packages, versions, tags, changelogs and dependents belong to the changeset engine, <a href="https://wpelevator.github.io/docs/js/changesets/latest/configuration.html"><code>@wpelevator/changesets</code></a>, which reads the same file; <code>files</code>, <code>integrity</code>, <code>i18n</code> and the <code>files</code>, <code>deploy</code> and <code>i18n</code> of a package group are the settings of wp-release.</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
 <thead>

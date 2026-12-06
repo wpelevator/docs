@@ -32,7 +32,7 @@ The names below are scoped to their commands. `--output` selects the primary art
 | Branch and tag to release to | `--branch <name>`, `--tag <name>` | | `branch`, `tag` | Refs written by `deploy git` in the Git repository, distinct from the git tag that `version-check` compares. |
 | Source history | `--split-prefix <dir>` | | `splitPrefix` | Directory of a monorepo package whose history, split into its own commits like `git subtree split` does, becomes the source history of `deploy git` releases. |
 | SVN credentials | `--svn-username <name>`, `SVN_USERNAME` and `SVN_PASSWORD` env vars | `svn-username`, `svn-password` | `svnUsername`, `svnPassword` | Needed only to commit. There's no password flag, since it would show in the process list; the action inputs and library options fall back to the env vars. |
-| Log format | `--log-format <text\|github>`, `--ci` for `github` | always `github` | `writer: new TextWriter()` or `new GitHubActionsWriter()` | How the log is printed: plain text, or GitHub Actions annotations and job summaries. Each name matches the start of its writer class. |
+| Log format | `--log-format <text\|github>`, `--ci` for `github` | always `github` | | How the log is printed: plain text, or GitHub Actions annotations and job summaries. `execute()`, `deploySvn()` and `deployGit()` log plain text. |
 | Release config | `--config <path>` | `config` in ZIP, checksums and SVN actions | `configFile` | Explicit JavaScript config path for package selection, integrity settings or deployment. |
 | Release tag format | `--tag-format <format>` | `tag-format` in SVN action | `tagFormat` | How `release-ref` identifies a package and its version. |
 | Release ref to deploy | `--release-ref <ref>` | `release-ref` in SVN action | `ref` | Read configured packages and deployment targets from a release ref. |
@@ -42,4 +42,4 @@ CLI JSON results use camelCase keys like `zipPath`, and GitHub Action outputs us
 
 The ZIP CLI result uses `checksumsEmbedded` for the package-relative embedded manifest path. Its `signatures` array includes external absolute paths and embedded package-relative paths, while `checksumsSignatures` contains only manifest signatures. The ZIP action exposes those locations as `checksums-embedded`, `signatures` for external signatures, and `signatures-embedded` for embedded signatures, so asset uploads receive local files. With CLI `--github-output`, signature arrays remain in the JSON `result` output.
 
-Library classes are named after the capability (`SvnDeploy`, `Svn`, `GitDeploy`) without repeating "release".
+Library functions are named after the job (`zipPackage()`, `deploySvn()`, `deployGit()`) without repeating "release".

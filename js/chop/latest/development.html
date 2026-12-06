@@ -87,6 +87,7 @@
     <span>Package</span>
     <select data-navigate autocomplete="off">
       <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
         <option value="/docs/js/checksums/latest/index.html">checksums</option>
         <option value="/docs/js/chop/latest/index.html" selected>chop</option>
         <option value="/docs/js/fileset/latest/index.html">fileset</option>
@@ -177,6 +178,126 @@
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>To run the server from a checkout, use <code>npm start --workspace @wpelevator/chop -- --data ./uploads</code>.</p>
 <p>The source runs directly with Node's type stripping through the <code>wpelevator-source</code> export condition, and <code>dist</code> is only for publishing. Tests are co-located <code>*.test.ts</code> files that use <code>node:test</code>. <code>src/test-fixtures.ts</code> creates temporary data directories and generates the images with sharp, so there are no binary fixtures.</p>
+<h2 id="source-layout" tabindex="-1"><a class="header-anchor" href="#source-layout">Source layout</a></h2>
+<p>Each file in <code>src/</code> has one job. <code>src/index.ts</code> lists the public API.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.ts</code></td>
+<td>The <code>ChopSettings</code> type, the defaults, <code>createConfig()</code> and <code>configWarnings()</code></td>
+</tr>
+<tr>
+<td><code>config-checks.ts</code></td>
+<td>Checks of plain values: integer ranges, widths, schemes, formats and the purge token</td>
+</tr>
+<tr>
+<td><code>config-origins.ts</code></td>
+<td>Checks of the origin URL, <code>originAuth</code> and <code>allowedHosts</code></td>
+</tr>
+<tr>
+<td><code>config-s3.ts</code></td>
+<td>Checks of the S3 connection and of the cache and index locations</td>
+</tr>
+<tr>
+<td><code>config-env.ts</code></td>
+<td><code>configFromEnv()</code>, which reads the <code>CHOP_*</code> and <code>AWS_*</code> variables</td>
+</tr>
+<tr>
+<td><code>errors.ts</code></td>
+<td><code>ChopError</code>, its codes and the HTTP status of each code</td>
+</tr>
+<tr>
+<td><code>limiter.ts</code></td>
+<td><code>createLimiter()</code>: the cap on concurrent work and the queue behind it</td>
+</tr>
+<tr>
+<td><code>handler.ts</code></td>
+<td><code>createHandler()</code>: URL parsing, scheme match, purge and dispatch</td>
+</tr>
+<tr>
+<td><code>responses.ts</code></td>
+<td>Text, error and image responses, and the <code>If-None-Match</code> check</td>
+</tr>
+<tr>
+<td><code>variants.ts</code></td>
+<td><code>createVariants()</code>: encodes, picks the format and caches the output</td>
+</tr>
+<tr>
+<td><code>variant-keys.ts</code></td>
+<td>Hashes of originals and variants, and the keys in a store</td>
+</tr>
+<tr>
+<td><code>variant-records.ts</code></td>
+<td>The records of sizes and choices, and the ETag of an output</td>
+</tr>
+<tr>
+<td><code>records.ts</code>, <code>store/</code></td>
+<td>The index of records, and the disk, S3 and guarded stores</td>
+</tr>
+<tr>
+<td><code>cache-admin.ts</code>, <code>cache-cli.ts</code></td>
+<td>Purge and prune of a store, and the <code>chop cache</code> command</td>
+</tr>
+<tr>
+<td><code>scheme*.ts</code>, <code>query.ts</code>, <code>paths.ts</code></td>
+<td>URL schemes, query parameters and safe paths</td>
+</tr>
+<tr>
+<td><code>pipeline.ts</code>, <code>geometry.ts</code>, <code>format.ts</code>, <code>encode.ts</code>, <code>source.ts</code>, <code>accept.ts</code>, <code>jpeg-quality.ts</code></td>
+<td>Image processing and format negotiation</td>
+</tr>
+<tr>
+<td><code>origins/index.ts</code>, <code>origins/local.ts</code>, <code>origins/types.ts</code></td>
+<td>The origin of a handler, and the data directory origin</td>
+</tr>
+<tr>
+<td><code>origins/http.ts</code></td>
+<td><code>createHttpOrigin()</code>: the target of a reference and conditional downloads</td>
+</tr>
+<tr>
+<td><code>origins/http-types.ts</code></td>
+<td>The settings, request signer and error describer types of the HTTP origin</td>
+</tr>
+<tr>
+<td><code>origins/http-download.ts</code></td>
+<td>One guarded GET request: pinned addresses, no redirects, size and time limits</td>
+</tr>
+<tr>
+<td><code>origins/http-errors.ts</code></td>
+<td>Errors of upstream requests</td>
+</tr>
+<tr>
+<td><code>origins/http-validators.ts</code></td>
+<td>The ETag and <code>Last-Modified</code> validators of each URL</td>
+</tr>
+<tr>
+<td><code>origins/allowed-hosts.ts</code></td>
+<td>The allow-list of hosts, and the parsing and checks of source URLs</td>
+</tr>
+<tr>
+<td><code>origins/ssrf.ts</code></td>
+<td>Blocked address ranges and the checked DNS lookup</td>
+</tr>
+<tr>
+<td><code>origins/s3.ts</code>, <code>origins/sigv4.ts</code></td>
+<td>The S3 origin and its request signatures</td>
+</tr>
+<tr>
+<td><code>server.ts</code>, <code>cli.ts</code>, <code>bin/chop.ts</code></td>
+<td>The <code>node:http</code> server and the <code>chop</code> command</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Network and file write code stays in <code>server.ts</code>, <code>cli.ts</code>, <code>store/</code>, <code>origins/http-download.ts</code> and <code>origins/ssrf.ts</code>. A test in <code>handler.test.ts</code> checks that the other files of <code>src/</code> and <code>src/origins/</code> have none.</p>
+<p>Imports point one way. <code>errors.ts</code> imports nothing, and <code>limiter.ts</code> only <code>errors.ts</code>. The <code>config-*.ts</code> files import only types from <code>config.ts</code>, which imports their checks. <code>origins/</code> and <code>store/</code> import only types from <code>config.ts</code>, plus <code>errors.ts</code>, <code>limiter.ts</code> and <code>paths.ts</code>, and never <code>handler.ts</code> or <code>variants.ts</code>. In <code>origins/</code>, the HTTP origin types live in <code>http-types.ts</code>, so <code>http-download.ts</code> doesn't import <code>http.ts</code>.</p>
 
   </div>
 </article>

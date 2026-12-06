@@ -24,7 +24,7 @@ A config file is needed for monorepos, deploy targets, translation settings and 
 
 ## Config reference
 
-`defineConfig()` takes these top-level keys. Only `packages` is required.
+`defineConfig()` takes these top-level keys. Only `packages` is required. The keys for packages, versions, tags, changelogs and dependents belong to the changeset engine, [`@wpelevator/changesets`](https://wpelevator.github.io/docs/js/changesets/latest/configuration.html), which reads the same file; `files`, `integrity`, `i18n` and the `files`, `deploy` and `i18n` of a package group are the settings of wp-release.
 
 | Key | What it sets | Details |
 |---|---|---|

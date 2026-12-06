@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Coming from @changesets/cli – changesets | WP Elevator Docs</title>
+  <meta name="description" content="Map the commands, config keys and files of @changesets/cli to the functions of @wpelevator/changesets and the wp-release changeset commands.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/latest/coming-from-changesets.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Coming from @changesets/cli – changesets">
+  <meta property="og:description" content="Map the commands, config keys and files of @changesets/cli to the functions of @wpelevator/changesets and the wp-release changeset commands.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html#article",
+      "headline": "Coming from @changesets/cli",
+      "description": "Map the commands, config keys and files of @changesets/cli to the functions of @wpelevator/changesets and the wp-release changeset commands.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Coming from @changesets/cli", "item": "https://wpelevator.github.io/docs/js/changesets/latest/coming-from-changesets.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/latest/release-from-a-script.html">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/latest/coming-from-changesets.html" aria-current="page">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/latest/configuration.html">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/latest/api.html">API reference</a></li>
+    <li><a href="/docs/js/changesets/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Coming from @changesets/cli</h1><p class="lede">Map the commands, config keys and files of @changesets/cli to the functions of @wpelevator/changesets and the wp-release changeset commands.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/latest/coming-from-changesets.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/latest/coming-from-changesets.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Keep your <code>.changeset</code> directory and your pending changesets: add a config file that names packages by their <code>package.json</code> name, and the functions read the files that <code>@changesets/cli</code> wrote.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>@changesets/cli</th>
+<th>Library</th>
+<th>Command line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changeset</code> or <code>changeset add</code></td>
+<td><code>addChangeset()</code></td>
+<td><code>wp-release changeset add</code></td>
+</tr>
+<tr>
+<td><code>changeset add --empty</code></td>
+<td><code>addChangeset()</code> with <code>packages: {}</code></td>
+<td><code>wp-release changeset add --empty</code></td>
+</tr>
+<tr>
+<td><code>changeset status</code></td>
+<td><code>getChangesetStatus()</code></td>
+<td><code>wp-release changeset status</code></td>
+</tr>
+<tr>
+<td><code>changeset version</code></td>
+<td><code>versionChangesets()</code></td>
+<td><code>wp-release changeset version</code></td>
+</tr>
+<tr>
+<td><code>changeset version --snapshot &lt;tag&gt;</code></td>
+<td><code>versionChangesets()</code> with <code>snapshot</code></td>
+<td><code>wp-release changeset version --snapshot &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td><code>changeset pre enter &lt;tag&gt;</code>, then <code>changeset version</code></td>
+<td><code>versionChangesets()</code> with <code>prerelease</code>, without a pre mode</td>
+<td><code>wp-release changeset version --prerelease &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td><code>changeset tag</code></td>
+<td><code>tagChangesets()</code></td>
+<td><code>wp-release changeset tag</code></td>
+</tr>
+<tr>
+<td><code>changeset publish</code></td>
+<td>none: run <code>npm publish</code> after tagging</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The command line is the <code>changeset</code> command of <a href="https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html"><code>@wpelevator/wp-release</code></a>, which calls this library.</p>
+<h2 id="read-your-existing-changesets" tabindex="-1"><a class="header-anchor" href="#read-your-existing-changesets">Read your existing changesets</a></h2>
+<p>In a monorepo set up for <code>@changesets/cli</code>, with <code>@me/core</code> and <code>@me/cli</code> in <code>packages/</code>, a <code>.changeset/config.json</code>, its <code>README.md</code>, a pending <code>brave-dogs-sing.md</code> with <code>&quot;@me/core&quot;: minor</code> and an empty <code>quiet-cats-nap.md</code> from <code>changeset add --empty</code>, add <code>wp-release.config.js</code>:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> defineConfig<span class="token punctuation">,</span> packageJsonVersion <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token function">defineConfig</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">baseBranch</span><span class="token operator">:</span> <span class="token string">'main'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">packages</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+		<span class="token punctuation">{</span>
+			<span class="token literal-property property">glob</span><span class="token operator">:</span> <span class="token string">'packages/*'</span><span class="token punctuation">,</span>
+			<span class="token literal-property property">idFrom</span><span class="token operator">:</span> <span class="token string">'package.json#name'</span><span class="token punctuation">,</span>
+			<span class="token literal-property property">version</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">from</span><span class="token operator">:</span> <span class="token function">packageJsonVersion</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token literal-property property">to</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token function">packageJsonVersion</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+		<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Then version with a <code>release.js</code>:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> versionChangesets <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> releases <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">versionChangesets</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span> <span class="token keyword">const</span> release <span class="token keyword">of</span> releases <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+		<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>package<span class="token punctuation">.</span>name <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>currentVersion <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> → </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>nextVersion <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span>
+	<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">node</span> release.js</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">@me/core: 1.0.0 → 1.1.0</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Both changeset files are gone, and <code>config.json</code> and <code>README.md</code> are left alone. The new entry goes above the entries that <code>@changesets/cli</code> wrote in <code>packages/core/CHANGELOG.md</code>:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text"># @me/core
+
+## 1.1.0 (&lt;date&gt;)
+
+- Add a retry option.
+
+## 1.0.0
+
+### Major Changes
+
+- 1a2b3c4: First release.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Without <code>idFrom: 'package.json#name'</code>, packages are named by their path, like <code>packages/core</code>, and the run fails:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">ValidationError: Changeset brave-dogs-sing.md refers to unknown package &quot;@me/core&quot;.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="the-changeset-files" tabindex="-1"><a class="header-anchor" href="#the-changeset-files">The changeset files</a></h2>
+<p>The functions read every <code>.md</code> file of the changeset directory, <code>.changeset</code> by default, except the ones whose names start with <code>README</code>. Each file is the format of <code>@changesets/cli</code>:</p>
+<ul>
+<li>frontmatter between <code>---</code> lines, with one <code>name: bump</code> line for each package, where the name is bare, in double quotes or in single quotes, and the bump is <code>patch</code>, <code>minor</code> or <code>major</code>;</li>
+<li>the release note after the frontmatter.</li>
+</ul>
+<p>Frontmatter without lines is an empty changeset, which releases nothing, and which <code>getChangesetStatus()</code> counts as the changeset of a branch that needs no release. The frontmatter is read line by line, not as YAML: a <code>none</code> bump, a comment or any other line fails with <code>Invalid package bump on line &lt;n&gt; of changeset &lt;file&gt;</code>. Other files in the directory, like <code>config.json</code> and the <code>pre.json</code> of a pre mode, aren't read.</p>
+<p><code>addChangeset()</code> writes the same format, with the names in double quotes.</p>
+<h2 id="the-config" tabindex="-1"><a class="header-anchor" href="#the-config">The config</a></h2>
+<p>The config is a JavaScript file, <code>wp-release.config.js</code>, <code>.mjs</code> or <code>.cjs</code>, instead of <code>.changeset/config.json</code>, and each package group says which files hold its version; see <a href="./configuration.html">Configure packages</a>.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>.changeset/config.json</code></th>
+<th><code>wp-release.config.js</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseBranch</code></td>
+<td><code>baseBranch</code>, with <code>remote</code>, <code>origin</code> by default.</td>
+</tr>
+<tr>
+<td><code>changelog</code></td>
+<td><code>changelogEntry</code>, a callback that formats the entry of each changeset, and <code>releaseNotes</code> for the notes of a tag.</td>
+</tr>
+<tr>
+<td><code>updateInternalDependencies</code></td>
+<td>No match. <code>dependents</code> re-releases the packages that depend on a released package when its next version is outside their declared range, or always, and updates their range.</td>
+</tr>
+<tr>
+<td><code>ignore</code></td>
+<td><code>exclude</code> of a package group leaves the package out.</td>
+</tr>
+<tr>
+<td><code>fixed</code>, <code>linked</code></td>
+<td>None.</td>
+</tr>
+<tr>
+<td><code>access</code>, <code>commit</code>, <code>privatePackages</code></td>
+<td>None: the functions don't publish or commit.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The changelog differs too. Each version heading has the date, like <code>## 1.1.0 (2026-12-06)</code>, and the entries are one list, without the <code>### Minor Changes</code> groups and the commit hashes. A <code>changelogEntry</code> callback can add a link to the commit that added each changeset.</p>
+<h2 id="next-steps" tabindex="-1"><a class="header-anchor" href="#next-steps">Next steps</a></h2>
+<ul>
+<li><a href="./release-from-a-script.html">Release from a script</a>: add, check, version and tag.</li>
+<li><a href="./configuration.html">Configure packages</a>: version files, dependents and the callbacks.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/latest/release-from-a-script.html"><small>Previous</small>Release from a script</a><a rel="next" href="/docs/js/changesets/latest/configuration.html"><small>Next</small>Configure packages</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>
