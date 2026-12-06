@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>API reference – changesets (v0.1.0) | WP Elevator Docs</title>
+  <meta name="description" content="Every export of @wpelevator/changesets, grouped by task, and the errors that it throws.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/api.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/v0.1.0/api.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="API reference – changesets (v0.1.0)">
+  <meta property="og:description" content="Every export of @wpelevator/changesets, grouped by task, and the errors that it throws.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/api.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/api.html#article",
+      "headline": "API reference",
+      "description": "Every export of @wpelevator/changesets, grouped by task, and the errors that it throws.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/api.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/api.html",
+      "inLanguage": "en",
+      "version": "v0.1.0",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "v0.1.0", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "API reference", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/api.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/changesets/latest/api.html">latest</option>
+      <option value="/docs/js/changesets/v0.1.0/api.html" selected>v0.1.0</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/v0.1.0/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/release-from-a-script.html">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/coming-from-changesets.html">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/configuration.html">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/api.html" aria-current="page">API reference</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">v0.1.0</span></li>
+  </ol>
+</nav>
+<p class="notice" role="note">This is the documentation of <strong>v0.1.0</strong>. <a href="/docs/js/changesets/latest/api.html">Read the latest version</a>.</p>
+<article>
+  <header class="page-head">
+    <h1>API reference</h1><p class="lede">Every export of @wpelevator/changesets, grouped by task, and the errors that it throws.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/v0.1.0/api.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/v0.1.0/api.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Every export, grouped by task. The package is ESM only and ships its TypeScript types.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> versionChangesets <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="release" tabindex="-1"><a class="header-anchor" href="#release">Release</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addChangeset( input )</code></td>
+<td>Writes a changeset file and returns its path.</td>
+</tr>
+<tr>
+<td><code>getChangesetStatus( input )</code></td>
+<td>Lists the changed packages and the ones without a changeset.</td>
+</tr>
+<tr>
+<td><code>versionChangesets( input )</code></td>
+<td>Applies the pending changesets to the version files and changelogs.</td>
+</tr>
+<tr>
+<td><code>tagChangesets( input )</code></td>
+<td>Tags the versioned releases and returns their titles and notes.</td>
+</tr>
+<tr>
+<td><code>getChangesetReleasePlan( input )</code></td>
+<td>Lists the pending releases, or <code>undefined</code> without a config or a detected project.</td>
+</tr>
+<tr>
+<td><code>getChangesetPackages( input )</code></td>
+<td>Lists the released packages with their current versions.</td>
+</tr>
+<tr>
+<td><code>getConfiguredPackages( input )</code></td>
+<td>Lists every configured package with its package group.</td>
+</tr>
+<tr>
+<td><code>ChangesetRelease</code></td>
+<td>A class with a method for each of the above, bound to one repository.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The options and results are in <a href="./release-from-a-script.html">Release from a script</a>.</p>
+<h2 id="configuration" tabindex="-1"><a class="header-anchor" href="#configuration">Configuration</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>defineConfig( config )</code></td>
+<td>Returns the config, with type checking.</td>
+</tr>
+<tr>
+<td><code>loadChangesetConfig( input )</code></td>
+<td>Loads and checks a config file.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_CONFIG_FILES</code></td>
+<td>The config file names looked up in the repository root.</td>
+</tr>
+<tr>
+<td><code>packageJsonVersion()</code>, <code>composerJsonVersion()</code>, <code>wordpressPluginVersion()</code>, <code>wordpressThemeVersion()</code>, <code>wordpressStableTag()</code>, <code>phpConstantVersion()</code>, <code>gitTagVersion()</code></td>
+<td>The version file descriptors of <code>version.from</code> and <code>version.to</code>.</td>
+</tr>
+<tr>
+<td><code>resolveSingleProjectConfig( cwd, options, tagFormat, optionNames )</code></td>
+<td>Returns the config of a repository without a config file.</td>
+</tr>
+<tr>
+<td><code>VERSION_KINDS</code></td>
+<td>The descriptor kinds that <code>versionFrom</code> accepts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The keys are in <a href="./configuration.html">Configure packages</a>.</p>
+<h2 id="changesets-and-changelogs" tabindex="-1"><a class="header-anchor" href="#changesets-and-changelogs">Changesets and changelogs</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHANGESET_BUMPS</code></td>
+<td><code>[ 'patch', 'minor', 'major' ]</code>.</td>
+</tr>
+<tr>
+<td><code>parseChangeset( contents, fileName )</code></td>
+<td>Parses a changeset file.</td>
+</tr>
+<tr>
+<td><code>formatChangeset( { packages, summary } )</code></td>
+<td>Formats a changeset file.</td>
+</tr>
+<tr>
+<td><code>getChangesetBump( changesets, name )</code></td>
+<td>Returns the largest bump of a package in a list of changesets.</td>
+</tr>
+<tr>
+<td><code>getNextVersion( version, bump )</code></td>
+<td>Returns the SemVer version after a bump.</td>
+</tr>
+<tr>
+<td><code>formatChangelogEntries( changesets )</code></td>
+<td>Formats the summaries of changesets as a Markdown list.</td>
+</tr>
+<tr>
+<td><code>formatChangelogList( entries )</code></td>
+<td>Formats entries as a Markdown list.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="packages-tags-and-versions" tabindex="-1"><a class="header-anchor" href="#packages-tags-and-versions">Packages, tags and versions</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatTag( format, pkg, version )</code></td>
+<td>Formats a tag, or the tag prefix of a package with an empty version.</td>
+</tr>
+<tr>
+<td><code>formatTemplate( format, pkg, version )</code></td>
+<td>Fills in <code>{name}</code>, <code>{path}</code> and <code>{version}</code>.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_TAG_FORMAT</code></td>
+<td><code>{path}/{version}</code>.</td>
+</tr>
+<tr>
+<td><code>isVersion()</code>, <code>isPrerelease()</code>, <code>compareVersions()</code></td>
+<td>Check and sort versions, including the four-part versions of WordPress plugins.</td>
+</tr>
+<tr>
+<td><code>getPrereleaseVersion()</code>, <code>getSnapshotVersion()</code></td>
+<td>Number pre-releases and snapshots.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ValidationError</code></td>
+<td>An invalid option or config, or a failed release check.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every function rejects with a <code>ValidationError</code> for an invalid option or config, an unknown package, a missing version or a version mismatch. It has <code>exitCode</code> <code>2</code>, for command lines, and <code>problems</code>, a list of failed checks with a <code>message</code> and an optional <code>file</code>, <code>line</code> and <code>title</code>. A failed versioning run puts every file that it changed back before it rejects. A failed Git command rejects with an error that has the command's <code>stderr</code>, with the credentials in URLs hidden.</p>
+<p>The <code>git</code> option takes a function of the <code>GitRunner</code> type, which gets the arguments of a Git command as <code>GitCommandInput</code> and returns its <code>GitCommandOutput</code>, so that tests can replace Git.</p>
+<h2 id="internal-entry" tabindex="-1"><a class="header-anchor" href="#internal-entry">Internal entry</a></h2>
+<p><code>@wpelevator/changesets/internal</code> exports the raw WordPress header and PHP constant readers, package discovery and the Git helpers that <code>@wpelevator/wp-release</code> reuses. It's for wp-release only and unstable: any release can change or remove its exports, including a patch release. Use the functions above in your own code.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/v0.1.0/configuration.html"><small>Previous</small>Configure packages</a><a rel="next" href="/docs/js/changesets/v0.1.0/development.html"><small>Next</small>Development</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

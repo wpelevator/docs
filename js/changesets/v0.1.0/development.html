@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Development – changesets (v0.1.0) | WP Elevator Docs</title>
+  <meta name="description" content="How the source of @wpelevator/changesets is organized into modules, to find the code of a setting or an operation and to build and test it.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/development.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/v0.1.0/development.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Development – changesets (v0.1.0)">
+  <meta property="og:description" content="How the source of @wpelevator/changesets is organized into modules, to find the code of a setting or an operation and to build and test it.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/development.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/development.html#article",
+      "headline": "Development",
+      "description": "How the source of @wpelevator/changesets is organized into modules, to find the code of a setting or an operation and to build and test it.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/development.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/development.html",
+      "inLanguage": "en",
+      "version": "v0.1.0",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "v0.1.0", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Development", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/development.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/changesets/latest/development.html">latest</option>
+      <option value="/docs/js/changesets/v0.1.0/development.html" selected>v0.1.0</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/v0.1.0/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/release-from-a-script.html">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/coming-from-changesets.html">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/configuration.html">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/api.html">API reference</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/development.html" aria-current="page">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">v0.1.0</span></li>
+  </ol>
+</nav>
+<p class="notice" role="note">This is the documentation of <strong>v0.1.0</strong>. <a href="/docs/js/changesets/latest/development.html">Read the latest version</a>.</p>
+<article>
+  <header class="page-head">
+    <h1>Development</h1><p class="lede">How the source of @wpelevator/changesets is organized into modules, to find the code of a setting or an operation and to build and test it.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/v0.1.0/development.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/v0.1.0/development.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>The source is TypeScript in <code>src/</code>, with tests next to the files they test (<code>*.test.ts</code>). The published package contains only the compiled <code>dist/</code> and the docs.</p>
+<div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> run build <span class="token parameter variable">--workspace</span> @wpelevator/changesets
+<span class="token function">npm</span> <span class="token builtin class-name">test</span> <span class="token parameter variable">--workspace</span> @wpelevator/changesets
+<span class="token function">npm</span> run lint <span class="token parameter variable">--workspace</span> @wpelevator/changesets</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>test</code> runs the <code>.ts</code> files directly with <code>node --test</code>, so it needs no build. <code>lint</code> runs ESLint, a <code>tsc</code> type check, <code>publint</code> and <code>attw</code>.</p>
+<h2 id="source-layout" tabindex="-1"><a class="header-anchor" href="#source-layout">Source layout</a></h2>
+<p>Each module does one job, and modules import each other directly, without barrel files. <code>src/index.ts</code> is the public entry and <code>src/internal.ts</code> the unstable <code>@wpelevator/changesets/internal</code> entry. <code>src/exports.test.ts</code> fails when either of them gains or loses a value export. Type exports are erased at runtime, so the test doesn't see them: check the <code>index.ts</code> and <code>internal.ts</code> diff and run <code>npm run lint</code>, whose <code>tsc</code> and <code>attw</code> steps catch a type that a consumer can no longer import.</p>
+<h3 id="release-operations" tabindex="-1"><a class="header-anchor" href="#release-operations">Release operations</a></h3>
+<p><code>ChangesetRelease</code> binds the repository, the config loader and the Git runner to <code>add()</code>, <code>version()</code>, <code>tag()</code> and <code>getStatus()</code>. It loads the configuration and delegates each operation to the functions of the modules below, which take the repository and the release context as arguments.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changeset-release.ts</code></td>
+<td><code>ChangesetRelease</code>, the function form of each operation, and loading the config, with the single-project fallback.</td>
+</tr>
+<tr>
+<td><code>changeset-release-types.ts</code></td>
+<td>The option and result types of the operations, and the <code>ReleaseContext</code> that they share.</td>
+</tr>
+<tr>
+<td><code>release-plan.ts</code></td>
+<td>Planning the releases of the pending changesets, and the status of the changed packages.</td>
+</tr>
+<tr>
+<td><code>release-versions.ts</code></td>
+<td>Selecting the releases that <code>version()</code> applies, as pre-releases or snapshots when asked.</td>
+</tr>
+<tr>
+<td><code>release-write.ts</code></td>
+<td>Writing the versions, dependency specs and changelogs of the releases, and putting every file back when a step fails.</td>
+</tr>
+<tr>
+<td><code>release-tagging.ts</code></td>
+<td>Creating and pushing the release tags with their titles and notes.</td>
+</tr>
+<tr>
+<td><code>release-tags.ts</code>, <code>release-title.ts</code></td>
+<td>Which packages and versions a tag run covers, and the title and notes of a release.</td>
+</tr>
+<tr>
+<td><code>release-repository.ts</code>, <code>git.ts</code></td>
+<td>Git commands behind a runner, so that tests can replace Git.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="configuration" tabindex="-1"><a class="header-anchor" href="#configuration">Configuration</a></h3>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changeset-config-types.ts</code></td>
+<td>The types of the config: package groups, version descriptors, dependents and the callbacks.</td>
+</tr>
+<tr>
+<td><code>changeset-config.ts</code></td>
+<td><code>defineConfig()</code>, <code>loadChangesetConfig()</code> and the config file lookup.</td>
+</tr>
+<tr>
+<td><code>version-descriptors.ts</code></td>
+<td>The helpers that describe where a version is read from and written to, like <code>packageJsonVersion()</code>.</td>
+</tr>
+<tr>
+<td><code>validate-config.ts</code></td>
+<td>Checking the shape and the settings of a loaded config, in the order that errors are reported.</td>
+</tr>
+<tr>
+<td><code>validate-dependents.ts</code></td>
+<td>Checking the <code>dependents</code> policy.</td>
+</tr>
+<tr>
+<td><code>validate-package-groups.ts</code></td>
+<td>Checking the package groups and their version descriptors.</td>
+</tr>
+<tr>
+<td><code>errors.ts</code></td>
+<td><code>ValidationError</code> and the <code>Problem</code> that it lists, with its exit code <code>2</code>.</td>
+</tr>
+<tr>
+<td><code>single-project.ts</code>, <code>option-names.ts</code></td>
+<td>The config of a repository without a config file, and the names that messages use for the options.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="packages-and-versions" tabindex="-1"><a class="header-anchor" href="#packages-and-versions">Packages and versions</a></h3>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changeset-packages.ts</code></td>
+<td>Discovering the packages of the groups, finding them by name or path, and the packages that a diff changes.</td>
+</tr>
+<tr>
+<td><code>package-globs.ts</code></td>
+<td>Matching package globs and scanning the directories.</td>
+</tr>
+<tr>
+<td><code>version-files.ts</code>, <code>wordpress-files.ts</code>, <code>json-files.ts</code></td>
+<td>Reading, writing and verifying the versions in <code>package.json</code>, <code>composer.json</code>, plugin and theme headers, readme <code>Stable tag</code> and PHP constants.</td>
+</tr>
+<tr>
+<td><code>versions.ts</code>, <code>tag-format.ts</code></td>
+<td>Comparing versions, numbering pre-releases and snapshots, and formatting tags.</td>
+</tr>
+<tr>
+<td><code>file-journal.ts</code></td>
+<td>Remembering files before they're written, to roll a failed run back.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="changesets-and-changelogs" tabindex="-1"><a class="header-anchor" href="#changesets-and-changelogs">Changesets and changelogs</a></h3>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changesets.ts</code></td>
+<td>The changeset types, parsing and formatting changeset files, and the next version of a bump.</td>
+</tr>
+<tr>
+<td><code>changeset-files.ts</code></td>
+<td>Reading, writing and consuming the changeset files of a directory.</td>
+</tr>
+<tr>
+<td><code>changelog-entries.ts</code></td>
+<td>Formatting the changelog entries of each release with the configured formatters.</td>
+</tr>
+<tr>
+<td><code>changelog.ts</code></td>
+<td>Reading and writing <code>CHANGELOG.md</code> and the changelog of a plugin readme.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="dependents" tabindex="-1"><a class="header-anchor" href="#dependents">Dependents</a></h3>
+<p>The dependents policy re-releases the packages that bundle a released package.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changeset-dependents.ts</code></td>
+<td>Adding the releases of dependents to a plan, selecting a plan for some packages, and checking that no dependent releases before its sources.</td>
+</tr>
+<tr>
+<td><code>dependents-policy.ts</code></td>
+<td>The rules: whether a dependent releases, is excluded or follows the version of its source, and the warnings about pins that the policy can't resolve.</td>
+</tr>
+<tr>
+<td><code>dependency-specs.ts</code></td>
+<td>Finding the specs through which a package declares a source, in <code>package.json</code> and through the config hook.</td>
+</tr>
+<tr>
+<td><code>dependency-ranges.ts</code></td>
+<td>Whether a spec resolves the current version of a source, and whether the next version falls outside it.</td>
+</tr>
+<tr>
+<td><code>dependency-rewrite.ts</code></td>
+<td>Rewriting the declared specs to the released version, with the config hook or the built-in rewrite.</td>
+</tr>
+<tr>
+<td><code>bundled-pins.ts</code></td>
+<td>Finding the packages whose only change is the pin of a source that releases, which need no changeset of their own.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/v0.1.0/api.html"><small>Previous</small>API reference</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

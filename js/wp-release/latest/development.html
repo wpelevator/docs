@@ -106,6 +106,7 @@
     <span>Version</span>
     <select data-navigate autocomplete="off">
       <option value="/docs/js/wp-release/latest/development.html" selected>latest</option>
+      <option value="/docs/js/wp-release/v0.23.0/development.html">v0.23.0</option>
       <option value="/docs/js/wp-release/v0.22.0/development.html">v0.22.0</option>
       <option value="/docs/js/wp-release/v0.21.1/development.html">v0.21.1</option>
       <option value="/docs/js/wp-release/v0.21.0/development.html">v0.21.0</option>
@@ -358,7 +359,7 @@
 </tr>
 <tr>
 <td><code>gettext.ts</code></td>
-<td>The dynamic imports of the optional <code>@wpelevator/wp-gettext</code> peer dependency, which turn its absence into a <code>ValidationError</code> with the install command and an incompatible version into one with the peer dependency range read from <code>package.json</code>, and the functions that wrap it, with their <code>GettextError</code> reported as a <code>ValidationError</code> with the original error as its <code>cause</code>. Only type imports of the package are static, so that the other commands never load it.</td>
+<td>The dynamic imports of the optional <code>@wpelevator/wp-gettext</code> peer dependency, which turn its absence into a <code>ValidationError</code> with the install command and an incompatible version into one with the peer dependency range read from <code>package.json</code>, and the functions that wrap it, with their <code>GettextError</code> reported as a <code>ValidationError</code> with the original error as its <code>cause</code>. Only type imports of the package are static, so that the other commands never load it, and the <code>@typescript-eslint/no-restricted-imports</code> rule in <code>eslint.config.mjs</code> fails <code>npm run lint</code> when another module imports it as a value.</td>
 </tr>
 </tbody>
 </table>

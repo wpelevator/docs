@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Development – chop (v0.4.1) | WP Elevator Docs</title>
+  <meta name="description" content="Run the tests, lint and build of the chop package from the monorepo.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chop/latest/development.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chop/v0.4.1/development.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Development – chop (v0.4.1)">
+  <meta property="og:description" content="Run the tests, lint and build of the chop package from the monorepo.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chop/latest/development.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chop/latest/development.html#article",
+      "headline": "Development",
+      "description": "Run the tests, lint and build of the chop package from the monorepo.",
+      "url": "https://wpelevator.github.io/docs/js/chop/latest/development.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chop/latest/development.html",
+      "inLanguage": "en",
+      "version": "v0.4.1",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chop", "item": "https://wpelevator.github.io/docs/js/chop/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "v0.4.1", "item": "https://wpelevator.github.io/docs/js/chop/v0.4.1/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Development", "item": "https://wpelevator.github.io/docs/js/chop/v0.4.1/development.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html" selected>chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/chop/latest/development.html">latest</option>
+      <option value="/docs/js/chop/v0.4.1/development.html" selected>v0.4.1</option>
+      <option value="/docs/js/chop/v0.4.0/development.html">v0.4.0</option>
+      <option value="/docs/js/chop/v0.3.0/development.html">v0.3.0</option>
+      <option value="/docs/js/chop/v0.2.2/development.html">v0.2.2</option>
+      <option value="/docs/js/chop/v0.2.1/development.html">v0.2.1</option>
+      <option value="/docs/js/chop/v0.2.0/reference.html">v0.2.0</option>
+      <option value="/docs/js/chop/v0.1.1/reference.html">v0.1.1</option>
+      <option value="/docs/js/chop/v0.1.0/reference.html">v0.1.0</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="chop documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chop/v0.4.1/index.html">Overview</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Serve images</li>
+    <li><a href="/docs/js/chop/v0.4.1/resize-and-crop.html">Resize, crop and pad images</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/responsive-images.html">Serve responsive images</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/formats.html">Serve AVIF and WebP</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/quality-and-metadata.html">Set quality and strip metadata</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/animated-and-transparent.html">Serve transparent and animated images</a></li>
+    <li class="nav-heading">Choose a source</li>
+    <li><a href="/docs/js/chop/v0.4.1/sources.html">Choose where originals come from</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/https-origin.html">Serve images from an HTTPS origin</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/s3.html">Serve images from S3</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/url-sources.html">Let requests name the image URL</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/security.html">Secure remote origins</a></li>
+    <li class="nav-heading">Run in production</li>
+    <li><a href="/docs/js/chop/v0.4.1/docker.html">Run chop in Docker</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/production-checklist.html">Prepare chop for production</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/caching.html">Cache images</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/nginx-cache.html">Cache with nginx</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/troubleshooting.html">Troubleshoot chop</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chop/v0.4.1/from-photon.html">Migrate from Photon</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/from-cloudflare.html">Migrate from Cloudflare Image Resizing</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chop/v0.4.1/cli.html">Run the server</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/configuration.html">Configuration</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/responses.html">Responses and errors</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/library.html">Library API</a></li>
+    <li><a href="/docs/js/chop/v0.4.1/development.html" aria-current="page">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chop/latest/index.html">chop</a></li>
+    <li><span aria-current="page">v0.4.1</span></li>
+  </ol>
+</nav>
+<p class="notice" role="note">This is the documentation of <strong>v0.4.1</strong>. <a href="/docs/js/chop/latest/development.html">Read the latest version</a>.</p>
+<article>
+  <header class="page-head">
+    <h1>Development</h1><p class="lede">Run the tests, lint and build of the chop package from the monorepo.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chop/v0.4.1/development.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chop/v0.4.1/development.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Run these from the repository root:</p>
+<div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> run <span class="token builtin class-name">test</span> <span class="token parameter variable">--workspace</span> @wpelevator/chop
+<span class="token function">npm</span> run lint <span class="token parameter variable">--workspace</span> @wpelevator/chop
+<span class="token function">npm</span> run build <span class="token parameter variable">--workspace</span> @wpelevator/chop
+<span class="token function">npm</span> run <span class="token function">format</span> <span class="token parameter variable">--workspace</span> @wpelevator/chop
+<span class="token function">docker</span> compose run <span class="token parameter variable">--rm</span> --no-deps wordpress <span class="token function">npm</span> run <span class="token builtin class-name">test</span> <span class="token parameter variable">--workspace</span><span class="token operator">=</span>@wpelevator/chop</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>To run the server from a checkout, use <code>npm start --workspace @wpelevator/chop -- --data ./uploads</code>.</p>
+<p>The source runs directly with Node's type stripping through the <code>wpelevator-source</code> export condition, and <code>dist</code> is only for publishing. Tests are co-located <code>*.test.ts</code> files that use <code>node:test</code>. <code>src/test-fixtures.ts</code> creates temporary data directories and generates the images with sharp, so there are no binary fixtures.</p>
+<h2 id="source-layout" tabindex="-1"><a class="header-anchor" href="#source-layout">Source layout</a></h2>
+<p>Each file in <code>src/</code> has one job. <code>src/index.ts</code> lists the public API.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.ts</code></td>
+<td>The <code>ChopSettings</code> type, the defaults, <code>createConfig()</code> and <code>configWarnings()</code></td>
+</tr>
+<tr>
+<td><code>config-checks.ts</code></td>
+<td>Checks of plain values: integer ranges, widths, schemes, formats and the purge token</td>
+</tr>
+<tr>
+<td><code>config-origins.ts</code></td>
+<td>Checks of the origin URL, <code>originAuth</code> and <code>allowedHosts</code></td>
+</tr>
+<tr>
+<td><code>config-s3.ts</code></td>
+<td>Checks of the S3 connection and of the cache and index locations</td>
+</tr>
+<tr>
+<td><code>config-env.ts</code></td>
+<td><code>configFromEnv()</code>, which reads the <code>CHOP_*</code> and <code>AWS_*</code> variables</td>
+</tr>
+<tr>
+<td><code>errors.ts</code></td>
+<td><code>ChopError</code>, its codes and the HTTP status of each code</td>
+</tr>
+<tr>
+<td><code>limiter.ts</code></td>
+<td><code>createLimiter()</code>: the cap on concurrent work and the queue behind it</td>
+</tr>
+<tr>
+<td><code>handler.ts</code></td>
+<td><code>createHandler()</code>: URL parsing, scheme match, purge and dispatch</td>
+</tr>
+<tr>
+<td><code>responses.ts</code></td>
+<td>Text, error and image responses, and the <code>If-None-Match</code> check</td>
+</tr>
+<tr>
+<td><code>variants.ts</code></td>
+<td><code>createVariants()</code>: encodes, picks the format and caches the output</td>
+</tr>
+<tr>
+<td><code>variant-keys.ts</code></td>
+<td>Hashes of originals and variants, and the keys in a store</td>
+</tr>
+<tr>
+<td><code>variant-records.ts</code></td>
+<td>The records of sizes and choices, and the ETag of an output</td>
+</tr>
+<tr>
+<td><code>records.ts</code>, <code>store/</code></td>
+<td>The index of records, and the disk, S3 and guarded stores</td>
+</tr>
+<tr>
+<td><code>cache-admin.ts</code>, <code>cache-cli.ts</code></td>
+<td>Purge and prune of a store, and the <code>chop cache</code> command</td>
+</tr>
+<tr>
+<td><code>scheme*.ts</code>, <code>query.ts</code>, <code>paths.ts</code></td>
+<td>URL schemes, query parameters and safe paths</td>
+</tr>
+<tr>
+<td><code>pipeline.ts</code>, <code>geometry.ts</code>, <code>format.ts</code>, <code>encode.ts</code>, <code>source.ts</code>, <code>accept.ts</code>, <code>jpeg-quality.ts</code></td>
+<td>Image processing and format negotiation</td>
+</tr>
+<tr>
+<td><code>origins/index.ts</code>, <code>origins/local.ts</code>, <code>origins/types.ts</code></td>
+<td>The origin of a handler, and the data directory origin</td>
+</tr>
+<tr>
+<td><code>origins/http.ts</code></td>
+<td><code>createHttpOrigin()</code>: the target of a reference and conditional downloads</td>
+</tr>
+<tr>
+<td><code>origins/http-types.ts</code></td>
+<td>The settings, request signer and error describer types of the HTTP origin</td>
+</tr>
+<tr>
+<td><code>origins/http-download.ts</code></td>
+<td>One guarded GET request: pinned addresses, no redirects, size and time limits</td>
+</tr>
+<tr>
+<td><code>origins/http-errors.ts</code></td>
+<td>Errors of upstream requests</td>
+</tr>
+<tr>
+<td><code>origins/http-validators.ts</code></td>
+<td>The ETag and <code>Last-Modified</code> validators of each URL</td>
+</tr>
+<tr>
+<td><code>origins/allowed-hosts.ts</code></td>
+<td>The allow-list of hosts, and the parsing and checks of source URLs</td>
+</tr>
+<tr>
+<td><code>origins/ssrf.ts</code></td>
+<td>Blocked address ranges and the checked DNS lookup</td>
+</tr>
+<tr>
+<td><code>origins/s3.ts</code>, <code>origins/sigv4.ts</code></td>
+<td>The S3 origin and its request signatures</td>
+</tr>
+<tr>
+<td><code>server.ts</code>, <code>cli.ts</code>, <code>bin/chop.ts</code></td>
+<td>The <code>node:http</code> server and the <code>chop</code> command</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Network and file write code stays in <code>server.ts</code>, <code>cli.ts</code>, <code>store/</code>, <code>origins/http-download.ts</code> and <code>origins/ssrf.ts</code>. A test in <code>handler.test.ts</code> checks that the other files of <code>src/</code> and <code>src/origins/</code> have none.</p>
+<p>Imports point one way. <code>errors.ts</code> imports nothing, and <code>limiter.ts</code> only <code>errors.ts</code>. The <code>config-*.ts</code> files import only types from <code>config.ts</code>, which imports their checks. <code>origins/</code> and <code>store/</code> import only types from <code>config.ts</code>, plus <code>errors.ts</code>, <code>limiter.ts</code> and <code>paths.ts</code>, and never <code>handler.ts</code> or <code>variants.ts</code>. In <code>origins/</code>, the HTTP origin types live in <code>http-types.ts</code>, so <code>http-download.ts</code> doesn't import <code>http.ts</code>.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chop/v0.4.1/library.html"><small>Previous</small>Library API</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Configure packages – changesets (v0.1.0) | WP Elevator Docs</title>
+  <meta name="description" content="Describe the packages of a monorepo, their version files, tags and dependents in a config file, and add your own settings to it from a tool.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/configuration.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/v0.1.0/configuration.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Configure packages – changesets (v0.1.0)">
+  <meta property="og:description" content="Describe the packages of a monorepo, their version files, tags and dependents in a config file, and add your own settings to it from a tool.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/configuration.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/configuration.html#article",
+      "headline": "Configure packages",
+      "description": "Describe the packages of a monorepo, their version files, tags and dependents in a config file, and add your own settings to it from a tool.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/configuration.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/configuration.html",
+      "inLanguage": "en",
+      "version": "v0.1.0",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "v0.1.0", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Configure packages", "item": "https://wpelevator.github.io/docs/js/changesets/v0.1.0/configuration.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/changesets/latest/configuration.html">latest</option>
+      <option value="/docs/js/changesets/v0.1.0/configuration.html" selected>v0.1.0</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/v0.1.0/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/release-from-a-script.html">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/coming-from-changesets.html">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/configuration.html" aria-current="page">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/api.html">API reference</a></li>
+    <li><a href="/docs/js/changesets/v0.1.0/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">v0.1.0</span></li>
+  </ol>
+</nav>
+<p class="notice" role="note">This is the documentation of <strong>v0.1.0</strong>. <a href="/docs/js/changesets/latest/configuration.html">Read the latest version</a>.</p>
+<article>
+  <header class="page-head">
+    <h1>Configure packages</h1><p class="lede">Describe the packages of a monorepo, their version files, tags and dependents in a config file, and add your own settings to it from a tool.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/v0.1.0/configuration.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/v0.1.0/configuration.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>A repository with several packages describes them in a config file. In this monorepo, <code>@me/cli</code> depends on <code>@me/core</code> with <code>&quot;@me/core&quot;: &quot;1.2.0&quot;</code>, and <code>release.config.js</code> finds both packages and re-releases the dependents of a package:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> defineConfig<span class="token punctuation">,</span> packageJsonVersion <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token function">defineConfig</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">packages</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+		<span class="token punctuation">{</span>
+			<span class="token literal-property property">glob</span><span class="token operator">:</span> <span class="token string">'packages/*'</span><span class="token punctuation">,</span>
+			<span class="token literal-property property">idFrom</span><span class="token operator">:</span> <span class="token string">'package.json#name'</span><span class="token punctuation">,</span>
+			<span class="token literal-property property">version</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">from</span><span class="token operator">:</span> <span class="token function">packageJsonVersion</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token literal-property property">to</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token function">packageJsonVersion</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+		<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">dependents</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">bump</span><span class="token operator">:</span> <span class="token string">'patch'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>With a pending <code>minor</code> changeset for <code>@me/core</code>, this <code>plan.js</code> lists the releases:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> getChangesetReleasePlan <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> plan <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">getChangesetReleasePlan</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">configFile</span><span class="token operator">:</span> <span class="token string">'release.config.js'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span> <span class="token keyword">const</span> release <span class="token keyword">of</span> plan<span class="token punctuation">.</span>releases <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+		<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>package<span class="token punctuation">.</span>name <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>currentVersion <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> → </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>
+			release<span class="token punctuation">.</span>nextVersion
+		<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>bump <span class="token interpolation-punctuation punctuation">}</span></span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>
+			release<span class="token punctuation">.</span>sources <span class="token operator">?</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">, bundles </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> release<span class="token punctuation">.</span>sources <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token operator">:</span> <span class="token string">''</span>
+		<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">)</span><span class="token template-punctuation string">`</span></span>
+	<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">@me/core: 1.2.0 → 1.3.0 (minor)
+@me/cli: 0.4.0 → 0.4.1 (patch, bundles @me/core)</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>@me/cli</code> releases too, because <code>1.3.0</code> is outside its declared range <code>1.2.0</code>, and versioning rewrites its dependency to <code>1.3.0</code>.</p>
+<h2 id="the-config-file" tabindex="-1"><a class="header-anchor" href="#the-config-file">The config file</a></h2>
+<p>Without a <code>configFile</code> option, the functions read <code>wp-release.config.js</code>, <code>.mjs</code> or <code>.cjs</code> in the repository root, in that order, so a repository that uses the <a href="https://wpelevator.github.io/docs/js/wp-release/latest/monorepo-releases.html"><code>wp-release</code> command line</a> has one config file for both. The file default-exports the config, as an ES module or with <code>module.exports</code>. <code>defineConfig()</code> returns the config as it is and adds type checking in editors.</p>
+<p><code>loadChangesetConfig( { cwd, configFile } )</code> loads and checks a config file the same way, and returns <code>{ config, file }</code>, or <code>undefined</code> when there's no file. It fails with a <code>ValidationError</code> that names the file and the setting for an invalid config. It takes <code>configFiles</code>, a list of file names to look for instead of <code>DEFAULT_CONFIG_FILES</code>.</p>
+<h2 id="config-reference" tabindex="-1"><a class="header-anchor" href="#config-reference">Config reference</a></h2>
+<p>Only <code>packages</code> is required.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>packages</code></td>
+<td>required</td>
+<td>The package groups to discover and release.</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td><code>.</code></td>
+<td>The directory that package globs and <code>{path}</code> are relative to.</td>
+</tr>
+<tr>
+<td><code>tagFormat</code></td>
+<td><code>{path}/{version}</code></td>
+<td>The release tag, with <code>{name}</code>, <code>{path}</code> and <code>{version}</code>. A package at the root has an empty <code>{path}</code>, so its tag is the version.</td>
+</tr>
+<tr>
+<td><code>releaseTitle</code></td>
+<td><code>{name}@{version}</code>, or the version for a package at the root</td>
+<td>The title of a release: a template with <code>{name}</code>, <code>{path}</code>, <code>{version}</code> and <code>{tag}</code>, or a callback.</td>
+</tr>
+<tr>
+<td><code>releaseNotes</code></td>
+<td>the changelog section, or the commits without one</td>
+<td>A callback that formats the release notes of a tag. It gets the <code>package</code>, <code>version</code>, <code>tag</code>, <code>previousTag</code>, <code>changelog</code>, <code>commits</code> and the default <code>notes</code>.</td>
+</tr>
+<tr>
+<td><code>changelogEntry</code></td>
+<td>the summary</td>
+<td>A callback that formats the <code>CHANGELOG.md</code> entry of a changeset. It gets the <code>package</code>, the <code>changeset</code> and the <code>commit</code> that added it.</td>
+</tr>
+<tr>
+<td><code>nextVersion</code></td>
+<td>a SemVer bump</td>
+<td>A callback that calculates the next version, for example of a four-part version.</td>
+</tr>
+<tr>
+<td><code>readmeChangelog</code></td>
+<td><code>false</code></td>
+<td>Whether the <code>== Changelog ==</code> section of a plugin readme gets the entries too.</td>
+</tr>
+<tr>
+<td><code>changelogInsertAfter</code></td>
+<td>none</td>
+<td>A literal marker in <code>CHANGELOG.md</code> that new entries go after.</td>
+</tr>
+<tr>
+<td><code>changesets</code></td>
+<td><code>.changeset</code></td>
+<td>The changeset directory.</td>
+</tr>
+<tr>
+<td><code>baseBranch</code></td>
+<td>none</td>
+<td>The branch that the status compares with.</td>
+</tr>
+<tr>
+<td><code>remote</code></td>
+<td><code>origin</code></td>
+<td>The remote of the base branch, and where tags are pushed.</td>
+</tr>
+<tr>
+<td><code>dependents</code></td>
+<td>none</td>
+<td>Packages that re-release when a package that they bundle releases.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each entry of <code>packages</code> is a group of package directories with the same release settings:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glob</code></td>
+<td>The package directories, like <code>plugins/*</code>, with <code>*</code> and <code>?</code> inside a path segment and <code>**</code> for any number of segments, or <code>.</code> for the root.</td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td>Package paths or globs to leave out.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>The name of the package in changesets, for a group with exactly one package.</td>
+</tr>
+<tr>
+<td><code>idFrom</code></td>
+<td>Where the name comes from: <code>path</code> (the default), <code>package.json#name</code> or <code>composer.json#name</code>.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Where the version is read from (<code>from</code>) and the files that get the next version (<code>to</code>). A group without it isn't released with changesets, and <code>getConfiguredPackages()</code> still lists its packages.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="version-files" tabindex="-1"><a class="header-anchor" href="#version-files">Version files</a></h2>
+<p><code>version.from</code> and <code>version.to</code> take these helpers:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Version in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>packageJsonVersion( { file } )</code></td>
+<td><code>package.json</code>, or <code>file</code>.</td>
+</tr>
+<tr>
+<td><code>composerJsonVersion( { file, ifPresent } )</code></td>
+<td><code>composer.json</code>. With <code>ifPresent: true</code>, the default, a manifest without a <code>version</code> is left as it is.</td>
+</tr>
+<tr>
+<td><code>wordpressPluginVersion( { file } )</code></td>
+<td>The <code>Version</code> header of the main plugin file: the top-level <code>.php</code> file with a <code>Plugin Name</code> header.</td>
+</tr>
+<tr>
+<td><code>wordpressThemeVersion( { file } )</code></td>
+<td>The <code>Version</code> header of <code>style.css</code>.</td>
+</tr>
+<tr>
+<td><code>wordpressStableTag( { file, ifPresent } )</code></td>
+<td>The <code>Stable tag</code> of <code>readme.txt</code> or <code>readme.md</code>. Pre-releases and snapshots leave it at the last stable version. <code>ifPresent: true</code> skips a missing readme.</td>
+</tr>
+<tr>
+<td><code>phpConstantVersion( { file, constant } )</code></td>
+<td>A PHP <code>define()</code> or <code>const</code>.</td>
+</tr>
+<tr>
+<td><code>gitTagVersion( { pattern } )</code></td>
+<td>The newest Git tag that matches <code>pattern</code>, <code>{path}/{version}</code> by default. A source only, for packages without a version file.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="dependents" tabindex="-1"><a class="header-anchor" href="#dependents">Dependents</a></h2>
+<p><code>dependents</code> re-releases the packages that depend on a released package, so that their build bundles the new version:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bump</code></td>
+<td><code>patch</code></td>
+<td>The bump of a dependent without its own changeset.</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td><code>out-of-range</code></td>
+<td>Release dependents when the next version is outside their declared range, or <code>always</code>.</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td><code>dependencies</code> and <code>optionalDependencies</code></td>
+<td>The <code>package.json</code> sections to read: also <code>peerDependencies</code> and <code>devDependencies</code>.</td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td>none</td>
+<td>Packages never re-released as dependents.</td>
+</tr>
+<tr>
+<td><code>follow</code></td>
+<td>none</td>
+<td>Dependents that take the version of the package that they bundle instead of a bump.</td>
+</tr>
+<tr>
+<td><code>dependency</code></td>
+<td>the npm lookup</td>
+<td><code>find</code> and <code>update</code> callbacks for dependencies that other manifests declare, like <code>composer.json</code>.</td>
+</tr>
+<tr>
+<td><code>changelog</code></td>
+<td><code>Bundle &lt;source&gt; &lt;version&gt;.</code>, with the part of the source name after the last <code>/</code></td>
+<td>A callback that writes the changelog entry of a dependent.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a href="https://wpelevator.github.io/docs/js/wp-release/latest/monorepo-releases.html#re-release-packages-that-bundle-a-package">monorepo guide of wp-release</a> covers the range rule and the callbacks with examples.</p>
+<h2 id="single-projects" tabindex="-1"><a class="header-anchor" href="#single-projects">Single projects</a></h2>
+<p>Without a config file, the functions detect a root project and release it with the tag <code>v{version}</code>. They read, in the repository root:</p>
+<ul>
+<li>a <code>.php</code> file with a <code>Plugin Name</code> header, and the <code>Stable tag</code> of <code>readme.txt</code> or <code>readme.md</code> as a second target;</li>
+<li>a <code>style.css</code> with a <code>Theme Name</code> header;</li>
+<li>a <code>package.json</code> or <code>composer.json</code> with a <code>version</code>.</li>
+</ul>
+<p>More than one of them fails with &quot;Cannot choose among multiple root version sources&quot;, and a <code>package.json</code> with <code>workspaces</code> asks for a config. The <code>singleProject</code> option replaces the detection:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>versions</code></td>
+<td>The version descriptors, from the helpers above.</td>
+</tr>
+<tr>
+<td><code>versionFrom</code></td>
+<td>Which descriptor is the source when there are several: the kind, like <code>wordpress-plugin</code>, optionally with <code>:&lt;file&gt;</code>, or <code>:&lt;file&gt;#&lt;constant&gt;</code> for a PHP constant. The kinds are the keys of <code>VERSION_KINDS</code>.</td>
+</tr>
+<tr>
+<td><code>projectName</code></td>
+<td>The name of the package, instead of the manifest name or the directory name.</td>
+</tr>
+<tr>
+<td><code>baseBranch</code>, <code>remote</code>, <code>changesets</code>, <code>readmeChangelog</code>, <code>changelogInsertAfter</code></td>
+<td>The same settings as the config.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>resolveSingleProjectConfig( cwd, singleProject )</code> returns the config that the functions would use, or <code>undefined</code> when nothing is detected.</p>
+<h2 id="add-your-own-settings" tabindex="-1"><a class="header-anchor" href="#add-your-own-settings">Add your own settings</a></h2>
+<p>A tool can add settings to the config and its package groups, like wp-release adds deploy targets. The engine ignores keys that it doesn't know. Pass a <code>loadConfig</code> function that checks them with the <code>validate</code> option of <code>loadChangesetConfig()</code>. The validator runs after the engine has checked its own settings and applied the <code>tagFormat</code> option, and gets the config, the file and the label of the config in messages. A <code>ValidationError</code> that it throws rejects the release functions as it is, with its <code>problems</code>:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span>
+	ChangesetRelease<span class="token punctuation">,</span>
+	ValidationError<span class="token punctuation">,</span>
+	loadChangesetConfig<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token comment">// A tool that adds a `publish` setting to each package group.</span>
+<span class="token keyword">const</span> <span class="token function-variable function">loadConfig</span> <span class="token operator">=</span> <span class="token punctuation">(</span> <span class="token parameter">input</span> <span class="token punctuation">)</span> <span class="token operator">=></span>
+	<span class="token function">loadChangesetConfig</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+		<span class="token operator">...</span>input<span class="token punctuation">,</span>
+		<span class="token literal-property property">configFiles</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">'release.config.js'</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+		<span class="token function-variable function">validate</span><span class="token operator">:</span> <span class="token punctuation">(</span> <span class="token parameter">config<span class="token punctuation">,</span> file<span class="token punctuation">,</span> label</span> <span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+			config<span class="token punctuation">.</span>packages<span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span> <span class="token punctuation">(</span> <span class="token parameter">group<span class="token punctuation">,</span> index</span> <span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+				<span class="token keyword">if</span> <span class="token punctuation">(</span>
+					<span class="token keyword">undefined</span> <span class="token operator">!==</span> group<span class="token punctuation">.</span>publish <span class="token operator">&amp;&amp;</span>
+					<span class="token string">'boolean'</span> <span class="token operator">!==</span> <span class="token keyword">typeof</span> group<span class="token punctuation">.</span>publish
+				<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+					<span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">ValidationError</span><span class="token punctuation">(</span>
+						<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> label <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> file <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.packages[</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> index <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">].publish must be a boolean.</span><span class="token template-punctuation string">`</span></span>
+					<span class="token punctuation">)</span><span class="token punctuation">;</span>
+				<span class="token punctuation">}</span>
+			<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+		<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> release <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ChangesetRelease</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> loadConfig <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token punctuation">(</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">getPackages</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span> <span class="token punctuation">(</span> <span class="token parameter">pkg</span> <span class="token punctuation">)</span> <span class="token operator">=></span> pkg<span class="token punctuation">.</span>name <span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">[ '@me/cli', '@me/core' ]</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>With <code>publish: 'yes'</code> in the group, <code>getPackages()</code> rejects with:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">ValidationError: changeset config /home/me/monorepo/release.config.js.packages[0].publish must be a boolean.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>loadChangesetConfig()</code> also takes <code>configFiles</code>, the file names to look up in <code>cwd</code> in order, <code>wp-release.config.js</code>, <code>.mjs</code> and <code>.cjs</code> by default, so the defaults aren't read when you pass your own, and <code>label</code>, the name of the config in its messages, <code>changeset config</code> by default.</p>
+<p>In TypeScript, pass the type of your config. <code>ChangesetConfig&lt; Group &gt;</code> takes the type of your package groups, which extends <code>ChangesetPackageGroup</code>. Then <code>loadChangesetConfig&lt; Config &gt;()</code> types the validator and the loaded config, and <code>ChangesetRelease&lt; Config &gt;</code>, with a <code>ChangesetConfigLoader&lt; Config &gt;</code>, returns the packages of <code>getConfiguredPackages()</code> with your group type. Keep the settings that you add optional, since a repository without a config file gets a detected config without them:</p>
+<div class="code"><pre class="language-ts" tabindex="0"><code class="language-ts"><span class="token keyword">import</span> <span class="token punctuation">{</span>
+	ChangesetRelease<span class="token punctuation">,</span>
+	ValidationError<span class="token punctuation">,</span>
+	loadChangesetConfig<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token keyword">type</span> <span class="token punctuation">{</span>
+	ChangesetConfig<span class="token punctuation">,</span>
+	ChangesetConfigLoader<span class="token punctuation">,</span>
+	ChangesetPackageGroup<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">interface</span> <span class="token class-name">PublishGroup</span> <span class="token keyword">extends</span> <span class="token class-name">ChangesetPackageGroup</span> <span class="token punctuation">{</span>
+	publish<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">type</span> <span class="token class-name">PublishConfig</span> <span class="token operator">=</span> ChangesetConfig<span class="token operator">&lt;</span> PublishGroup <span class="token operator">></span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> loadConfig<span class="token operator">:</span> ChangesetConfigLoader<span class="token operator">&lt;</span> PublishConfig <span class="token operator">></span> <span class="token operator">=</span> <span class="token punctuation">(</span> input <span class="token punctuation">)</span> <span class="token operator">=></span>
+	<span class="token generic-function"><span class="token function">loadChangesetConfig</span><span class="token generic class-name"><span class="token operator">&lt;</span> PublishConfig <span class="token operator">></span></span></span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+		<span class="token operator">...</span>input<span class="token punctuation">,</span>
+		configFiles<span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token string">'release.config.js'</span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+		<span class="token comment">// `group` is a PublishGroup here, but `publish` isn't checked yet.</span>
+		<span class="token function-variable function">validate</span><span class="token operator">:</span> <span class="token punctuation">(</span> config<span class="token punctuation">,</span> file<span class="token punctuation">,</span> label <span class="token punctuation">)</span> <span class="token operator">=></span>
+			config<span class="token punctuation">.</span>packages<span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span> <span class="token punctuation">(</span> group<span class="token punctuation">,</span> index <span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+				<span class="token keyword">if</span> <span class="token punctuation">(</span> <span class="token operator">!</span> <span class="token punctuation">[</span> <span class="token keyword">undefined</span><span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token boolean">false</span> <span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">includes</span><span class="token punctuation">(</span> group<span class="token punctuation">.</span>publish <span class="token punctuation">)</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+					<span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">ValidationError</span><span class="token punctuation">(</span>
+						<span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> label <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> file <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.packages[</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> index <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">].publish must be a boolean.</span><span class="token template-punctuation string">`</span></span>
+					<span class="token punctuation">)</span><span class="token punctuation">;</span>
+				<span class="token punctuation">}</span>
+			<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> release <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ChangesetRelease<span class="token operator">&lt;</span> PublishConfig <span class="token operator">></span></span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	cwd<span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+	loadConfig<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span> <span class="token keyword">const</span> pkg <span class="token keyword">of</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">getConfiguredPackages</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	<span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> pkg<span class="token punctuation">.</span>name<span class="token punctuation">,</span> pkg<span class="token punctuation">.</span>group<span class="token punctuation">.</span>publish <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">@me/cli true
+@me/core true</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="name-the-options-in-messages" tabindex="-1"><a class="header-anchor" href="#name-the-options-in-messages">Name the options in messages</a></h2>
+<p>Error messages name the options of the library, like <code>singleProject.versions</code> or <code>dependents: false</code>. A tool that sets them another way, like the flags of a command line, passes its own names in the <code>optionNames</code> repository option, so that its users read the names that they typed:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Default</th>
+<th>Example of wp-release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td><code>changeset config</code></td>
+<td><code>wp-release config</code></td>
+</tr>
+<tr>
+<td><code>configFileName</code></td>
+<td><code>wp-release.config.js</code></td>
+<td><code>wp-release.config.js</code></td>
+</tr>
+<tr>
+<td><code>configFile</code></td>
+<td><code>configFile</code></td>
+<td><code>--config &lt;path&gt;</code></td>
+</tr>
+<tr>
+<td><code>versions</code></td>
+<td><code>singleProject.versions</code></td>
+<td><code>--version-*</code></td>
+</tr>
+<tr>
+<td><code>versionFrom</code></td>
+<td><code>singleProject.versionFrom</code></td>
+<td><code>--version-from</code></td>
+</tr>
+<tr>
+<td><code>noDependents</code></td>
+<td><code>dependents: false</code></td>
+<td><code>--no-dependents</code></td>
+</tr>
+<tr>
+<td><code>releaseTitle</code></td>
+<td><code>releaseTitle</code></td>
+<td><code>--release-title</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code>config</code> name is also the <code>label</code> that the release functions pass to <code>loadConfig</code>. <code>resolveSingleProjectConfig()</code> takes the names as its fourth argument.</p>
+<h2 id="next-steps" tabindex="-1"><a class="header-anchor" href="#next-steps">Next steps</a></h2>
+<ul>
+<li><a href="./release-from-a-script.html">Release from a script</a> with this config.</li>
+<li><a href="./api.html">API reference</a>.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/v0.1.0/coming-from-changesets.html"><small>Previous</small>Coming from @changesets/cli</a><a rel="next" href="/docs/js/changesets/v0.1.0/api.html"><small>Next</small>API reference</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>
