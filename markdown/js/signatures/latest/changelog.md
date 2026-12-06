@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.1.2 (2026-12-06)
+
+- Reject the SLH-DSA public keys and signatures of minisign 2 with a clear error instead of an invalid key length or a signature that silently fails to match. A minisign 2 public key throws ERR_INVALID_PUBLIC_KEY with a hint to create an Ed25519 key with minisign -G -E, and an SLH-DSA signature throws the new ERR_UNSUPPORTED_SIGNATURE. ([`c3ac3d1`](https://github.com/wpelevator/basement/commit/c3ac3d11fe064c4adab73d6de3bdea5f6d808c21))
+
 ## 0.1.1 (2026-11-15)
 
 - Start each documentation page with a `# Title` heading instead of a `title` in the front matter, so that the Markdown pages read well on GitHub and in `node_modules`. ([`ca287e4`](https://github.com/wpelevator/basement/commit/ca287e459833429482d3e033eb3eab81eaea3757))

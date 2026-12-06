@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.2.3 (2026-12-06)
+
+- The command line docs say to install `@wpelevator/wp-gettext` next to `@wpelevator/wp-release`, which lists it as an optional peer dependency since 0.23.0. ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
+
 ## 0.2.2 (2026-11-15)
 
 - Start each documentation page with a `# Title` heading instead of a `title` in the front matter, so that the Markdown pages read well on GitHub and in `node_modules`. ([`ca287e4`](https://github.com/wpelevator/basement/commit/ca287e459833429482d3e033eb3eab81eaea3757))

@@ -138,7 +138,11 @@
     </div>
   </header>
   <div class="prose">
-    <h2 id="011-2026-11-15" tabindex="-1"><a class="header-anchor" href="#011-2026-11-15">0.1.1 (2026-11-15)</a></h2>
+    <h2 id="012-2026-12-06" tabindex="-1"><a class="header-anchor" href="#012-2026-12-06">0.1.2 (2026-12-06)</a></h2>
+<ul>
+<li>Reject the SLH-DSA public keys and signatures of minisign 2 with a clear error instead of an invalid key length or a signature that silently fails to match. A minisign 2 public key throws ERR_INVALID_PUBLIC_KEY with a hint to create an Ed25519 key with minisign -G -E, and an SLH-DSA signature throws the new ERR_UNSUPPORTED_SIGNATURE. (<a href="https://github.com/wpelevator/basement/commit/c3ac3d11fe064c4adab73d6de3bdea5f6d808c21"><code>c3ac3d1</code></a>)</li>
+</ul>
+<h2 id="011-2026-11-15" tabindex="-1"><a class="header-anchor" href="#011-2026-11-15">0.1.1 (2026-11-15)</a></h2>
 <ul>
 <li>Start each documentation page with a <code># Title</code> heading instead of a <code>title</code> in the front matter, so that the Markdown pages read well on GitHub and in <code>node_modules</code>. (<a href="https://github.com/wpelevator/basement/commit/ca287e459833429482d3e033eb3eab81eaea3757"><code>ca287e4</code></a>)</li>
 <li>Move the detailed usage documentation from the README into topic pages of the <code>docs/</code> directory, and publish it in the npm package, so that the docs site has a guide for each area and agents and editors can read the documentation of the installed version. (<a href="https://github.com/wpelevator/basement/commit/ca287e459833429482d3e033eb3eab81eaea3757"><code>ca287e4</code></a>)</li>

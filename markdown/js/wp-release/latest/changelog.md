@@ -2,6 +2,51 @@
 
 What changed in each release.
 
+## 0.23.0 (2026-12-06)
+
+- **Breaking:** the library now exports only its documented API. About 100 internal helpers are gone from the main entry.
+  
+  - New `deploySvn()` and `deployGit()` run a deploy in one call, with the same defaults and checks as the CLI.
+  - `execute()` no longer needs a `logger`. Without one, it follows `--quiet`, `--verbose`, `--log-format` and `--ci` like the CLI.
+  - `Logger`, `TextWriter` and `GitHubActionsWriter` stay public, for custom output.
+  
+  Replacements for the removed names:
+  
+  - SVN and Git deploy classes and their option helpers: `deploySvn()` and `deployGit()`.
+  - ZIP, file selection, checksums and signing helpers: `zipPackage()`, `resolveFileSelection()`, `createChecksums()`, `verifyChecksums()`, `signFiles()` and `verifyFileSignature()`, or the `@wpelevator/zip`, `@wpelevator/fileset`, `@wpelevator/checksums` and `@wpelevator/signatures` packages.
+  - Header and version parsing: `readPackageMeta()` and `findVersionMismatches()`.
+  - Changeset and changelog formatting, like `parseChangeset()` and `formatTag()`: install `@wpelevator/changesets` and import them from it.
+  - Deploy planning, like `getDeployPackages()`: `execute( 'deploy git', [ '--release-ref', ref, '--list' ] )`.
+  
+  The [migration table](https://wpelevator.github.io/docs/js/wp-release/latest/library.html#migrate-from-022) lists every removed name, including the ones with no replacement. ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
+- Reject the SLH-DSA public keys and signatures of minisign 2 with a clear error instead of an invalid key length or a signature that silently fails to match. A minisign 2 public key throws ERR_INVALID_PUBLIC_KEY with a hint to create an Ed25519 key with minisign -G -E, and an SLH-DSA signature throws the new ERR_UNSUPPORTED_SIGNATURE. ([`c3ac3d1`](https://github.com/wpelevator/basement/commit/c3ac3d11fe064c4adab73d6de3bdea5f6d808c21))
+- Fixes:
+  
+  - SVN deploys treat a version like `1.0-beta_1` as a pre-release when they decide whether to update trunk and the assets, as the pre-release warning already did.
+  - `changeset status` no longer fails on a dot directory under a package glob, like `packages/js/.cache`.
+  - A validation error from another installed copy of `@wpelevator/changesets` is reported problem by problem, like wp-release's own.
+  - Links to the changesets docs work in the npm package. ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
+- The changeset engine now lives in the new [`@wpelevator/changesets`](https://wpelevator.github.io/docs/js/changesets/latest/) package, which wp-release depends on. The `changeset` commands, the config file and the changeset functions of wp-release work as before. ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
+- **Breaking for translations:** `@wpelevator/wp-gettext` is now an optional peer dependency, so installing wp-release no longer pulls in Babel, php-parser and the other translation dependencies.
+  
+  To keep using `wp-release i18n`, install it next to wp-release:
+  
+  ```bash
+  npm install --save-dev @wpelevator/wp-gettext
+  ```
+  
+  Without it, the `i18n` commands exit with code 2 and print that command. The other commands never load it.
+  
+  For library users:
+  
+  - The synchronous translation functions and constants, like `aggregateCatalog()`, `compileMo()` and `DEFAULT_I18N_INCLUDE`, are no longer re-exported. Import them from `@wpelevator/wp-gettext`, where they throw its `GettextError` instead of `ValidationError`.
+  - TypeScript projects need `@wpelevator/wp-gettext` installed for the types of the translation functions.
+  - Loading a config no longer checks the contents of the `i18n` settings. The `i18n` commands check them.
+  
+  See [Install the translation tools](https://wpelevator.github.io/docs/js/wp-release/latest/internationalization.html#install-the-translation-tools). ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
+- Bundle changesets 0.1.0.
+- Bundle signatures 0.1.2.
+
 ## 0.22.0 (2026-11-22)
 
 - Add the `follow` option of `dependents`, which gives a dependent such as a Docker image the version of the source that it bundles instead of a bump, and fails when that version is not above the current version of the dependent. ([`876111e`](https://github.com/wpelevator/basement/commit/876111e694e4c848cf99270a5d0d329bc342ee84))
