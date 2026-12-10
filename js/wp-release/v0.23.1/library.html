@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Library API – wp-release (v0.23.1) | WP Elevator Docs</title>
+  <meta name="description" content="Run any wp-release command from a Node.js script and get its result as an object:">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/wp-release/latest/library.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/wp-release/v0.23.1/library.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Library API – wp-release (v0.23.1)">
+  <meta property="og:description" content="Run any wp-release command from a Node.js script and get its result as an object:">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/wp-release/latest/library.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/wp-release/latest/library.html#article",
+      "headline": "Library API",
+      "description": "Run any wp-release command from a Node.js script and get its result as an object:",
+      "url": "https://wpelevator.github.io/docs/js/wp-release/latest/library.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/wp-release/latest/library.html",
+      "inLanguage": "en",
+      "version": "v0.23.1",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "wp-release", "item": "https://wpelevator.github.io/docs/js/wp-release/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "v0.23.1", "item": "https://wpelevator.github.io/docs/js/wp-release/v0.23.1/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Library API", "item": "https://wpelevator.github.io/docs/js/wp-release/v0.23.1/library.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html" selected>wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/wp-release/latest/library.html">latest</option>
+      <option value="/docs/js/wp-release/v0.23.1/library.html" selected>v0.23.1</option>
+      <option value="/docs/js/wp-release/v0.23.0/library.html">v0.23.0</option>
+      <option value="/docs/js/wp-release/v0.22.0/library.html">v0.22.0</option>
+      <option value="/docs/js/wp-release/v0.21.1/library.html">v0.21.1</option>
+      <option value="/docs/js/wp-release/v0.21.0/library.html">v0.21.0</option>
+      <option value="/docs/js/wp-release/v0.20.2/library.html">v0.20.2</option>
+      <option value="/docs/js/wp-release/v0.20.1/library.html">v0.20.1</option>
+      <option value="/docs/js/wp-release/v0.20.0/library.html">v0.20.0</option>
+      <option value="/docs/js/wp-release/v0.19.0/library.html">v0.19.0</option>
+      <option value="/docs/js/wp-release/v0.18.2/library.html">v0.18.2</option>
+      <option value="/docs/js/wp-release/v0.18.1/library.html">v0.18.1</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="wp-release documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/wp-release/v0.23.1/index.html">Overview</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Build and check</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/packaging.html">Build, verify and sign</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/build-a-zip.html">Build a release ZIP</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/file-selection.html">Choose which files ship</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/version-check.html">Check versions before you release</a></li>
+    <li class="nav-heading">Verify and sign</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/checksums.html">Write a checksums manifest</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/verify.html">Verify a ZIP or directory</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/signing.html">Sign releases</a></li>
+    <li class="nav-heading">Release</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/release-workflow.html">Release from GitHub Actions</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/changesets.html">Changesets</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/monorepo-releases.html">Release a monorepo</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/prereleases.html">Pre-releases and snapshots</a></li>
+    <li class="nav-heading">Deploy</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/deployment.html">Deploy</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/deploy-svn.html">Deploy to WordPress.org</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/deploy-git.html">Deploy to a Git repository</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/deploy-packages.html">Deploy configured packages</a></li>
+    <li class="nav-heading">Translate</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/internationalization.html">Extract a POT file</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/compile-translations.html">Compile translations</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/wp-release/v0.23.1/cli.html">CLI reference</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/github-actions.html">Use it in GitHub Actions</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/configuration.html">Configuration</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/naming.html">Names across the CLI, Actions and library</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/library.html" aria-current="page">Library API</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/development.html">Development</a></li>
+    <li><a href="/docs/js/wp-release/v0.23.1/comparison.html">Comparison with existing tools</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/wp-release/latest/index.html">wp-release</a></li>
+    <li><span aria-current="page">v0.23.1</span></li>
+  </ol>
+</nav>
+<p class="notice" role="note">This is the documentation of <strong>v0.23.1</strong>. <a href="/docs/js/wp-release/latest/library.html">Read the latest version</a>.</p>
+<article>
+  <header class="page-head">
+    <h1>Library API</h1>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/wp-release/v0.23.1/library.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/wp-release/v0.23.1/library.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Run any wp-release command from a Node.js script and get its result as an object:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> execute <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> exitCode<span class="token punctuation">,</span> result <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">execute</span><span class="token punctuation">(</span> <span class="token string">'zip'</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">cwd</span><span class="token operator">:</span> <span class="token string">'/home/me/my-plugin'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> exitCode<span class="token punctuation">,</span> result <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">/home/me/my-plugin/my-plugin.1.4.2.zip
+0 {
+  zipPath: '/home/me/my-plugin/my-plugin.1.4.2.zip',
+  files: 3,
+  slug: 'my-plugin',
+  version: '1.4.2'
+}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>execute( name, args, context )</code> takes the command name, like <code>zip</code> or <code>changeset version</code>, the same arguments as the CLI and the working directory. It returns the exit code and the result that <code>--json</code> prints, and throws the error instead of printing it. Without a <code>logger</code> in the context, it prints like the CLI does, which printed the first line above: plain text on <code>stdout</code> and <code>stderr</code>, or workflow commands with <code>--log-format github</code> or <code>--ci</code>, and nothing but errors and warnings with <code>--quiet</code>. <code>--verbose</code> adds debug messages, and <code>--json</code> is as quiet as <code>--quiet</code>, because <code>execute()</code> returns the result instead of printing it. Pass a <code>logger</code> to write the output somewhere else. <code>run( args, io )</code> runs the CLI itself, with the command name as the first argument, and returns the exit code.</p>
+<p>The rest of this page lists every export of <code>@wpelevator/wp-release</code>, grouped by job. Each one follows semantic versioning. The package is an ES module with TypeScript declarations, and CommonJS projects can load it with <code>require()</code> on Node.js 22.12 or later.</p>
+<h2 id="exit-codes" tabindex="-1"><a class="header-anchor" href="#exit-codes">Exit codes</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Success, dry run, no changes, or help</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Unexpected failure, such as a failed svn or git command</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Invalid options, failed release checks, an existing SVN tag, a Git tag that exists with another release, or files that don't match the checksums</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Missing SVN credentials, or credentials that SVN rejected</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>run()</code> returns these codes, and the <code>exitCode</code> of a thrown <code>ValidationError</code> or <code>CredentialsError</code> is the code that the CLI exits with.</p>
+<h2 id="public-api" tabindex="-1"><a class="header-anchor" href="#public-api">Public API</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Functions and constants</th>
+<th>Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run the CLI</td>
+<td><code>run()</code>, <code>execute()</code></td>
+<td><code>CliIo</code>, <code>InputStream</code>, <code>ExecuteContext</code>, <code>CommandResults</code>, <code>CommandName</code>, <code>CommandOutcome</code>, <code>ZipResult</code>, <code>BuildResult</code>, <code>ChecksumsResult</code>, <code>SignResult</code>, <code>KeygenResult</code>, <code>DeploySvnResult</code>, <code>PackageDeployOutcome</code>, <code>PackageDeployPlanItem</code>, <code>ChangesetAddResult</code>, <code>ChangesetStatusCommandResult</code>, <code>ChangesetVersionCommandResult</code>, <code>I18nCommandResult</code></td>
+</tr>
+<tr>
+<td>Write the output elsewhere</td>
+<td><code>Logger</code>, <code>TextWriter</code>, <code>GitHubActionsWriter</code></td>
+<td><code>LogWriter</code>, <code>LogEntry</code>, <code>LogLevel</code>, <code>Annotation</code>, <code>LoggerOptions</code>, <code>OutputStream</code>, <code>SummaryBuilder</code>, <code>SummaryContext</code>, <code>TextWriterOptions</code>, <code>GitHubActionsWriterOptions</code></td>
+</tr>
+<tr>
+<td>Configure releases</td>
+<td><code>defineConfig()</code>, <code>loadChangesetConfig()</code>, <code>packageJsonVersion()</code>, <code>composerJsonVersion()</code>, <code>wordpressPluginVersion()</code>, <code>wordpressThemeVersion()</code>, <code>wordpressStableTag()</code>, <code>gitTagVersion()</code>, <code>phpConstantVersion()</code>, <code>wordpressCodec</code>, <code>sha256sumCodec</code></td>
+<td><code>WpReleaseConfig</code>, <code>ChangesetConfig</code>, <code>ChangesetPackageGroup</code>, <code>PackageFilesConfig</code>, <code>PackageDeployConfig</code>, <code>GitDeployTarget</code>, <code>SvnDeployTarget</code>, <code>DeployTemplate</code>, <code>DeployTargetInput</code>, <code>DeployPackage</code>, <code>PackageVersionConfig</code>, <code>PackageVersionSource</code>, <code>PackageVersionTarget</code>, <code>PackageIdSource</code>, <code>NextVersionInput</code>, <code>ReleaseCommit</code>, <code>ReleaseTitleInput</code>, <code>ReleaseNotesInput</code>, <code>ChangelogEntryInput</code>, <code>DependentsChangelogInput</code>, <code>DependentsConfig</code>, <code>PackageJsonVersionOptions</code>, <code>ComposerJsonVersionOptions</code>, <code>WordPressVersionFileOptions</code>, <code>GitTagVersionOptions</code>, <code>PhpConstantVersionOptions</code>, <code>LoadChangesetConfigInput</code>, <code>IntegrityConfig</code>, <code>ManifestCodec</code></td>
+</tr>
+<tr>
+<td>Build a ZIP or a build directory</td>
+<td><code>zipPackage()</code>, <code>buildPackage()</code></td>
+<td><code>ZipPackageInput</code>, <code>ZipPackageResult</code>, <code>BuildPackageInput</code>, <code>BuildPackageResult</code></td>
+</tr>
+<tr>
+<td>Select the distributed files</td>
+<td><code>resolveFileSelection()</code>, <code>loadFileRules()</code>, <code>selectFiles()</code></td>
+<td><code>FileSelectionInput</code>, <code>FileSelection</code>, <code>FileRules</code></td>
+</tr>
+<tr>
+<td>Write and verify checksums</td>
+<td><code>createChecksums()</code>, <code>writeChecksums()</code>, <code>readChecksums()</code>, <code>verifyChecksums()</code>, <code>CHECKSUMS_EXTENSION</code></td>
+<td><code>ChecksumsManifest</code>, <code>CreateChecksumsInput</code>, <code>VerifyChecksumsInput</code>, <code>ChecksumsComparison</code>, <code>ChecksumAlgorithm</code>, <code>PackageType</code></td>
+</tr>
+<tr>
+<td>Sign and verify files</td>
+<td><code>signFiles()</code>, <code>verifyFileSignature()</code>, <code>generateSigningKeyPair()</code>, <code>parseSigningKey()</code>, <code>parsePublicKey()</code>, <code>getPublicKey()</code>, <code>getSignaturePath()</code>, <code>SIGNING_KEY_ENV</code>, <code>SIGNATURE_FORMATS</code>, <code>DEFAULT_SIGNATURE_FORMAT</code></td>
+<td><code>SignatureFormat</code>, <code>SignFilesInput</code>, <code>SignFilesResult</code></td>
+</tr>
+<tr>
+<td>Check versions</td>
+<td><code>readPackageMeta()</code>, <code>findVersionMismatches()</code></td>
+<td><code>PackageMeta</code>, <code>ReadPackageMetaInput</code>, <code>ReadmeMeta</code>, <code>HeaderValues</code>, <code>FindVersionMismatchesInput</code>, <code>VersionCheckResult</code>, <code>VersionMismatch</code></td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td><code>deploySvn()</code>, <code>deployGit()</code></td>
+<td><code>DeployInput</code>, <code>DeployResult</code>, <code>SvnStatusEntry</code>, <code>SvnStatusType</code>, <code>GitDeployInput</code>, <code>GitDeployResult</code>, <code>DeployContext</code></td>
+</tr>
+<tr>
+<td>Release with changesets</td>
+<td><code>ChangesetRelease</code>, <code>addChangeset()</code>, <code>getChangesetStatus()</code>, <code>versionChangesets()</code>, <code>tagChangesets()</code>, <code>getChangesetReleasePlan()</code>, <code>getChangesetPackages()</code>, <code>getConfiguredPackages()</code></td>
+<td><code>ChangesetRepository</code>, <code>ChangesetReleaseOptions</code>, <code>ChangesetAddOptions</code>, <code>ChangesetVersionOptions</code>, <code>ChangesetTagOptions</code>, <code>ChangesetStatusOptions</code>, <code>ChangesetStatusResult</code>, <code>ChangesetVersionInput</code>, <code>VersionChangesetsResult</code>, <code>ChangesetTagInput</code>, <code>ChangesetTagResult</code>, <code>ConfiguredDeployPackage</code>, <code>Changeset</code>, <code>ChangesetBump</code>, <code>ChangesetPackage</code>, <code>ChangesetPackages</code>, <code>ChangesetPackageType</code>, <code>PackageRelease</code>, <code>VersionedRelease</code>, <code>ChangesetReleasePlan</code>, <code>SingleProjectOptions</code></td>
+</tr>
+<tr>
+<td>Translations</td>
+<td><code>extractCatalog()</code>, <code>generatePackagePot()</code>, <code>validatePotDestinations()</code>, <code>resolveI18nPackages()</code>, <code>discoverI18nFiles()</code>, <code>compileTranslations()</code></td>
+<td><code>ExtractCatalogInput</code>, <code>ExtractCatalogResult</code>, <code>PackagePotInput</code>, <code>PackagePotResult</code>, <code>I18nPackageInput</code>, <code>I18nPackage</code>, <code>CompileTranslationsInput</code>, <code>CompileTranslationsResult</code>, <code>Catalog</code>, <code>CatalogMessage</code>, <code>ExtractedMessage</code>, <code>SourceReference</code>, <code>I18nDiagnostic</code>, <code>ExtractionResult</code>, <code>CatalogResult</code>, <code>ParseSourceInput</code>, <code>I18nHeaders</code>, <code>I18nOptions</code>, <code>TranslatedCatalog</code>, <code>ScriptTranslationMap</code>, <code>ScriptTranslationOutput</code></td>
+</tr>
+<tr>
+<td>Handle errors</td>
+<td><code>ValidationError</code>, <code>CredentialsError</code>, <code>VersionMismatchError</code>, <code>SvnError</code>, <code>GitError</code></td>
+<td><code>Problem</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="write-the-output-elsewhere" tabindex="-1"><a class="header-anchor" href="#write-the-output-elsewhere">Write the output elsewhere</a></h2>
+<p><code>execute()</code>, <code>deploySvn()</code> and <code>deployGit()</code> write their progress and problems to a <code>Logger</code>. The default logger prints plain text, or workflow commands with <code>--log-format github</code>. To send the output elsewhere, like to a custom CI system, give them a <code>Logger</code> with your own <code>LogWriter</code>:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> Logger<span class="token punctuation">,</span> execute <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> lines <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> logger <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Logger</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">writer</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+		<span class="token function-variable function">write</span><span class="token operator">:</span> <span class="token punctuation">(</span> <span class="token parameter"><span class="token punctuation">{</span> level<span class="token punctuation">,</span> message <span class="token punctuation">}</span></span> <span class="token punctuation">)</span> <span class="token operator">=></span> lines<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> level <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> message <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">)</span><span class="token punctuation">,</span>
+		<span class="token function-variable function">startGroup</span><span class="token operator">:</span> <span class="token punctuation">(</span> <span class="token parameter">title</span> <span class="token punctuation">)</span> <span class="token operator">=></span> lines<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">group: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> title <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">)</span><span class="token punctuation">,</span>
+		<span class="token function-variable function">endGroup</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">undefined</span><span class="token punctuation">,</span>
+		<span class="token function-variable function">summary</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token keyword">undefined</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">await</span> <span class="token function">execute</span><span class="token punctuation">(</span> <span class="token string">'zip'</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> <span class="token string">'/home/me/my-plugin'</span><span class="token punctuation">,</span> logger <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> lines <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">[ 'info: /home/me/my-plugin/my-plugin.1.4.2.zip' ]</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>A <code>LogWriter</code> receives each message that passes the <code>quiet</code> and <code>verbose</code> filters of the <code>Logger</code> with its <code>level</code> (<code>debug</code>, <code>info</code>, <code>notice</code>, <code>warning</code> or <code>error</code>) and an optional file annotation. <code>TextWriter</code> and <code>GitHubActionsWriter</code> are the built-in writers, which you can wrap. A <code>Logger</code> passed in the context is used as it is: the <code>--quiet</code>, <code>--verbose</code>, <code>--log-format</code> and <code>--ci</code> options in the arguments only build the default logger.</p>
+<h2 id="configure-releases" tabindex="-1"><a class="header-anchor" href="#configure-releases">Configure releases</a></h2>
+<p><code>defineConfig()</code> and the version helpers write <code>wp-release.config.js</code>, as in <a href="monorepo-releases.html">Release a monorepo</a> and <a href="configuration.html">Configuration</a>. <code>loadChangesetConfig( { cwd } )</code> reads it and checks the <code>files</code>, <code>deploy</code>, <code>i18n</code> and <code>integrity</code> settings that wp-release adds to the config of the changeset engine. <code>wordpressCodec</code> and <code>sha256sumCodec</code> are the built-in checksums manifest formats, for a custom <code>integrity.codec</code> that wraps one of them.</p>
+<h2 id="build-a-zip" tabindex="-1"><a class="header-anchor" href="#build-a-zip">Build a ZIP</a></h2>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> resolveFileSelection<span class="token punctuation">,</span> zipPackage <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">zipPackage</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">selection</span><span class="token operator">:</span> <span class="token function">resolveFileSelection</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+		<span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">zipPath</span><span class="token operator">:</span> <span class="token string">'out/my-plugin.1.4.2.zip'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">rootFolder</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">slug</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">version</span><span class="token operator">:</span> <span class="token string">'1.4.2'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">checksums</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> result <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{
+  zipPath: 'out/my-plugin.1.4.2.zip',
+  checksumsPath: '/home/me/out/my-plugin.1.4.2.checksums.json',
+  files: 3
+}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>zipPackage()</code> writes the same ZIP as <a href="build-a-zip.html"><code>zip</code></a>, with the optional checksums manifest, embedded manifest and manifest signatures of its <code>checksums</code>, <code>embedChecksums</code>, <code>integrity</code> and <code>signChecksums</code> options. <code>buildPackage()</code> copies the same files to a directory, like <a href="build-a-zip.html"><code>build</code></a>. <code>resolveFileSelection()</code> applies the defaults of the <code>--distignore</code>, <code>--no-distignore</code>, <code>--exclude</code> and <code>--exclude-gitattributes</code> options, <code>loadFileRules()</code> reads the ignore file into a gitignore matcher, and <code>selectFiles( dir, rules )</code> lists the files that it doesn't ignore.</p>
+<h2 id="write-and-verify-checksums" tabindex="-1"><a class="header-anchor" href="#write-and-verify-checksums">Write and verify checksums</a></h2>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span>
+	createChecksums<span class="token punctuation">,</span>
+	loadFileRules<span class="token punctuation">,</span>
+	readChecksums<span class="token punctuation">,</span>
+	resolveFileSelection<span class="token punctuation">,</span>
+	verifyChecksums<span class="token punctuation">,</span>
+	writeChecksums<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> rules <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">loadFileRules</span><span class="token punctuation">(</span>
+	<span class="token function">resolveFileSelection</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> manifest <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">createChecksums</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	rules<span class="token punctuation">,</span>
+	<span class="token literal-property property">slug</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">version</span><span class="token operator">:</span> <span class="token string">'1.4.2'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">await</span> <span class="token function">writeChecksums</span><span class="token punctuation">(</span> <span class="token string">'out/manifest.checksums.json'</span><span class="token punctuation">,</span> manifest <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> valid<span class="token punctuation">,</span> changed<span class="token punctuation">,</span> missing<span class="token punctuation">,</span> extra <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">verifyChecksums</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">manifest</span><span class="token operator">:</span> <span class="token keyword">await</span> <span class="token function">readChecksums</span><span class="token punctuation">(</span> <span class="token string">'out/manifest.checksums.json'</span> <span class="token punctuation">)</span><span class="token punctuation">,</span>
+	rules<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> valid<span class="token punctuation">,</span> changed<span class="token punctuation">,</span> missing<span class="token punctuation">,</span> extra <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{ valid: true, changed: [], missing: [], extra: [] }</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The manifest uses the WordPress.org plugin checksums format, like <a href="checksums.html"><code>checksums</code></a>. Hashing, the other manifest formats and the comparison of plain hash maps are in <a href="https://www.npmjs.com/package/@wpelevator/checksums"><code>@wpelevator/checksums</code></a>.</p>
+<h2 id="sign-and-verify-files" tabindex="-1"><a class="header-anchor" href="#sign-and-verify-files">Sign and verify files</a></h2>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span>
+	generateSigningKeyPair<span class="token punctuation">,</span>
+	getSignaturePath<span class="token punctuation">,</span>
+	parsePublicKey<span class="token punctuation">,</span>
+	signFiles<span class="token punctuation">,</span>
+	verifyFileSignature<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> privateKey<span class="token punctuation">,</span> publicKey <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token function">generateSigningKeyPair</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> zip <span class="token operator">=</span> <span class="token string">'out/my-plugin.1.4.2.zip'</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> signatures <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">signFiles</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">paths</span><span class="token operator">:</span> <span class="token punctuation">[</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> zip <span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">key</span><span class="token operator">:</span> privateKey<span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+	signatures<span class="token punctuation">.</span>length<span class="token punctuation">,</span>
+	<span class="token keyword">await</span> <span class="token function">verifyFileSignature</span><span class="token punctuation">(</span> zip<span class="token punctuation">,</span> <span class="token function">getSignaturePath</span><span class="token punctuation">(</span> zip <span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">parsePublicKey</span><span class="token punctuation">(</span> publicKey <span class="token punctuation">)</span> <span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">1 true</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>signFiles()</code> reads the key from <code>WP_RELEASE_SIGNING_KEY</code> (<code>SIGNING_KEY_ENV</code>) when the input has no <code>key</code>, writes the WordPress <code>.sig</code> by default and the other <code>SIGNATURE_FORMATS</code> on request, and reports invalid input as a <code>ValidationError</code> with the original error as its <code>cause</code>. <code>verifyFileSignature()</code> returns whether a signature matches. See <a href="signing.html">Sign releases</a> for the formats. The bytes-first functions, the minisign and OpenSSH helpers and the error guards are in <a href="https://www.npmjs.com/package/@wpelevator/signatures"><code>@wpelevator/signatures</code></a>.</p>
+<h2 id="check-versions" tabindex="-1"><a class="header-anchor" href="#check-versions">Check versions</a></h2>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> findVersionMismatches<span class="token punctuation">,</span> readPackageMeta <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> meta <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">readPackageMeta</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">dir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span> <span class="token literal-property property">slug</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> version<span class="token punctuation">,</span> mismatches <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">findVersionMismatches</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+	meta<span class="token punctuation">,</span>
+	<span class="token literal-property property">slug</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> version<span class="token punctuation">,</span> mismatches <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">1.4.2 [
+  {
+    source: 'Stable tag',
+    file: 'readme.txt',
+    line: 2,
+    actual: '1.4.1',
+    message: 'Stable tag in readme.txt is 1.4.1, expected 1.4.2.'
+  }
+]</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>findVersionMismatches()</code> compares the <code>Version</code> header with the readme <code>Stable tag</code>, the PHP constants in <code>constants</code> and the Git tag in <code>gitTag</code>, like <a href="version-check.html"><code>version-check</code></a>. It returns every mismatch instead of throwing.</p>
+<h2 id="deploy" tabindex="-1"><a class="header-anchor" href="#deploy">Deploy</a></h2>
+<p><code>deployGit()</code> releases a directory to a Git repository, like <a href="deploy-git.html"><code>deploy git</code></a>. This one releases <code>packages/my-plugin</code> of a monorepo to a local bare repository, which needs no network (<code>git init --bare --initial-branch=main /home/me/my-plugin.git</code> creates it). Run it in the monorepo, a Git repository with <code>packages/my-plugin</code> committed:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> deployGit <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> input <span class="token operator">=</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'packages/my-plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">gitUrl</span><span class="token operator">:</span> <span class="token string">'file:///home/me/my-plugin.git'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">branch</span><span class="token operator">:</span> <span class="token string">'main'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">tag</span><span class="token operator">:</span> <span class="token string">'1.2.0'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">splitPrefix</span><span class="token operator">:</span> <span class="token string">'packages/my-plugin'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token keyword">await</span> <span class="token function">deployGit</span><span class="token punctuation">(</span> input <span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> <span class="token keyword">await</span> <span class="token function">deployGit</span><span class="token punctuation">(</span> input <span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">Deploying /home/me/monorepo/packages/my-plugin to file:///home/me/my-plugin.git
+Created release &lt;release commit&gt;.
+Pushed &lt;release commit&gt; to refs/heads/main, refs/tags/1.2.0.
+{
+  revision: '&lt;release commit&gt;',
+  previous: null,
+  created: true,
+  outdated: false,
+  planned: [ 'refs/heads/main', 'refs/tags/1.2.0' ],
+  pushed: [ 'refs/heads/main', 'refs/tags/1.2.0' ],
+  files: 2
+}
+Deploying /home/me/monorepo/packages/my-plugin to file:///home/me/my-plugin.git
+Tag 1.2.0 already has these files, nothing to push.
+No changes to push.
+{
+  revision: '&lt;release commit&gt;',
+  previous: '&lt;release commit&gt;',
+  created: false,
+  outdated: false,
+  planned: [],
+  pushed: [],
+  files: 2
+}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The second call changes nothing, because the release has the same files. With <code>dryRun: true</code>, <code>planned</code> lists the refs that a call would write and <code>pushed</code> stays empty.</p>
+<p><code>deploySvn()</code> deploys a plugin to the WordPress.org plugin repository, like <a href="deploy-svn.html"><code>deploy svn</code></a>. A dry run needs no credentials. This one checks out a local repository with <code>trunk/</code> and <code>tags/</code> (<code>svnadmin create /home/me/svn-repo</code>, then <code>svn mkdir</code> for the two directories), previews the release of <code>dist/</code>, and passes a quiet <code>Logger</code> so that only the result prints:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> Logger<span class="token punctuation">,</span> deploySvn <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">deploySvn</span><span class="token punctuation">(</span>
+	<span class="token punctuation">{</span>
+		<span class="token literal-property property">slug</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'dist'</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">svnUrl</span><span class="token operator">:</span> <span class="token string">'file:///home/me/svn-repo'</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">trunk</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">svnTag</span><span class="token operator">:</span> <span class="token string">'1.2.0'</span><span class="token punctuation">,</span>
+		<span class="token literal-property property">dryRun</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">{</span> <span class="token literal-property property">logger</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">Logger</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">quiet</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span> <span class="token punctuation">}</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> result <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{
+  committed: false,
+  revision: null,
+  version: '1.2.0',
+  changes: [
+    { status: 'added', path: 'tags/1.2.0' },
+    { status: 'added', path: 'tags/1.2.0/my-plugin.php' },
+    { status: 'added', path: 'tags/1.2.0/readme.txt' },
+    { status: 'added', path: 'trunk/my-plugin.php' },
+    { status: 'added', path: 'trunk/readme.txt' }
+  ]
+}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Without <code>dryRun</code>, the same call commits and returns <code>committed: true</code> with the <code>revision</code>. Without <code>svnUrl</code>, <code>deploySvn()</code> uses the WordPress.org repository of the <code>slug</code>.</p>
+<p><code>deploySvn()</code> and <code>deployGit()</code> take the options of <code>deploy svn</code> and <code>deploy git</code> in camelCase, with the same defaults and checks, and log their progress like the CLI. They reject invalid options with a <code>ValidationError</code> before they run svn or git. <code>deploySvn()</code> throws a <code>CredentialsError</code> when it commits to a repository that isn't a <code>file://</code> URL without <code>svnUsername</code> and <code>svnPassword</code> (or <code>SVN_USERNAME</code> and <code>SVN_PASSWORD</code>), which a dry run never does, and an <code>SvnError</code> with exit code <code>3</code> when SVN rejects the credentials. The <code>deployGit()</code> result has <code>outdated</code> when the branch wasn't moved for older source history, the refs to write in <code>planned</code> and the refs that were pushed in <code>pushed</code>. To deploy the packages of <code>wp-release.config.js</code>, run <code>execute( 'deploy git', [ '--release-ref', ref ], { cwd } )</code>, or add <code>--list</code> to get the deploys that the ref makes as <code>result.packages</code>.</p>
+<h2 id="release-with-changesets" tabindex="-1"><a class="header-anchor" href="#release-with-changesets">Release with changesets</a></h2>
+<p>Changeset releases come from <a href="https://wpelevator.github.io/docs/js/changesets/latest/"><code>@wpelevator/changesets</code></a>, the changeset engine that <code>@wpelevator/wp-release</code> depends on:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> ChangesetRelease <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> release <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ChangesetRelease</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> missingChangesets <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">getStatus</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">since</span><span class="token operator">:</span> <span class="token string">'origin/main'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> releases <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">version</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">dryRun</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> tags <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> release<span class="token punctuation">.</span><span class="token function">tag</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">dryRun</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>ChangesetRelease</code> runs the <code>changeset</code> commands: <code>add()</code>, <code>getStatus()</code>, <code>version()</code> and <code>tag()</code>, plus <code>getPlan()</code>, <code>getPackages()</code> and <code>getConfiguredPackages()</code>. Each call reads the configuration, packages and pending changesets again, so one instance can version and then tag. <code>getConfiguredPackages()</code> returns package directories with their resolved release group metadata. Without a config file, it detects a single root project. Its optional <code>singleProject</code> settings accept <code>versions</code> (the existing version descriptors), <code>versionFrom</code> (the same selector as <code>--version-from</code>), <code>baseBranch</code>, <code>remote</code>, <code>changesets</code>, <code>readmeChangelog</code> and <code>changelogInsertAfter</code>; <code>tagFormat</code> remains a repository option. The functions <code>addChangeset()</code>, <code>getChangesetStatus()</code>, <code>versionChangesets()</code>, <code>tagChangesets()</code>, <code>getChangesetReleasePlan()</code>, <code>getChangesetPackages()</code> and <code>getConfiguredPackages()</code> do the same in one call. The <code>ChangesetRelease</code> class and these functions of wp-release load the config with its <code>loadChangesetConfig()</code>, which also checks the wp-release settings. The engine documents the <a href="https://wpelevator.github.io/docs/js/changesets/latest/release-from-a-script.html">options and results</a> and <a href="https://wpelevator.github.io/docs/js/changesets/latest/configuration.html">its config keys</a>.</p>
+<p>wp-release re-exports the engine types that its config and results use, like <code>ChangesetPackage</code> and <code>VersionedRelease</code>. Import the engine functions, like <code>parseChangeset()</code>, <code>formatChangelogList()</code>, <code>formatTag()</code>, <code>formatTemplate()</code> and <code>createGitRunner()</code>, from <code>@wpelevator/changesets</code>.</p>
+<h2 id="translations" tabindex="-1"><a class="header-anchor" href="#translations">Translations</a></h2>
+<p>Extracting translatable strings from PHP, JavaScript and <code>block.json</code> sources, building catalogs, writing POT files, compiling PO files to MO, script JSON and <code>.l10n.php</code>, and auditing live in the <a href="https://www.npmjs.com/package/@wpelevator/wp-gettext"><code>@wpelevator/wp-gettext</code></a> package, an optional peer dependency of <code>@wpelevator/wp-release</code>. Install it with <code>npm install --save-dev @wpelevator/wp-gettext</code> to use translations. <code>@wpelevator/wp-release</code> imports it only when a translation function runs, so importing <code>@wpelevator/wp-release</code> and calling any other function work without it. TypeScript projects still need it installed for the types: the declarations of the translation functions import types from <code>@wpelevator/wp-gettext</code>, so type checking with <code>skipLibCheck: false</code> fails with <code>TS2307: Cannot find module '@wpelevator/wp-gettext'</code> without it.</p>
+<p><code>@wpelevator/wp-release</code> exports the async functions that combine wp-gettext with the package metadata and config: <code>extractCatalog()</code>, <code>generatePackagePot()</code>, <code>validatePotDestinations()</code>, <code>resolveI18nPackages()</code>, <code>discoverI18nFiles()</code> and <code>compileTranslations()</code>. They report invalid input as a <code>ValidationError</code> with the original error as its <code>cause</code>, and reject with a <code>ValidationError</code> that names the install command when <code>@wpelevator/wp-gettext</code> isn't installed, or the supported version range when the installed version is incompatible. Since version 0.23.0, import the synchronous functions and constants from <code>@wpelevator/wp-gettext</code> itself: <code>aggregateCatalog()</code>, <code>hasFatalDiagnostics()</code>, <code>parseMetadataTranslations()</code>, <code>extractHeaderTranslations()</code>, <code>resolveI18nOptions()</code>, <code>DEFAULT_I18N_INCLUDE</code> and <code>DEFAULT_I18N_EXCLUDE</code> from the main entry, <code>parsePhpTranslations()</code> from <code>/php</code>, <code>parseJavascriptTranslations()</code> from <code>/javascript</code>, <code>auditCatalog()</code> from <code>/audit</code>, <code>serializePot()</code> from <code>/pot</code>, <code>parseTranslatedPo()</code> and <code>compileMo()</code> from <code>/po</code>, <code>compileScriptTranslations()</code> from <code>/json</code>, <code>compilePhpTranslations()</code> from <code>/l10n-php</code> and <code>resolvePotPath()</code> from <code>/generate</code>. They throw a <code>GettextError</code> with a <code>code</code> instead of a <code>ValidationError</code>. The wp-gettext package doesn't read plugin and theme headers: it takes the header details as a <code>meta</code> input, which <code>@wpelevator/wp-release</code> reads from the main file with its own package metadata reader. <code>resolveI18nPackages()</code>, which selects the configured packages, stays in <code>@wpelevator/wp-release</code>. Importing the main entry of <code>@wpelevator/wp-gettext</code> doesn't load the PHP and JavaScript parsers, which are in the <code>/php</code> and <code>/javascript</code> sub-paths.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> extractCatalog<span class="token punctuation">,</span> generatePackagePot <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> auditCatalog <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-gettext/audit'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> serializePot <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-gettext/pot'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> <span class="token punctuation">{</span> catalog<span class="token punctuation">,</span> diagnostics<span class="token punctuation">,</span> files <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">extractCatalog</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'/project/plugin'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">options</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">domain</span><span class="token operator">:</span> <span class="token string">'my-plugin'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> findings <span class="token operator">=</span> <span class="token function">auditCatalog</span><span class="token punctuation">(</span> catalog <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> pot <span class="token operator">=</span> <span class="token function">serializePot</span><span class="token punctuation">(</span> catalog <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">generatePackagePot</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">sourceDir</span><span class="token operator">:</span> <span class="token string">'/project/plugin'</span><span class="token punctuation">,</span> <span class="token literal-property property">check</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Parsers return messages and structured diagnostics with stable codes, severity and source-relative locations. Catalog messages retain IDs, contexts, plurals, translations, translator comments, flags and structured references. The translation functions don't log, read process arguments or set exit codes. Of the whole API, only <code>run()</code>, <code>execute()</code>, <code>deploySvn()</code> and <code>deployGit()</code> write progress, to a <code>Logger</code>, and only <code>run()</code> and <code>execute()</code> parse CLI arguments; the <code>wp-release</code> binary is the only code that sets <code>process.exitCode</code>. Extraction results report unique files consulted, including the main plugin/theme file used for headers and header strings even when source globs exclude it. <code>compileTranslations()</code> compiles a PO file to MO, script JSON or <code>.l10n.php</code> like the <code>i18n</code> compiler commands, and <code>parseTranslatedPo()</code>, <code>compileMo()</code>, <code>compileScriptTranslations()</code> and <code>compilePhpTranslations()</code> of <code>@wpelevator/wp-gettext</code> expose the same operations one step at a time.</p>
+<h2 id="handle-errors" tabindex="-1"><a class="header-anchor" href="#handle-errors">Handle errors</a></h2>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> execute<span class="token punctuation">,</span> ValidationError <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/wp-release'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+	<span class="token keyword">await</span> <span class="token function">execute</span><span class="token punctuation">(</span> <span class="token string">'zip'</span><span class="token punctuation">,</span> <span class="token punctuation">[</span> <span class="token string">'missing-dir'</span> <span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">cwd</span><span class="token operator">:</span> process<span class="token punctuation">.</span><span class="token function">cwd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span> error <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span> error <span class="token keyword">instanceof</span> <span class="token class-name">ValidationError</span><span class="token punctuation">,</span> error<span class="token punctuation">.</span>exitCode<span class="token punctuation">,</span> error<span class="token punctuation">.</span>message <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">true 2 /home/me/missing-dir is not a directory.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>A <code>ValidationError</code> has the <code>exitCode</code> <code>2</code> and can list <code>problems</code>, each with a <code>message</code> and an optional <code>file</code>, <code>line</code> and <code>title</code>. A <code>VersionMismatchError</code> is a <code>ValidationError</code> with the <code>mismatches</code> of a failed version check, as <code>deploy svn</code> throws it. A <code>CredentialsError</code> has the <code>exitCode</code> <code>3</code>. <code>SvnError</code> and <code>GitError</code> report a failed svn or git command, with exit code <code>1</code>.</p>
+<h2 id="the-internal-entry" tabindex="-1"><a class="header-anchor" href="#the-internal-entry">The internal entry</a></h2>
+<p><code>@wpelevator/wp-release/internal</code> exports the building blocks that the <a href="github-actions.html">GitHub Actions</a> and the release tools of the wp-release repository use, like <code>executeInternal()</code>, which takes an SVN command runner, <code>logError()</code> and the planning functions of the configured deploys. It is unstable: any release can change or remove its exports. Scripts should use the main entry.</p>
+<h2 id="migrate-from-022" tabindex="-1"><a class="header-anchor" href="#migrate-from-022">Migrate from 0.22</a></h2>
+<p>Version 0.23.0 removed the exports that were building blocks of the commands. Use these instead:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolveDeployOptions()</code>, <code>getDeployInputFromArgs()</code>, <code>SVN_URL</code>, <code>isPrerelease()</code>, <code>normalizeTag()</code>, <code>isTagRef()</code>, <code>isValidSlug()</code>, <code>isValidVersion()</code>, <code>getDeployOptionErrors()</code>, <code>getDeployOptionWarnings()</code></td>
+<td><code>deploySvn()</code>, which applies the same defaults and checks, or <code>execute( 'deploy svn', args, { cwd } )</code></td>
+</tr>
+<tr>
+<td><code>SvnDeploy</code>, <code>Svn</code>, <code>createSvnRunner()</code>, <code>parseStatus()</code>, <code>toSvnPath()</code></td>
+<td><code>deploySvn()</code> runs the whole deploy, and its <code>dryRun: true</code> returns the planned <code>changes</code> without committing. There is no replacement for the steps of <code>SvnDeploy</code> (<code>prepare()</code>, <code>checkVersions()</code>, <code>checkout()</code>, <code>sync()</code>, <code>commit()</code> and <code>getPlan()</code>), for a custom SVN runner or for the svn client, status parser and path helper. The deploy SVN action of this repository uses <code>executeInternal()</code> of the internal entry to pass its runner</td>
+</tr>
+<tr>
+<td><code>syncDirectory()</code>, <code>copyFileIfChanged()</code></td>
+<td><a href="https://www.npmjs.com/package/@wpelevator/fileset"><code>@wpelevator/fileset</code></a></td>
+</tr>
+<tr>
+<td><code>ASSET_MIME_TYPES</code></td>
+<td>No replacement</td>
+</tr>
+<tr>
+<td><code>GitDeploy</code>, <code>resolveGitDeployOptions()</code>, <code>getGitDeployInputFromArgs()</code></td>
+<td><code>deployGit()</code>, or <code>execute( 'deploy git', args, { cwd } )</code></td>
+</tr>
+<tr>
+<td><code>getDefaultToken()</code>, <code>getGitAuthEnv()</code>, <code>isValidRefName()</code>, <code>parseRepositoryUrl()</code></td>
+<td>No replacement. <code>deployGit()</code> takes the <code>token</code> option and checks the branch and tag names itself</td>
+</tr>
+<tr>
+<td><code>getDeployPackages()</code>, <code>getGitDeploys()</code>, <code>getSvnDeploys()</code></td>
+<td><code>execute( 'deploy git', [ '--release-ref', ref, '--list' ], { cwd } )</code> or the same with <code>deploy svn</code>, whose result is <code>{ packages }</code> with the deploys that the ref makes, as in <a href="deploy-packages.html#choose-a-mode">Deploy configured packages</a></td>
+</tr>
+<tr>
+<td><code>getPackageFiles()</code></td>
+<td>No replacement for the file list of a configured package. <code>zip --package &lt;name&gt;</code> and <code>build --package &lt;name&gt;</code> write those files, and <code>selectFiles()</code> lists the files of a directory with <code>resolveFileSelection()</code> and <code>loadFileRules()</code></td>
+</tr>
+<tr>
+<td><code>createZip()</code>, <code>extractZip()</code>, <code>readZipEntries()</code>, <code>getZipEntryErrors()</code>, <code>ZIP_MTIME</code>, <code>ZIP_FILE_MODE</code></td>
+<td><code>zipPackage()</code> to build a ZIP, or <a href="https://www.npmjs.com/package/@wpelevator/zip"><code>@wpelevator/zip</code></a> for these functions</td>
+</tr>
+<tr>
+<td><code>downloadFile()</code>, <code>isUrl()</code></td>
+<td>No replacement</td>
+</tr>
+<tr>
+<td><code>parseExclude()</code>, <code>DISTIGNORE_FILENAME</code></td>
+<td><code>resolveFileSelection()</code>, or <a href="https://www.npmjs.com/package/@wpelevator/fileset"><code>@wpelevator/fileset</code></a></td>
+</tr>
+<tr>
+<td><code>hashFile()</code>, <code>hashFiles()</code>, <code>parseChecksums()</code>, <code>compareChecksums()</code>, <code>CHECKSUM_ALGORITHMS</code></td>
+<td><code>createChecksums()</code>, <code>readChecksums()</code> and <code>verifyChecksums()</code>, or <a href="https://www.npmjs.com/package/@wpelevator/checksums"><code>@wpelevator/checksums</code></a></td>
+</tr>
+<tr>
+<td><code>resolveManifestCodec()</code>, <code>readIntegrity()</code></td>
+<td>No replacement. The <code>integrity</code> config selects the manifest format</td>
+</tr>
+<tr>
+<td><code>signFile()</code>, <code>writeSignature()</code>, <code>getPublicKeys()</code>, <code>getFileDigest()</code>, <code>isSignatureFormat()</code>, <code>SIGNATURE_EXTENSION</code>, <code>MINISIGN_EXTENSION</code>, <code>SSH_SIGNATURE_EXTENSION</code>, <code>SSH_SIGNATURE_NAMESPACE</code>, <code>createMinisignSignature()</code>, <code>createSshSignature()</code>, <code>getMinisignPublicKey()</code>, <code>getSshPublicKey()</code>, <code>parseMinisignPublicKey()</code>, <code>parseSshPublicKey()</code>, <code>verifyMinisignSignature()</code>, <code>verifySshSignature()</code>, <code>SignatureFormatHandler</code></td>
+<td><code>signFiles()</code> and <code>verifyFileSignature()</code>, or <a href="https://www.npmjs.com/package/@wpelevator/signatures"><code>@wpelevator/signatures</code></a></td>
+</tr>
+<tr>
+<td><code>parseFileHeaders()</code>, <code>parseReadmeHeaders()</code>, <code>readFileStart()</code>, <code>findFileHeaderLine()</code>, <code>findReadmeHeaderLine()</code>, <code>findMainPluginFile()</code>, <code>HEADER_BYTES</code>, <code>PLUGIN_HEADERS</code>, <code>THEME_HEADERS</code>, <code>README_HEADERS</code>, <code>README_FILENAMES</code></td>
+<td><code>readPackageMeta()</code></td>
+</tr>
+<tr>
+<td><code>getGitTagVersion()</code>, <code>findConstantValues()</code>, <code>findConstantDefinitions()</code>, <code>getVersionMismatchProblems()</code>, <code>GIT_TAG_FORMAT</code></td>
+<td><code>findVersionMismatches()</code></td>
+</tr>
+<tr>
+<td><code>FILENAME_FORMAT</code>, <code>formatFilename()</code></td>
+<td>The <code>--filename-format</code> option of <code>execute()</code></td>
+</tr>
+<tr>
+<td><code>CHANGESET_BUMPS</code>, <code>parseChangeset()</code>, <code>formatChangeset()</code>, <code>formatChangelogEntries()</code>, <code>formatChangelogList()</code>, <code>getChangesetBump()</code>, <code>getNextVersion()</code>, <code>formatTag()</code>, <code>formatTemplate()</code></td>
+<td>The same functions of <a href="https://wpelevator.github.io/docs/js/changesets/latest/api.html"><code>@wpelevator/changesets</code></a>. Install it as a dependency of your project, since a package manager with strict resolution, like pnpm, doesn't let you import the dependency of <code>@wpelevator/wp-release</code></td>
+</tr>
+<tr>
+<td><code>createGitRunner()</code>, <code>redactUrls()</code></td>
+<td><code>@wpelevator/changesets/internal</code>, which is unstable and needs the same install</td>
+</tr>
+<tr>
+<td><code>commands</code>, <code>getHelp()</code>, <code>getCommandHelp()</code></td>
+<td>No replacement for the command list or the help text as data. <code>run( [ '--help' ], { stdout } )</code> and <code>run( [ '&lt;command&gt;', '--help' ], { stdout } )</code> write the help to <code>stdout</code></td>
+</tr>
+<tr>
+<td><code>logError()</code>, <code>logProblems()</code></td>
+<td>No replacement in the main entry. <code>execute()</code> and <code>deploySvn()</code> throw errors with their <code>message</code>, <code>exitCode</code> and <code>problems</code>, and the unstable internal entry has both</td>
+</tr>
+<tr>
+<td>The types of the removed functions and classes, like <code>Command</code>, <code>CommandContext</code>, <code>DeployOptions</code>, <code>SvnRunner</code> and <code>GitRunner</code></td>
+<td>No replacement</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/wp-release/v0.23.1/naming.html"><small>Previous</small>Names across the CLI, Actions and library</a><a rel="next" href="/docs/js/wp-release/v0.23.1/development.html"><small>Next</small>Development</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>
