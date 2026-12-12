@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.23.2 (2026-12-12)
+
+- Bundle changesets 0.2.0.
+
 ## 0.23.1 (2026-12-06)
 
 - Release the changes of 0.23.0, which never reached npm: a test of its publish run failed on the release tag. No other change. ([`ca5e9bf`](https://github.com/wpelevator/basement/commit/ca5e9bfe503aee29503f642d78f25329d3dbb736))

@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.2.0 (2026-12-12)
+
+- Add the `changesets` command line for projects with their own `changesets.config.js`, the `fileVersion()` and `customVersion()` version resolvers, and an `initialVersion` for `gitTagVersion()`. ([`0601e70`](https://github.com/wpelevator/basement/commit/0601e70d17c0fc1c081ba38bd2d1627ec3f889ce))
+
 ## 0.1.0 (2026-12-06)
 
 - First release: the changeset engine of wp-release as a standalone library.
