@@ -113,6 +113,7 @@
 <nav aria-label="changesets documentation">
   <ul class="nav-list">
     <li><a href="/docs/js/changesets/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/latest/cli.html">Release from the command line</a></li>
     <li><a href="/docs/js/changesets/latest/release-from-a-script.html">Release from a script</a></li>
     <li><a href="/docs/js/changesets/latest/coming-from-changesets.html">Coming from @changesets/cli</a></li>
     <li><a href="/docs/js/changesets/latest/configuration.html" aria-current="page">Configure packages</a></li>
@@ -328,8 +329,16 @@
 <td>A PHP <code>define()</code> or <code>const</code>.</td>
 </tr>
 <tr>
-<td><code>gitTagVersion( { pattern } )</code></td>
-<td>The newest Git tag that matches <code>pattern</code>, <code>{path}/{version}</code> by default. A source only, for packages without a version file.</td>
+<td><code>gitTagVersion( { pattern, initialVersion } )</code></td>
+<td>The newest Git tag that matches <code>pattern</code>, <code>{path}/{version}</code> by default. A source only, for packages without a version file. <code>initialVersion</code> is the current version before the first tag, and <code>tag</code> creates no tag until a release is versioned.</td>
+</tr>
+<tr>
+<td><code>fileVersion( { file, pattern } )</code></td>
+<td>The first group of the expression <code>pattern</code> in any text file.</td>
+</tr>
+<tr>
+<td><code>customVersion( { read, write } )</code></td>
+<td>Whatever your <a href="./cli.html#resolve-the-version-with-your-own-code"><code>read</code> and <code>write</code> functions</a> return and write. A target needs <code>write</code>.</td>
 </tr>
 </tbody>
 </table>

@@ -2,21 +2,21 @@
 
 Record changesets, then version packages, write changelogs and tag releases from a script, in single projects and monorepos.
 
-Release WordPress plugins and themes, Composer packages and npm packages from changeset files, in your own scripts. It reads and writes the `.changeset/*.md` files of `@changesets/cli`, but where `@changesets/cli` versions `package.json`, this library writes each release to every file that holds the version:
+Release WordPress plugins and themes, Composer packages, npm packages and projects in other languages from changeset files, with `npx changesets` or in your own scripts. It reads and writes the `.changeset/*.md` files of `@changesets/cli`, but where `@changesets/cli` versions `package.json`, this library writes each release to every file that holds the version:
 
 - `package.json` and `composer.json`;
 - the `Version` header of a plugin's main file or a theme's `style.css`;
 - the readme `Stable tag`, which keeps the last stable version for a pre-release;
 - PHP constants, set with `define()` or `const`;
+- any other file or source, with [`fileVersion()` and `customVersion()`](./cli.md#write-the-version-into-a-file);
 - and, for packages without a version file, it reads the version from their Git tags.
 
 In a monorepo, it re-releases the dependents of a released package, the packages that bundle it, and updates their declared dependency. Callbacks in the config handle what differs between projects: `nextVersion` for versions outside SemVer, `changelogEntry` for the changelog entries, `dependents.changelog`, `dependents.dependency.find` and `dependents.dependency.update` for the dependents, and `releaseTitle` and `releaseNotes` for the tags.
 
 What it doesn't do:
 
-- It's a library. The command line is the `changeset` command of [`@wpelevator/wp-release`](https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html), which calls it.
+- Its [command line](./cli.md) covers releases only. For builds, ZIPs and deploys, use the `changeset` commands of [`@wpelevator/wp-release`](https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html), which call this library.
 - It doesn't publish to npm or create GitHub Releases. `tagChangesets()` creates the tags and returns the title and notes of each release, for the step of your workflow that publishes it.
-- The kinds of version files are a fixed list, the ones above. There are no custom version readers yet.
 - It's ESM only and needs Node.js 22.12 or later and Git.
 
 Coming from `@changesets/cli`? See [Coming from @changesets/cli](./coming-from-changesets.md) for the commands, the config and the file format.
@@ -84,10 +84,11 @@ npm install --save-dev @wpelevator/changesets
 
 Requires Node.js 22.12 or later and Git. Its only dependency is `semver`.
 
-To run the release from a terminal or GitHub Actions instead of a script, use the `changeset` commands of [`@wpelevator/wp-release`](https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html), which call this library.
+To run the release from a terminal, see [Release from the command line](./cli.md).
 
 ## Guides
 
+- [Release from the command line](./cli.md): `npx changesets`, its config and custom version files.
 - [Release from a script](./release-from-a-script.md): add, check, version and tag, with every option.
 - [Coming from @changesets/cli](./coming-from-changesets.md): the commands, config keys and files of `@changesets/cli`, and what differs.
 - [Configure packages](./configuration.md): monorepos, version files, dependents, and tools that add their own settings.

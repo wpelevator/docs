@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Release from the command line – changesets | WP Elevator Docs</title>
+  <meta name="description" content="Release a project from the terminal with npx changesets, a JavaScript config and your own version files.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/changesets/latest/cli.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/changesets/latest/cli.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Release from the command line – changesets">
+  <meta property="og:description" content="Release a project from the terminal with npx changesets, a JavaScript config and your own version files.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/changesets/latest/cli.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/changesets/latest/cli.html#article",
+      "headline": "Release from the command line",
+      "description": "Release a project from the terminal with npx changesets, a JavaScript config and your own version files.",
+      "url": "https://wpelevator.github.io/docs/js/changesets/latest/cli.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/changesets/latest/cli.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "changesets", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/changesets/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Release from the command line", "item": "https://wpelevator.github.io/docs/js/changesets/latest/cli.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html" selected>changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field">
+    <span>Version</span>
+    <select data-navigate autocomplete="off">
+      <option value="/docs/js/changesets/latest/cli.html" selected>latest</option>
+      <option value="/docs/js/changesets/v0.1.0/index.html">v0.1.0</option>
+    </select>
+  </label>
+</div>
+<nav aria-label="changesets documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/changesets/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/changesets/latest/cli.html" aria-current="page">Release from the command line</a></li>
+    <li><a href="/docs/js/changesets/latest/release-from-a-script.html">Release from a script</a></li>
+    <li><a href="/docs/js/changesets/latest/coming-from-changesets.html">Coming from @changesets/cli</a></li>
+    <li><a href="/docs/js/changesets/latest/configuration.html">Configure packages</a></li>
+    <li><a href="/docs/js/changesets/latest/api.html">API reference</a></li>
+    <li><a href="/docs/js/changesets/latest/development.html">Development</a></li>
+    <li><a href="/docs/js/changesets/latest/changelog.html">Changelog</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/changesets/latest/index.html">changesets</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Release from the command line</h1><p class="lede">Release a project from the terminal with npx changesets, a JavaScript config and your own version files.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/changesets/latest/cli.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/changesets/latest/cli.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p><code>npx changesets</code> records release notes, bumps the version, writes the changelog and tags the release of a project that has Node.js, whatever language it's written in.</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/changesets
+npx changesets init
+npx changesets <span class="token function">add</span> <span class="token parameter variable">--bump</span> minor <span class="token parameter variable">--summary</span> <span class="token string">"Add CSV export."</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">Created changesets.config.mjs.
+Created /home/me/my-app/.changeset/&lt;id&gt;.md.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The config that <code>init</code> writes reads the current version from the newest Git tag like <code>v1.2.0</code>. Commit the config and the changeset, then apply it:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh">npx changesets version</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">my-app: 1.2.0 → 1.3.0 (minor)</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>CHANGELOG.md</code> has the entry and the changeset file is gone. Commit both, then create the tag:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh">npx changesets tag</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">created v1.3.0</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Install the package before you run <code>npx changesets</code>. In a project without it, <code>npx</code> downloads a different npm package that has the name <code>changesets</code>.</p>
+<h2 id="write-the-version-into-a-file" tabindex="-1"><a class="header-anchor" href="#write-the-version-into-a-file">Write the version into a file</a></h2>
+<p>Use <code>fileVersion()</code> with the file and an expression whose first group matches the version. Here a <code>VERSION</code> file holds it:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token comment">// changesets.config.mjs</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> defineConfig<span class="token punctuation">,</span> fileVersion <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> version <span class="token operator">=</span> <span class="token function">fileVersion</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">file</span><span class="token operator">:</span> <span class="token string">'VERSION'</span><span class="token punctuation">,</span> <span class="token literal-property property">pattern</span><span class="token operator">:</span> <span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">^(\S+)</span><span class="token regex-delimiter">/</span></span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token function">defineConfig</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">tagFormat</span><span class="token operator">:</span> <span class="token string">'v{version}'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">packages</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+		<span class="token punctuation">{</span> <span class="token literal-property property">glob</span><span class="token operator">:</span> <span class="token string">'.'</span><span class="token punctuation">,</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token string">'my-app'</span><span class="token punctuation">,</span> <span class="token literal-property property">version</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">from</span><span class="token operator">:</span> version<span class="token punctuation">,</span> <span class="token literal-property property">to</span><span class="token operator">:</span> <span class="token punctuation">[</span> version <span class="token punctuation">]</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>from</code> is where the current version is read, and <code>to</code> lists every file that gets the next one. For other formats, such as <code>/^version = &quot;(.+)&quot;/m</code> for a TOML file, change the file and the expression.</p>
+<h2 id="resolve-the-version-with-your-own-code" tabindex="-1"><a class="header-anchor" href="#resolve-the-version-with-your-own-code">Resolve the version with your own code</a></h2>
+<p><code>customVersion()</code> takes a <code>read</code> function, and a <code>write</code> function when it's a target. Call <code>remember()</code> with each file before you write it, so that a failed run restores it:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> readFile<span class="token punctuation">,</span> writeFile <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'node:fs/promises'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> join <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'node:path'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> customVersion <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/changesets'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> release <span class="token operator">=</span> <span class="token function">customVersion</span><span class="token punctuation">(</span> <span class="token punctuation">{</span>
+	<span class="token keyword">async</span> <span class="token function">read</span><span class="token punctuation">(</span> <span class="token parameter"><span class="token punctuation">{</span> directory <span class="token punctuation">}</span></span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+		<span class="token keyword">const</span> contents <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">readFile</span><span class="token punctuation">(</span> <span class="token function">join</span><span class="token punctuation">(</span> directory<span class="token punctuation">,</span> <span class="token string">'release.json'</span> <span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'utf8'</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+		<span class="token keyword">return</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span> contents <span class="token punctuation">)</span><span class="token punctuation">.</span>release<span class="token punctuation">;</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token keyword">async</span> <span class="token function">write</span><span class="token punctuation">(</span> <span class="token parameter"><span class="token punctuation">{</span> directory<span class="token punctuation">,</span> version<span class="token punctuation">,</span> remember <span class="token punctuation">}</span></span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+		<span class="token keyword">const</span> file <span class="token operator">=</span> <span class="token function">join</span><span class="token punctuation">(</span> directory<span class="token punctuation">,</span> <span class="token string">'release.json'</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+		<span class="token keyword">await</span> <span class="token function">remember</span><span class="token punctuation">(</span> file <span class="token punctuation">)</span><span class="token punctuation">;</span>
+		<span class="token keyword">await</span> <span class="token function">writeFile</span><span class="token punctuation">(</span> file<span class="token punctuation">,</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">release</span><span class="token operator">:</span> version <span class="token punctuation">}</span> <span class="token punctuation">)</span> <span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">\n</span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>Both get the package <code>directory</code>, <code>name</code> and <code>path</code>. Only files passed to <code>remember()</code> are restored.</p>
+<h2 id="require-a-changeset-in-pull-requests" tabindex="-1"><a class="header-anchor" href="#require-a-changeset-in-pull-requests">Require a changeset in pull requests</a></h2>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh">npx changesets status <span class="token parameter variable">--since</span> main</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">Changed package &quot;my-app&quot; has no changeset.</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The command exits with <code>2</code>. A change that needs no release gets an empty changeset from <code>npx changesets add --empty</code>. In CI, fetch the base branch with its history and pass it, like <code>--since origin/main</code>.</p>
+<h2 id="reference" tabindex="-1"><a class="header-anchor" href="#reference">Reference</a></h2>
+<p>The command line reads <code>changesets.config.js</code>, <code>.mjs</code> or <code>.cjs</code> in the working directory, or the file of <code>--config</code>. It doesn't read <code>wp-release.config.*</code> and doesn't detect a project without a config. The keys are those of <a href="./configuration.html">Configure packages</a>.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>None. Writes <code>changesets.config.mjs</code> and fails when it exists.</td>
+</tr>
+<tr>
+<td><code>add</code></td>
+<td><code>--package &lt;name&gt;</code> and <code>--bump &lt;patch|minor|major&gt;</code> in pairs, <code>--summary &lt;text&gt;</code>, <code>--empty</code>, <code>--name &lt;file name&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>--since &lt;ref&gt;</code>, <code>&lt;remote&gt;/&lt;baseBranch&gt;</code> of the config by default.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>--dry-run</code>, <code>--package &lt;name&gt;</code>, <code>--date &lt;YYYY-MM-DD&gt;</code> (today), <code>--prerelease &lt;id&gt;</code>, <code>--snapshot &lt;id&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td><code>--dry-run</code>, <code>--push</code>, <code>--package &lt;name&gt;</code>, <code>--version &lt;version&gt;</code>, <code>--untagged</code>, <code>--since &lt;ref&gt;</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every command but <code>init</code> takes <code>--config &lt;path&gt;</code> and <code>--json</code>, which prints the result as JSON. <code>add</code> with a single <code>--bump</code> and no <code>--package</code> releases the only package. In a terminal, <code>add</code> without <code>--bump</code> or <code>--empty</code> asks for the bump of each package and the release note. <code>--summary</code> is needed with <code>--bump</code>.</p>
+<p>The exit status is <code>0</code> on success, <code>1</code> on an error and <code>2</code> when <code>status</code> finds a changed package without a changeset.</p>
+<h2 id="next-steps" tabindex="-1"><a class="header-anchor" href="#next-steps">Next steps</a></h2>
+<ul>
+<li><a href="./configuration.html">Configure packages</a> for monorepos and tag formats.</li>
+<li><a href="./release-from-a-script.html">Release from a script</a> to call the same functions from your own code.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/changesets/latest/index.html"><small>Previous</small>Overview</a><a rel="next" href="/docs/js/changesets/latest/release-from-a-script.html"><small>Next</small>Release from a script</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

@@ -95,7 +95,9 @@ Each entry of `packages` is a group of package directories with the same release
 | `wordpressThemeVersion( { file } )` | The `Version` header of `style.css`. |
 | `wordpressStableTag( { file, ifPresent } )` | The `Stable tag` of `readme.txt` or `readme.md`. Pre-releases and snapshots leave it at the last stable version. `ifPresent: true` skips a missing readme. |
 | `phpConstantVersion( { file, constant } )` | A PHP `define()` or `const`. |
-| `gitTagVersion( { pattern } )` | The newest Git tag that matches `pattern`, `{path}/{version}` by default. A source only, for packages without a version file. |
+| `gitTagVersion( { pattern, initialVersion } )` | The newest Git tag that matches `pattern`, `{path}/{version}` by default. A source only, for packages without a version file. `initialVersion` is the current version before the first tag, and `tag` creates no tag until a release is versioned. |
+| `fileVersion( { file, pattern } )` | The first group of the expression `pattern` in any text file. |
+| `customVersion( { read, write } )` | Whatever your [`read` and `write` functions](./cli.md#resolve-the-version-with-your-own-code) return and write. A target needs `write`. |
 
 ## Dependents
 

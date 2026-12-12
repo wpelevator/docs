@@ -30,7 +30,7 @@ The options and results are in [Release from a script](./release-from-a-script.m
 | `defineConfig( config )` | Returns the config, with type checking. |
 | `loadChangesetConfig( input )` | Loads and checks a config file. |
 | `DEFAULT_CONFIG_FILES` | The config file names looked up in the repository root. |
-| `packageJsonVersion()`, `composerJsonVersion()`, `wordpressPluginVersion()`, `wordpressThemeVersion()`, `wordpressStableTag()`, `phpConstantVersion()`, `gitTagVersion()` | The version file descriptors of `version.from` and `version.to`. |
+| `packageJsonVersion()`, `composerJsonVersion()`, `wordpressPluginVersion()`, `wordpressThemeVersion()`, `wordpressStableTag()`, `phpConstantVersion()`, `gitTagVersion()`, `fileVersion()`, `customVersion()` | The version descriptors of `version.from` and `version.to`. |
 | `resolveSingleProjectConfig( cwd, options, tagFormat, optionNames )` | Returns the config of a repository without a config file. |
 | `VERSION_KINDS` | The descriptor kinds that `versionFrom` accepts. |
 

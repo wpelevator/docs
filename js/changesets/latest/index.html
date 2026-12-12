@@ -112,6 +112,7 @@
 <nav aria-label="changesets documentation">
   <ul class="nav-list">
     <li><a href="/docs/js/changesets/latest/index.html" aria-current="page">Overview</a></li>
+    <li><a href="/docs/js/changesets/latest/cli.html">Release from the command line</a></li>
     <li><a href="/docs/js/changesets/latest/release-from-a-script.html">Release from a script</a></li>
     <li><a href="/docs/js/changesets/latest/coming-from-changesets.html">Coming from @changesets/cli</a></li>
     <li><a href="/docs/js/changesets/latest/configuration.html">Configure packages</a></li>
@@ -139,20 +140,20 @@
     </div>
   </header>
   <div class="prose">
-    <p>Release WordPress plugins and themes, Composer packages and npm packages from changeset files, in your own scripts. It reads and writes the <code>.changeset/*.md</code> files of <code>@changesets/cli</code>, but where <code>@changesets/cli</code> versions <code>package.json</code>, this library writes each release to every file that holds the version:</p>
+    <p>Release WordPress plugins and themes, Composer packages, npm packages and projects in other languages from changeset files, with <code>npx changesets</code> or in your own scripts. It reads and writes the <code>.changeset/*.md</code> files of <code>@changesets/cli</code>, but where <code>@changesets/cli</code> versions <code>package.json</code>, this library writes each release to every file that holds the version:</p>
 <ul>
 <li><code>package.json</code> and <code>composer.json</code>;</li>
 <li>the <code>Version</code> header of a plugin's main file or a theme's <code>style.css</code>;</li>
 <li>the readme <code>Stable tag</code>, which keeps the last stable version for a pre-release;</li>
 <li>PHP constants, set with <code>define()</code> or <code>const</code>;</li>
+<li>any other file or source, with <a href="./cli.html#write-the-version-into-a-file"><code>fileVersion()</code> and <code>customVersion()</code></a>;</li>
 <li>and, for packages without a version file, it reads the version from their Git tags.</li>
 </ul>
 <p>In a monorepo, it re-releases the dependents of a released package, the packages that bundle it, and updates their declared dependency. Callbacks in the config handle what differs between projects: <code>nextVersion</code> for versions outside SemVer, <code>changelogEntry</code> for the changelog entries, <code>dependents.changelog</code>, <code>dependents.dependency.find</code> and <code>dependents.dependency.update</code> for the dependents, and <code>releaseTitle</code> and <code>releaseNotes</code> for the tags.</p>
 <p>What it doesn't do:</p>
 <ul>
-<li>It's a library. The command line is the <code>changeset</code> command of <a href="https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html"><code>@wpelevator/wp-release</code></a>, which calls it.</li>
+<li>Its <a href="./cli.html">command line</a> covers releases only. For builds, ZIPs and deploys, use the <code>changeset</code> commands of <a href="https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html"><code>@wpelevator/wp-release</code></a>, which call this library.</li>
 <li>It doesn't publish to npm or create GitHub Releases. <code>tagChangesets()</code> creates the tags and returns the title and notes of each release, for the step of your workflow that publishes it.</li>
-<li>The kinds of version files are a fixed list, the ones above. There are no custom version readers yet.</li>
 <li>It's ESM only and needs Node.js 22.12 or later and Git.</li>
 </ul>
 <p>Coming from <code>@changesets/cli</code>? See <a href="./coming-from-changesets.html">Coming from @changesets/cli</a> for the commands, the config and the file format.</p>
@@ -204,9 +205,10 @@
 <div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span> --save-dev @wpelevator/changesets</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>Requires Node.js 22.12 or later and Git. Its only dependency is <code>semver</code>.</p>
-<p>To run the release from a terminal or GitHub Actions instead of a script, use the <code>changeset</code> commands of <a href="https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html"><code>@wpelevator/wp-release</code></a>, which call this library.</p>
+<p>To run the release from a terminal, see <a href="./cli.html">Release from the command line</a>.</p>
 <h2 id="guides" tabindex="-1"><a class="header-anchor" href="#guides">Guides</a></h2>
 <ul>
+<li><a href="./cli.html">Release from the command line</a>: <code>npx changesets</code>, its config and custom version files.</li>
 <li><a href="./release-from-a-script.html">Release from a script</a>: add, check, version and tag, with every option.</li>
 <li><a href="./coming-from-changesets.html">Coming from @changesets/cli</a>: the commands, config keys and files of <code>@changesets/cli</code>, and what differs.</li>
 <li><a href="./configuration.html">Configure packages</a>: monorepos, version files, dependents, and tools that add their own settings.</li>
@@ -215,7 +217,7 @@
 
   </div>
 </article>
-<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="next" href="/docs/js/changesets/latest/release-from-a-script.html"><small>Next</small>Release from a script</a>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="next" href="/docs/js/changesets/latest/cli.html"><small>Next</small>Release from the command line</a>
 </nav>
 
   </main>
