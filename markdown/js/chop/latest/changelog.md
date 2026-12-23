@@ -2,6 +2,10 @@
 
 What changed in each release.
 
+## 0.5.0 (2026-12-23)
+
+- Add `format=thumbhash`, which answers with the ThumbHash of an image as base64 text for a placeholder. ([`f8637d4`](https://github.com/wpelevator/basement/commit/f8637d476282635ac8bcba0d9df7b1ef7ae7a464))
+
 ## 0.4.1 (2026-12-06)
 
 - No change in behavior: the source is split into smaller modules, and the development docs list them. ([`fc2a24f`](https://github.com/wpelevator/basement/commit/fc2a24fc9c4816f0e383a2995d345c3ed93ca7fc))
