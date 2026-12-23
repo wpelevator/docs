@@ -20,6 +20,22 @@ The test image is a synthetic gradient, so the sizes are small and the ranking d
 
 `?format=webp` is used even when `Accept` doesn't list it. `jpeg`, `png`, `webp`, `avif` and `gif` work the same way, and the choice isn't limited by `CHOP_AUTO_FORMATS`.
 
+### Get a ThumbHash placeholder
+
+`?format=thumbhash` answers with the [ThumbHash](https://evanw.github.io/thumbhash/) of the image as base64 text, not with an image. It's about 25 bytes of data that a `thumbhash` decoder turns into a blurred preview to show while the image loads:
+
+```sh
+curl 'http://localhost:8080/2026/05/photo.jpg?format=thumbhash'
+```
+
+```text
+H+kBRYqQvGhimImrV6Z5d3CABxiX
+```
+
+The resize, crop and pad arguments apply first, so pass the same ones as for the image to get a placeholder of the same crop. An animation gives the hash of its first frame. `quality`, `lossy` and `strip` don't change the colors, and `auto` never chooses this format. Only the query arguments have it, not the `/cdn-cgi/image/` form.
+
+The response is cached like an image. Request it when you build the page, such as when an image is uploaded, and write the text into the markup, so that the browser doesn't need a second request.
+
 ### Turn AVIF off
 
 AVIF costs more CPU to encode than WebP. `CHOP_AUTO_FORMATS` (chop 0.2.0 or later) set to `webp` stops `auto` from choosing it, and `CHOP_AVIF=false` does the same, also when `CHOP_AUTO_FORMATS` lists `avif`. An explicit `format=avif` still works. `CHOP_AUTO_FORMATS=none` turns all upgrades off, so `auto` always gives the fallback format.

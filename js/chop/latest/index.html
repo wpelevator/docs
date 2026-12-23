@@ -183,7 +183,7 @@
 <li>An optional <a href="caching.html#cache-in-chop">cache in chop</a>, in a directory or an S3 bucket, that serves a variant without encoding it again, with <code>chop cache purge</code> and <code>chop cache prune</code> and an opt-in <code>PURGE</code> request to clean it.</li>
 <li>Read-only access. chop never writes to the data directory, and without a cache or index directory it writes nothing. With a data directory, the default, and no S3 cache or index, it makes no network requests.</li>
 <li>Opt-in remote originals with <a href="security.html">safeguards</a>: no redirects, checked addresses, a size cap and timeouts.</li>
-<li>A command line server and a <a href="library.html">library</a> with a request handler that doesn't depend on an HTTP framework. sharp is the only runtime dependency.</li>
+<li>A command line server and a <a href="library.html">library</a> with a request handler that doesn't depend on an HTTP framework. sharp and <a href="https://github.com/evanw/thumbhash">thumbhash</a> are the only runtime dependencies.</li>
 </ul>
 <p>Authentication, URL signing and per-client rate limits belong to a CDN or a reverse proxy in front of chop.</p>
 <h2 id="install" tabindex="-1"><a class="header-anchor" href="#install">Install</a></h2>

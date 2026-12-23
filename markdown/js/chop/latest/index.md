@@ -22,7 +22,7 @@ A browser that accepts AVIF and requests `/2026/05/photo.jpg?w=300` gets a 300 p
 - An optional [cache in chop](caching.md#cache-in-chop), in a directory or an S3 bucket, that serves a variant without encoding it again, with `chop cache purge` and `chop cache prune` and an opt-in `PURGE` request to clean it.
 - Read-only access. chop never writes to the data directory, and without a cache or index directory it writes nothing. With a data directory, the default, and no S3 cache or index, it makes no network requests.
 - Opt-in remote originals with [safeguards](security.md): no redirects, checked addresses, a size cap and timeouts.
-- A command line server and a [library](library.md) with a request handler that doesn't depend on an HTTP framework. sharp is the only runtime dependency.
+- A command line server and a [library](library.md) with a request handler that doesn't depend on an HTTP framework. sharp and [thumbhash](https://github.com/evanw/thumbhash) are the only runtime dependencies.
 
 Authentication, URL signing and per-client rate limits belong to a CDN or a reverse proxy in front of chop.
 

@@ -48,7 +48,7 @@ A success is `200` with the `Content-Type` of the output, `Content-Length`, `Cac
 - `Chop-Status` is `transformed` when Chop serves the encoded image, even if it is larger than the original. It is `passthrough` when Chop serves the original bytes. The header appears on image responses, including `HEAD` and `304`, and its value contains no Chop version.
 - `Chop-Candidates` lists the size in bytes of each format that was compared, in order of preference, like `avif=4342,webp=10654,jpeg=12071`. With `CHOP_AUTO_SELECT=preference` or an explicit `format`, it lists only the format that was served. It is for debugging, it isn't part of the `ETag`, and it appears on image responses, including `304`. Added in 0.4.0.
 - `Chop-Cache` is `hit` when the image came from the [cache of chop](caching.md#cache-in-chop) and `miss` when it was encoded for this request. It appears only when a cache is set, and on a `304` it says whether the choice was known. Added in 0.4.0.
-- `Chop-Bytes-Saved` is the original size minus the output size, in bytes. It appears on `200` image responses only when the output is smaller. If your client reads `X-Bytes-Saved`, [update the client and check your caches](caching.md#upgrade-from-x-bytes-saved).
+- `Chop-Bytes-Saved` is the original size minus the output size, in bytes. It appears on `200` image responses only when the output is smaller, and never on a `format=thumbhash` response. If your client reads `X-Bytes-Saved`, [update the client and check your caches](caching.md#upgrade-from-x-bytes-saved).
 
 Errors are plain text with a short message that doesn't reveal file system paths, `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
 
