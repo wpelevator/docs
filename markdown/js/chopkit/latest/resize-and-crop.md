@@ -1,0 +1,70 @@
+# Resize and crop images
+
+Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.
+
+Every change is a key of the job. Operations apply in this order, on the picture as displayed, with EXIF orientation already applied: `crop`, `resize`, `pad`.
+
+```js
+const { data, width, height } = await render( input, {
+	format: 'jpeg',
+	resize: { width: 300, height: 300, cover: true, gravity: 'attention' },
+} );
+```
+
+For a 768 by 512 photo, `width` and `height` are 300 and `data.length` is 15392.
+
+## Common tasks
+
+### Fit a width and keep the shape
+
+`resize` needs both sides. Get the source size from `inspect()` and compute the other one. `orientation` 5 to 8 swaps width and height.
+
+```js
+const info = await inspect( input );
+const [ w, h ] = info.orientation >= 5 ? [ info.height, info.width ] : [ info.width, info.height ];
+const job = { format: 'jpeg', resize: { width: 400, height: Math.round( ( h * 400 ) / w ) } };
+```
+
+### Fill a box
+
+`cover: true` keeps the shape, fills the size and cuts off the rest. `gravity` chooses what stays: `center` (default), `north`, `south`, `east`, `west` or `attention`, which looks for edges, saturated color and skin tones. Without `cover`, the picture is stretched.
+
+### Cut a region
+
+```js
+{ format: 'png', crop: { left: 0, top: 0, width: 200, height: 100 } }
+```
+
+The region must be inside the picture.
+
+### Center on a canvas
+
+```js
+{ format: 'png', resize: { width: 300, height: 200 }, pad: { width: 320, height: 320, color: 'ffffff' } }
+```
+
+`color` is six hexadecimal digits, without `#`.
+
+### Make a smaller file
+
+```js
+{ format: 'png', palette: true }
+```
+
+The test photo goes from 574130 to 167149 bytes. chopkit keeps the full color file when the palette one is larger. `progressive: true` writes a progressive JPEG, `lossless: true` a lossless WebP, and `speed: 3` a faster AVIF encode with a somewhat larger file.
+
+### Make a placeholder
+
+```js
+const { data, width, height } = await thumbnail( input, { format: 'png' }, 100 );
+```
+
+For the test photo, `width` and `height` are 100 and 67, and `data` holds 26800 bytes of sRGB RGBA pixels, which is what a ThumbHash is made from. `format` is required and does not change the pixels.
+
+### Keep an animation
+
+`animated: true` keeps every frame for GIF and WebP output. Crop and resize apply to each frame. `pad` and EXIF orientation do not, and `attention` falls back to `center`.
+
+## Next steps
+
+[Library reference](library.md)

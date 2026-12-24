@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Performance – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="chopkit time, memory and file size measured against sharp, and what the AVIF speed levels cost.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/performance.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/performance.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Performance – chopkit">
+  <meta property="og:description" content="chopkit time, memory and file size measured against sharp, and what the AVIF speed levels cost.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/performance.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/performance.html#article",
+      "headline": "Performance",
+      "description": "chopkit time, memory and file size measured against sharp, and what the AVIF speed levels cost.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/performance.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/performance.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Performance", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/performance.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html" aria-current="page">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Performance</h1><p class="lede">chopkit time, memory and file size measured against sharp, and what the AVIF speed levels cost.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/performance.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/performance.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Measured on 2026-12-23 in Docker on an arm64 Mac, on one CPU. These are numbers for the command line tool, resizing to 800 wide, except the AVIF row, which resizes to 1600 wide. &quot;Process&quot; includes startup, which for sharp is Node.js and loading it (70 ms here). &quot;Warm&quot; is a repeat call in a running process.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Input, output</th>
+<th>chopkit ms</th>
+<th>sharp ms, process</th>
+<th>sharp ms, warm</th>
+<th>chopkit MB</th>
+<th>sharp MB</th>
+<th>chopkit bytes</th>
+<th>sharp bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG 4000x3000, JPEG</td>
+<td>76</td>
+<td>152</td>
+<td>53</td>
+<td>4</td>
+<td>77</td>
+<td>37506</td>
+<td>37262</td>
+</tr>
+<tr>
+<td>JPEG 12000x8000, JPEG</td>
+<td>295</td>
+<td>286</td>
+<td>234</td>
+<td>4</td>
+<td>96</td>
+<td>28427</td>
+<td>28116</td>
+</tr>
+<tr>
+<td>progressive JPEG 4000x3000, JPEG</td>
+<td>249</td>
+<td>212</td>
+<td>131</td>
+<td>53</td>
+<td>110</td>
+<td>37089</td>
+<td>37262</td>
+</tr>
+<tr>
+<td>PNG 4000x3000, PNG</td>
+<td>312</td>
+<td>370</td>
+<td>294</td>
+<td>4</td>
+<td>89</td>
+<td>439090</td>
+<td>1109796</td>
+</tr>
+<tr>
+<td>WebP 4000x3000, JPEG</td>
+<td>452</td>
+<td>318</td>
+<td>262</td>
+<td>57</td>
+<td>79</td>
+<td>37075</td>
+<td>36733</td>
+</tr>
+<tr>
+<td>GIF 1600x1200, GIF</td>
+<td>105</td>
+<td>219</td>
+<td>142</td>
+<td>6</td>
+<td>93</td>
+<td>214209</td>
+<td>197333</td>
+</tr>
+<tr>
+<td>JPEG 4000x3000, AVIF, 1600 wide</td>
+<td>1211</td>
+<td>273</td>
+<td>201</td>
+<td>4</td>
+<td>128</td>
+<td>151589</td>
+<td>157117</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>File sizes are only comparable at equal quality. Run <code>npm run harness -- harness/bench.ts</code> to see PSNR beside them and to measure your machine. The AVIF row compares chopkit at speed 0, its slowest, with sharp at effort 0, its fastest. The speed levels below are much faster.</p>
+<p>The wasm module is 2.9 MB (1.0 MB gzipped).</p>
+<h2 id="avif-speed-levels" tabindex="-1"><a class="header-anchor" href="#avif-speed-levels">AVIF speed levels</a></h2>
+<p>On Kodak images not used to choose the settings, against speed 0, at SSIMULACRA2 scores 50, 70 and 80, on one thread (<code>harness/speed.ts</code>):</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Speed</th>
+<th>Time</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.71x</td>
+<td>-0.3%, -0.1%, +1.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.36x</td>
+<td>-0.1%, +0.9%, +2.5%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.20x</td>
+<td>+2.1%, +3.8%, +6.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Drawn pictures can cost more. One test pattern is 31% larger at speed 2. Four threads encode a 1600x1200 picture about 3 times faster for 1% to 2% more bytes.</p>
+<h2 id="where-chopkit-is-weaker" tabindex="-1"><a class="header-anchor" href="#where-chopkit-is-weaker">Where chopkit is weaker</a></h2>
+<ul>
+<li>Animated WebP is often 1.1 to 2.2 times the size of sharp's.</li>
+<li>The GIF quantizer is weaker than sharp's, by 1 to 3 dB on photographs.</li>
+<li>AVIF at speed 0 takes about 6 times as long as sharp at effort 0, for a similar size.</li>
+<li>Progressive JPEG and WebP input are slower than in sharp: 249 ms against 212 ms, and 452 ms against 318 ms.</li>
+<li>Large AVIF results are slow in wasm, which has one thread.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/from-sharp.html"><small>Previous</small>Move from sharp</a><a rel="next" href="/docs/js/chopkit/latest/development.html"><small>Next</small>Development</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

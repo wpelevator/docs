@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Run the Worker – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="Run the chopkit Worker locally in workerd, send it images with curl, and know its limits.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/worker.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/worker.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Run the Worker – chopkit">
+  <meta property="og:description" content="Run the chopkit Worker locally in workerd, send it images with curl, and know its limits.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/worker.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/worker.html#article",
+      "headline": "Run the Worker",
+      "description": "Run the chopkit Worker locally in workerd, send it images with curl, and know its limits.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/worker.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/worker.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Run the Worker", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/worker.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html" aria-current="page">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Run the Worker</h1><p class="lede">Run the chopkit Worker locally in workerd, send it images with curl, and know its limits.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/worker.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/worker.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>POST an image and get it back resized, from a Cloudflare Worker running in workerd on your machine.</p>
+<p>In <code>packages/js/chopkit</code>:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> run worker</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>This builds the wasm module and the JavaScript and starts the <code>chopkit-worker</code> service.</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">curl</span> <span class="token parameter variable">-sS</span> --data-binary @kodim23.png <span class="token parameter variable">-o</span> small.avif <span class="token parameter variable">-D</span> - <span class="token string">'http://127.0.0.1:8787/?width=400&amp;format=avif&amp;quality=60'</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">HTTP/1.1 200 OK
+Content-Length: 10733
+Content-Type: image/avif</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>It listens on <code>127.0.0.1:8787</code>. Set <code>CHOPKIT_PORT</code> to use another port, and stop it with <code>npm run worker:stop</code>.</p>
+<h2 id="parameters" tabindex="-1"><a class="header-anchor" href="#parameters">Parameters</a></h2>
+<p>For a resize, use these:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Short</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>w</code></td>
+<td>1 to 8192, or 0 to keep the source width. The height follows</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>f</code></td>
+<td><code>jpeg</code> (or <code>jpg</code>), <code>png</code>, <code>gif</code>, <code>webp</code>, <code>avif</code>, <code>raw</code></td>
+<td><code>jpeg</code></td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td><code>q</code></td>
+<td>1 to 100</td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td><code>s</code></td>
+<td>AVIF only, 0 to 3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For anything else, send <code>job</code> with a <a href="library.html#job">job</a> as JSON. The other parameters are then ignored:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">curl</span> <span class="token parameter variable">-sS</span> --data-binary @kodim23.png <span class="token parameter variable">-o</span> square.webp <span class="token string">'http://127.0.0.1:8787/'</span> --url-query <span class="token string">'job={"format":"webp","resize":{"width":200,"height":200,"cover":true}}'</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The input streams through, so the Worker refuses <code>animated</code> and any <code>strip</code> other than <code>all</code>. It uses the first frame of an animation, applies EXIF orientation and drops all metadata. <code>threads</code> has no effect.</p>
+<h2 id="in-your-own-worker" tabindex="-1"><a class="header-anchor" href="#in-your-own-worker">In your own Worker</a></h2>
+<p><code>@wpelevator/chopkit/worker</code> is the fetch handler above, and <code>transform( job )</code> for your own streams:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> transform <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/chopkit/worker'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token punctuation">{</span>
+	<span class="token keyword">async</span> <span class="token function">fetch</span><span class="token punctuation">(</span> <span class="token parameter">request</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+		<span class="token keyword">const</span> image <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span> <span class="token string">'https://example.com/photo.jpg'</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+		<span class="token keyword">const</span> job <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'avif'</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">800</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+		<span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">Response</span><span class="token punctuation">(</span> image<span class="token punctuation">.</span>body<span class="token punctuation">.</span><span class="token function">pipeThrough</span><span class="token punctuation">(</span> <span class="token function">transform</span><span class="token punctuation">(</span> job <span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+			<span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token string-property property">'content-type'</span><span class="token operator">:</span> <span class="token string">'image/avif'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+		<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>A refused job throws from <code>transform()</code>. Damaged input fails the stream, after the response has started. The handler of the package holds output back so that you get an error status instead.</p>
+<p><code>GET /stats</code> reports wasm memory:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{&quot;wasmMemoryBytes&quot;:2424832,&quot;peakWasmMemoryBytes&quot;:2424832}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{&quot;error&quot;:&quot;width must be 0 to 8192&quot;}</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>A parameter or the job is wrong, or there is no body</td>
+</tr>
+<tr>
+<td>405</td>
+<td>A method other than POST or GET</td>
+</tr>
+<tr>
+<td>413</td>
+<td>The source or the result is over a limit</td>
+</tr>
+<tr>
+<td>415</td>
+<td>Not a JPEG, PNG, GIF, WebP or AVIF image</td>
+</tr>
+<tr>
+<td>422</td>
+<td>The file is damaged, too short to tell what it is, or it crashed the decoder</td>
+</tr>
+<tr>
+<td>500</td>
+<td>An error outside the image processor</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The limits behind 413:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pixels of a source that streams</td>
+<td>100 megapixels</td>
+</tr>
+<tr>
+<td>Pixels of a buffered source, or of the result</td>
+<td>16 megapixels</td>
+</tr>
+<tr>
+<td>Bytes of a buffered source</td>
+<td>32 MiB</td>
+</tr>
+<tr>
+<td>Pixels of a GIF or WebP result</td>
+<td>4 megapixels</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Up to 8 MB of output is held back, so damage anywhere in the input still gets an error status, and a good result has a <code>Content-Length</code>. A larger result streams from there with <code>x-chopkit-streamed: 1</code> and no <code>Content-Length</code>. If the input then turns out to be damaged, the client already has status 200, the response ends normally and the file is cut short. Check such files yourself. The Worker logs the error. AVIF is written at the end, so it always gets a proper status.</p>
+<h2 id="what-streams-and-what-buffers" tabindex="-1"><a class="header-anchor" href="#what-streams-and-what-buffers">What streams and what buffers</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNG, not interlaced</td>
+<td>Row by row. 12000x8000 uses under 7 MB of wasm memory</td>
+</tr>
+<tr>
+<td>JPEG, sequential Huffman (the common baseline file)</td>
+<td>Row by row, decoded at 1/2, 1/4 or 1/8 size when the result is small enough</td>
+</tr>
+<tr>
+<td>GIF, not interlaced</td>
+<td>Row by row</td>
+</tr>
+<tr>
+<td>JPEG, progressive, CMYK or several scans</td>
+<td>The whole file, then the whole picture or its coefficients. Up to about 110 MB</td>
+</tr>
+<tr>
+<td>PNG and GIF, interlaced</td>
+<td>The whole picture</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td>The whole file and the whole picture. Up to about 76 MB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNG</td>
+<td>Row by row</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>Row by row above 8 megapixels. Below that the coefficients are kept to fit the Huffman tables</td>
+</tr>
+<tr>
+<td>AVIF</td>
+<td>One 64 line row of blocks of input plus the compressed output, sent at the end</td>
+</tr>
+<tr>
+<td>GIF, WebP</td>
+<td>The whole picture, at most 4 megapixels</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A rotated or flipped source also holds the resized picture until the last row. One request fits in the 128 MB of a Worker. Several buffered requests in one isolate at once could go over it, and workerd does not enforce the limit locally.</p>
+<h2 id="on-cloudflare" tabindex="-1"><a class="header-anchor" href="#on-cloudflare">On Cloudflare</a></h2>
+<p>The package has no deploy setup. The Workers Free plan is not enough, because its CPU limit cuts off AVIF requests. The paid plan needs <code>cpu_ms = 30000</code>, and Cloudflare refuses bodies over 100 MB on it with 413.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/library.html"><small>Previous</small>Library reference</a><a rel="next" href="/docs/js/chopkit/latest/troubleshooting.html"><small>Next</small>Troubleshooting</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

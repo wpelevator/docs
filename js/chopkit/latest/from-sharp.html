@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Move from sharp – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="Map sharp calls to chopkit job keys, and the differences that change output.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/from-sharp.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Move from sharp – chopkit">
+  <meta property="og:description" content="Map sharp calls to chopkit job keys, and the differences that change output.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html#article",
+      "headline": "Move from sharp",
+      "description": "Map sharp calls to chopkit job keys, and the differences that change output.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Move from sharp", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/from-sharp.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html" aria-current="page">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Move from sharp</h1><p class="lede">Map sharp calls to chopkit job keys, and the differences that change output.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/from-sharp.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/from-sharp.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>chopkit takes one object instead of a chain.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token comment">// sharp</span>
+<span class="token keyword">await</span> <span class="token function">sharp</span><span class="token punctuation">(</span> input <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">rotate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">resize</span><span class="token punctuation">(</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">fit</span><span class="token operator">:</span> <span class="token string">'cover'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">jpeg</span><span class="token punctuation">(</span> <span class="token punctuation">{</span> <span class="token literal-property property">quality</span><span class="token operator">:</span> <span class="token number">80</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toBuffer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// chopkit</span>
+<span class="token punctuation">(</span> <span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span> <span class="token literal-property property">quality</span><span class="token operator">:</span> <span class="token number">80</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">cover</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span> <span class="token punctuation">)</span><span class="token punctuation">.</span>data<span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>sharp</th>
+<th>chopkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata()</code></td>
+<td><code>inspect( input )</code></td>
+</tr>
+<tr>
+<td><code>resize( w, h, { fit: 'fill' } )</code></td>
+<td><code>resize: { width, height }</code></td>
+</tr>
+<tr>
+<td><code>resize( w, h, { fit: 'cover', position } )</code></td>
+<td><code>resize: { width, height, cover: true, gravity }</code></td>
+</tr>
+<tr>
+<td><code>extract( region )</code></td>
+<td><code>crop</code></td>
+</tr>
+<tr>
+<td><code>extend()</code></td>
+<td><code>pad</code>, which centers the picture on a canvas of a given size</td>
+</tr>
+<tr>
+<td><code>resize( w, h, { fit: 'contain' } )</code></td>
+<td>a <code>resize</code> you compute to fit inside <code>w</code> by <code>h</code>, then <code>pad</code></td>
+</tr>
+<tr>
+<td><code>jpeg( { quality, progressive } )</code></td>
+<td><code>format: 'jpeg'</code>, <code>quality</code>, <code>progressive</code></td>
+</tr>
+<tr>
+<td><code>png( { palette: true } )</code></td>
+<td><code>format: 'png'</code>, <code>palette</code></td>
+</tr>
+<tr>
+<td><code>webp( { lossless: true } )</code></td>
+<td><code>format: 'webp'</code>, <code>lossless</code></td>
+</tr>
+<tr>
+<td><code>avif( { effort } )</code></td>
+<td><code>format: 'avif'</code>, <code>speed</code> (higher is faster, the reverse of <code>effort</code>)</td>
+</tr>
+<tr>
+<td><code>keepIccProfile()</code></td>
+<td><code>strip: 'metadata'</code></td>
+</tr>
+<tr>
+<td><code>keepMetadata()</code></td>
+<td><code>strip: 'none'</code></td>
+</tr>
+<tr>
+<td><code>{ limitInputPixels }</code></td>
+<td><code>maxPixels</code></td>
+</tr>
+<tr>
+<td><code>{ animated: true }</code></td>
+<td><code>animated: true</code></td>
+</tr>
+<tr>
+<td><code>raw().toBuffer()</code></td>
+<td><code>format: 'raw'</code>, always RGBA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="differences-that-change-output" tabindex="-1"><a class="header-anchor" href="#differences-that-change-output">Differences that change output</a></h2>
+<ul>
+<li>chopkit does not convert colors to sRGB when it drops a profile. Keep the profile with <code>strip: 'metadata'</code> for wide gamut sources.</li>
+<li>EXIF orientation is applied without asking.</li>
+<li><code>resize</code> needs both sides.</li>
+<li>The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.</li>
+<li>There is no SVG, text, compositing, blur, sharpen or color adjustment.</li>
+</ul>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/troubleshooting.html"><small>Previous</small>Troubleshooting</a><a rel="next" href="/docs/js/chopkit/latest/performance.html"><small>Next</small>Performance</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

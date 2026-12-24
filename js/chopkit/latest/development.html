@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Development – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="Build, test and change chopkit, its command line tool, AVIF encoder and third party code.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/development.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/development.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Development – chopkit">
+  <meta property="og:description" content="Build, test and change chopkit, its command line tool, AVIF encoder and third party code.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/development.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/development.html#article",
+      "headline": "Development",
+      "description": "Build, test and change chopkit, its command line tool, AVIF encoder and third party code.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/development.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/development.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Development", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/development.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html" aria-current="page">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Development</h1><p class="lede">Build, test and change chopkit, its command line tool, AVIF encoder and third party code.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/development.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/development.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Rust builds and runs in Docker with pinned versions. You need Docker and Node.js 22.18 or later. Run the commands below in <code>packages/js/chopkit</code>.</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> run build:rust</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>This writes the wasm module <code>dist/chopkit_wasm.wasm</code> and the Node.js add-on <code>dist/chopkit.node</code>, and builds the command line tool into <code>.cache/cargo/target/release/chopkit</code> at the root of the repository. The add-on and the tool are built for Linux.</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">docker</span> compose run <span class="token parameter variable">--rm</span> chopkit-harness <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/<span class="token punctuation">..</span>/.cache/cargo/target/release/chopkit photo.jpg cli.avif <span class="token number">400</span> avif <span class="token number">60</span> <span class="token number">2</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The arguments are input, output (<code>-</code> for stdin or stdout), width (0 keeps it), format, quality and optionally the AVIF speed. Put <code>photo.jpg</code> in the package directory.</p>
+<h2 id="layout" tabindex="-1"><a class="header-anchor" href="#layout">Layout</a></h2>
+<p><code>crates/core</code> holds the pixels and the job, one crate each codec, and <code>crates/node</code>, <code>crates/wasm</code> and <code>crates/cli</code> are bindings. <code>src/</code> is the JavaScript API and <code>worker/</code> the Worker.</p>
+<p>The crates belong to the Cargo workspace at the root of the repository. Run Cargo through <code>npm run cargo</code>, which first writes the patched <code>rav1d</code> into <code>.cache/cargo/rav1d</code>. On a fresh clone, run <code>node scripts/rav1d.ts</code> once before a bare <code>cargo</code> or rust-analyzer.</p>
+<h2 id="platform-packages" tabindex="-1"><a class="header-anchor" href="#platform-packages">Platform packages</a></h2>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> run build:platform -- linux-x64-gnu</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>This writes <code>.cache/chopkit/npm/linux-x64-gnu/</code> at the root, the package <code>@wpelevator/chopkit-linux-x64-gnu</code>. Targets are <code>linux-x64-gnu</code>, <code>linux-arm64-gnu</code>, <code>linux-x64-musl</code>, <code>linux-arm64-musl</code>, <code>darwin-x64</code> and <code>darwin-arm64</code>. Linux builds in Docker. macOS needs a Mac with rustup. The <code>chopkit</code> workflow builds and tests all six and publishes nothing.</p>
+<h2 id="tests" tabindex="-1"><a class="header-anchor" href="#tests">Tests</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run cargo -- test --release</code></td>
+<td>Rust unit tests of every crate</td>
+</tr>
+<tr>
+<td><code>npm run cargo -- clippy --release --all-targets --workspace --exclude chopkit-wasm</code></td>
+<td>Lints</td>
+</tr>
+<tr>
+<td><code>npm run test:linux</code></td>
+<td>The JavaScript API on both backends, after <code>npm run build:rust</code></td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>The same on this machine. Skipped unless both backends are built</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On macOS, <code>npm test</code> fails after <code>npm run build:rust</code> with <code>ERR_DLOPEN_FAILED</code>, since <code>dist/chopkit.node</code> is a Linux build. Use <code>npm run test:linux</code>.</p>
+<p>The harnesses compare chopkit with sharp, offline and on one CPU. <code>npm run harness</code> builds the wasm module and the command line tool first:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> run harness -- harness/png.ts</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>harness/png.ts</code>, <code>harness/decode.ts</code>, <code>harness/encode.ts</code></td>
+<td>Decoders and encoders against sharp. <code>encode.ts</code> needs the Kodak images</td>
+</tr>
+<tr>
+<td><code>harness/fuzz.ts</code></td>
+<td>Truncated and bit-flipped files do not crash</td>
+</tr>
+<tr>
+<td><code>harness/wasm.ts</code>, <code>harness/worker.ts</code>, <code>harness/formats.ts</code></td>
+<td>wasm and the Worker against the native tool</td>
+</tr>
+<tr>
+<td><code>harness/bench.ts</code></td>
+<td>Time, memory, bytes and PSNR against sharp</td>
+</tr>
+<tr>
+<td><code>harness/kodak.ts</code>, <code>harness/speed.ts</code></td>
+<td>AVIF size and SSIMULACRA2 score. Needs the Kodak images</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Put the 24 <a href="https://r0k.us/graphics/kodak/">Kodak images</a> in <code>.cache/kodak/</code> at the root as <code>kodim01.png</code> to <code>kodim24.png</code>. The AVIF decoder and encoder have harnesses of their own, in <code>crates/avif-decode/harness/</code>:</p>
+<div class="code"><pre class="language-sh" tabindex="0"><code class="language-sh"><span class="token function">npm</span> run harness:avif -- crates/avif-decode/harness/decode.cjs</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>After you change <code>harness/Dockerfile</code>, run <code>docker compose --profile chopkit build chopkit-harness</code>.</p>
+<h2 id="avif-encoder" tabindex="-1"><a class="header-anchor" href="#avif-encoder">AVIF encoder</a></h2>
+<p><code>crates/avif</code> is a still picture AV1 encoder that depends on no other encoder. It writes 8-bit 4:2:0 AVIF, BT.601 full range, intra only, with blocks of 4x4 to 32x32. Speed levels 1 to 3 ask small networks which options to skip, with weights in <code>crates/avif/models/flickr.bin</code>, trained on photos by Kaspars Dambis (CC BY 2.0). <code>crates/train</code> trains new weights from a folder of pictures. Never train on the Kodak images, which are the test set.</p>
+<h2 id="third-party-code" tabindex="-1"><a class="header-anchor" href="#third-party-code">Third party code</a></h2>
+<p><code>crates/avif/src/tables/</code> holds tables from rav1e (BSD 2-Clause, <code>crates/avif/LICENSE.rav1e</code>) and, for the quantization matrices, dav1d (BSD 2-Clause, notice in <code>qm.rs</code>). Techniques from libaom and SVT-AV1 were written again. No LGPL code was read or used. <code>flate2</code>, <code>crc32fast</code>, <code>weezl</code>, <code>image-webp</code>, <code>jpeg-decoder</code> and <code>libm</code> do decompression, checksums and part of the decoding. AVIF is decoded with <code>rav1d</code> (BSD 2-Clause). <code>patches/rav1d-1.1.0.patch</code> holds the changes to it, and <code>scripts/rav1d.ts</code> applies them to the published crate. <code>moxcms</code> applies color profiles. <code>crates/vp8</code> follows libwebp in places, with its notice in <code>LICENSE.libwebp</code>.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/performance.html"><small>Previous</small>Performance</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

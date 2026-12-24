@@ -1,0 +1,39 @@
+# Move from sharp
+
+Map sharp calls to chopkit job keys, and the differences that change output.
+
+chopkit takes one object instead of a chain.
+
+```js
+// sharp
+await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quality: 80 } ).toBuffer();
+
+// chopkit
+( await render( input, { format: 'jpeg', quality: 80, resize: { width: 300, height: 300, cover: true } } ) ).data;
+```
+
+| sharp | chopkit |
+|---|---|
+| `metadata()` | `inspect( input )` |
+| `resize( w, h, { fit: 'fill' } )` | `resize: { width, height }` |
+| `resize( w, h, { fit: 'cover', position } )` | `resize: { width, height, cover: true, gravity }` |
+| `extract( region )` | `crop` |
+| `extend()` | `pad`, which centers the picture on a canvas of a given size |
+| `resize( w, h, { fit: 'contain' } )` | a `resize` you compute to fit inside `w` by `h`, then `pad` |
+| `jpeg( { quality, progressive } )` | `format: 'jpeg'`, `quality`, `progressive` |
+| `png( { palette: true } )` | `format: 'png'`, `palette` |
+| `webp( { lossless: true } )` | `format: 'webp'`, `lossless` |
+| `avif( { effort } )` | `format: 'avif'`, `speed` (higher is faster, the reverse of `effort`) |
+| `keepIccProfile()` | `strip: 'metadata'` |
+| `keepMetadata()` | `strip: 'none'` |
+| `{ limitInputPixels }` | `maxPixels` |
+| `{ animated: true }` | `animated: true` |
+| `raw().toBuffer()` | `format: 'raw'`, always RGBA |
+
+## Differences that change output
+
+- chopkit does not convert colors to sRGB when it drops a profile. Keep the profile with `strip: 'metadata'` for wide gamut sources.
+- EXIF orientation is applied without asking.
+- `resize` needs both sides.
+- The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.
+- There is no SVG, text, compositing, blur, sharpen or color adjustment.

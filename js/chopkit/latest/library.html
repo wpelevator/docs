@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Library reference – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="Functions, job keys, defaults and errors of the chopkit JavaScript API.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/library.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/library.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Library reference – chopkit">
+  <meta property="og:description" content="Functions, job keys, defaults and errors of the chopkit JavaScript API.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/library.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/library.html#article",
+      "headline": "Library reference",
+      "description": "Functions, job keys, defaults and errors of the chopkit JavaScript API.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/library.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/library.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Library reference", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/library.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html" aria-current="page">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Library reference</h1><p class="lede">Functions, job keys, defaults and errors of the chopkit JavaScript API.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/library.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/library.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p><code>@wpelevator/chopkit</code> runs a native add-on and <code>@wpelevator/chopkit/wasm</code> a wasm module. Both export the same functions and take the same job.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> inspect<span class="token punctuation">,</span> render<span class="token punctuation">,</span> thumbnail<span class="token punctuation">,</span> ChopkitError <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/chopkit'</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspect( input, { maxPixels } )</code></td>
+<td>Header facts, without decoding pixels: <code>format</code>, <code>width</code>, <code>height</code>, <code>orientation</code>, <code>frames</code>, <code>alpha</code>, <code>cmyk</code>, <code>exif</code>, <code>xmp</code>, <code>iptc</code>, <code>icc</code></td>
+</tr>
+<tr>
+<td><code>render( input, job )</code></td>
+<td><code>{ data, width, height }</code></td>
+</tr>
+<tr>
+<td><code>thumbnail( input, job, side )</code></td>
+<td>The result of the job as sRGB RGBA pixels, at most <code>side</code> wide and high</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>input</code> is a <code>Buffer</code> or <code>Uint8Array</code>. All three return promises.</p>
+<h2 id="job" tabindex="-1"><a class="header-anchor" href="#job">Job</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td><code>jpeg</code>, <code>png</code>, <code>gif</code>, <code>webp</code>, <code>avif</code>, or <code>raw</code> for RGBA pixels</td>
+<td>required</td>
+</tr>
+<tr>
+<td><code>crop</code></td>
+<td><code>{ left, top, width, height }</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>resize</code></td>
+<td><code>{ width, height, cover, gravity }</code>. Without <code>height</code> it follows the width, which <code>cover</code> does not allow</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>pad</code></td>
+<td><code>{ width, height, color }</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td>1 to 100. Larger values become 100 and 0 becomes 1</td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>AVIF only, 0 (smallest files) to 3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>AVIF threads of the native add-on, 1 to 16</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>animated</code></td>
+<td>keep every frame of GIF and WebP</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>progressive</code></td>
+<td>progressive JPEG</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>PNG with at most 256 colors, when that is smaller</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>lossless</code></td>
+<td>lossless WebP</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>strip</code></td>
+<td><code>all</code>, <code>metadata</code> or <code>none</code></td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>maxPixels</code></td>
+<td>most pixels the source may have, all frames counted, and most the result may have</td>
+<td>100000000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Values are whole numbers, and a negative one is refused. A <code>speed</code> over 3 becomes 3, and <code>threads</code> is kept from 1 to 16. A key that is not in this table is refused.</p>
+<p><code>speed</code> and <code>threads</code> change AVIF file sizes by a few percent. The wasm build always uses one thread.</p>
+<h2 id="color-and-metadata" tabindex="-1"><a class="header-anchor" href="#color-and-metadata">Color and metadata</a></h2>
+<p><code>strip: 'all'</code> removes EXIF, XMP, IPTC and the color profile. Colors are not converted, so a wide gamut picture looks different without its profile. Use <code>strip: 'metadata'</code> to keep the profile, or <code>none</code> to keep the rest too. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.</p>
+<h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
+<p>A failure is a <code>ChopkitError</code> with <code>code</code>, <code>status</code> and <code>message</code>.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th><code>status</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERR_INVALID_JOB</code></td>
+<td>400</td>
+<td>The job is wrong or does not fit the picture</td>
+</tr>
+<tr>
+<td><code>ERR_TOO_LARGE</code></td>
+<td>413</td>
+<td>Over <code>maxPixels</code></td>
+</tr>
+<tr>
+<td><code>ERR_UNSUPPORTED</code></td>
+<td>415</td>
+<td>Not an image chopkit reads</td>
+</tr>
+<tr>
+<td><code>ERR_MALFORMED</code></td>
+<td>422</td>
+<td>Damaged, cut short, or it crashed the decoder</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An add-on that does not load, or an <code>input</code> that is not a <code>Buffer</code> or <code>Uint8Array</code>, fails with a plain <code>Error</code>, not a <code>ChopkitError</code>.</p>
+<h2 id="which-add-on-loads" tabindex="-1"><a class="header-anchor" href="#which-add-on-loads">Which add-on loads</a></h2>
+<p>The native entry point loads the path in <code>CHOPKIT_ADDON</code>, else <code>dist/chopkit.node</code> in the package, else the package <code>@wpelevator/chopkit-&lt;platform&gt;</code>, such as <code>linux-x64-gnu</code> or <code>darwin-arm64</code>. The native add-on works on libuv's thread pool, so at most <code>UV_THREADPOOL_SIZE</code> images (default 4) are processed at once.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/resize-and-crop.html"><small>Previous</small>Resize and crop images</a><a rel="next" href="/docs/js/chopkit/latest/worker.html"><small>Next</small>Run the Worker</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

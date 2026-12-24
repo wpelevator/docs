@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Troubleshooting – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="chopkit error messages, what causes them and how to fix them.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/troubleshooting.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Troubleshooting – chopkit">
+  <meta property="og:description" content="chopkit error messages, what causes them and how to fix them.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html#article",
+      "headline": "Troubleshooting",
+      "description": "chopkit error messages, what causes them and how to fix them.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Troubleshooting", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/troubleshooting.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Troubleshooting</h1><p class="lede">chopkit error messages, what causes them and how to fix them.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/troubleshooting.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/troubleshooting.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>Search for the message you got.</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">invalid request: job: unknown field `qualty`, expected one of `format`, `crop`, `resize`, `pad`, `quality`, `speed`, `threads`, `animated`, `progressive`, `palette`, `lossless`, `strip`, `maxPixels` at line 1 column 24</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job: unknown field `qualty` </code></td>
+<td>A key is misspelled or unsupported</td>
+<td>Use a key from the <a href="library.html#job">job table</a></td>
+</tr>
+<tr>
+<td><code>job: missing field `format` </code></td>
+<td>The job has no <code>format</code></td>
+<td>Add it</td>
+</tr>
+<tr>
+<td><code>invalid request: crop is outside the image</code></td>
+<td>The region passes an edge of the picture as displayed</td>
+<td>Check the size with <code>inspect()</code></td>
+</tr>
+<tr>
+<td><code>invalid request: resize to nothing</code></td>
+<td>A side of <code>resize</code> is 0</td>
+<td>Give both sides</td>
+</tr>
+<tr>
+<td><code>invalid request: color must be six hexadecimal digits</code></td>
+<td>A color name or <code>#</code> in <code>pad.color</code></td>
+<td>Write <code>ffffff</code></td>
+</tr>
+<tr>
+<td><code>unsupported input: not a supported image</code></td>
+<td>Not JPEG, PNG, GIF, WebP or AVIF</td>
+<td>Convert it first</td>
+</tr>
+<tr>
+<td><code>damaged input: PNG ends early</code> (or <code>JPEG ends early</code>)</td>
+<td>The file is cut short</td>
+<td>Fetch the whole file</td>
+</tr>
+<tr>
+<td><code>damaged input: input is too short to be an image</code></td>
+<td>The Worker got a few bytes only, or an empty upload. The library answers <code>unsupported input</code></td>
+<td>Check what you send</td>
+</tr>
+<tr>
+<td><code>not a JPEG, PNG, GIF, WebP or AVIF image</code></td>
+<td>The same as <code>not a supported image</code></td>
+<td>Convert it first</td>
+</tr>
+<tr>
+<td><code>invalid request: padding is smaller than the image</code></td>
+<td><code>pad</code> is narrower or lower than the picture</td>
+<td>Resize first, or give a larger canvas</td>
+</tr>
+<tr>
+<td><code>too large: the image has too many pixels</code></td>
+<td>Over <code>maxPixels</code></td>
+<td>Raise it if you trust the source and have the memory</td>
+</tr>
+<tr>
+<td><code>too large: output would be WxH</code></td>
+<td>The result is over <code>maxPixels</code></td>
+<td>Ask for a smaller size, or raise it</td>
+</tr>
+<tr>
+<td><code>too large: the animation would have too many pixels</code></td>
+<td>All frames together are too large</td>
+<td>Resize smaller, or drop <code>animated</code></td>
+</tr>
+<tr>
+<td><code>too large: 3000x3000 is too large for this output format</code></td>
+<td>GIF and WebP limit the size</td>
+<td>Resize smaller, or write JPEG, PNG or AVIF</td>
+</tr>
+<tr>
+<td><code>the image could not be processed</code></td>
+<td>The decoder or encoder failed on this file</td>
+<td>Report it with the file</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="the-add-on-does-not-load" tabindex="-1"><a class="header-anchor" href="#the-add-on-does-not-load">The add-on does not load</a></h2>
+<p>A <code>Cannot find module '@wpelevator/chopkit-...'</code> error means there is no build for this platform. Build it with <code>npm run build:addon</code> on Linux, set <code>CHOPKIT_ADDON</code> to a built <code>.node</code> file, or import <code>@wpelevator/chopkit/wasm</code>.</p>
+<p><code>ERR_DLOPEN_FAILED</code> with <code>not a valid mach-o file</code> means macOS found a Linux build in <code>dist/chopkit.node</code>. Run in a Linux container, or import the wasm module.</p>
+<h2 id="a-response-from-the-worker-is-cut-short" tabindex="-1"><a class="header-anchor" href="#a-response-from-the-worker-is-cut-short">A response from the Worker is cut short</a></h2>
+<p>See <a href="worker.html#errors">errors</a>. Damage found after streaming started cannot change the status.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/worker.html"><small>Previous</small>Run the Worker</a><a rel="next" href="/docs/js/chopkit/latest/from-sharp.html"><small>Next</small>Move from sharp</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>
