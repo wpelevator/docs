@@ -81,7 +81,7 @@ The estimate is fitted to the wasm backend. Over 168 jobs, it was never under th
 
 ## Color and metadata
 
-`strip: 'all'` removes EXIF, XMP, IPTC and the color profile. Colors are not converted, so a wide gamut picture looks different without its profile. Use `strip: 'metadata'` to keep the profile, or `none` to keep the rest too. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.
+`strip: 'all'` removes EXIF, XMP, IPTC and the color profile. Colors are converted to sRGB when the output carries no profile, which is also the case for GIF and raw pixels. `strip: 'metadata'` keeps the profile and the colors as they are, and `none` keeps the rest too. GIF color profiles are not read. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.
 
 ## Errors
 

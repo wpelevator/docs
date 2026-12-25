@@ -303,7 +303,7 @@
 </div>
 <p>The estimate is fitted to the wasm backend. Over 168 jobs, it was never under the measured peak, and at most 40 MB over it.</p>
 <h2 id="color-and-metadata" tabindex="-1"><a class="header-anchor" href="#color-and-metadata">Color and metadata</a></h2>
-<p><code>strip: 'all'</code> removes EXIF, XMP, IPTC and the color profile. Colors are not converted, so a wide gamut picture looks different without its profile. Use <code>strip: 'metadata'</code> to keep the profile, or <code>none</code> to keep the rest too. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.</p>
+<p><code>strip: 'all'</code> removes EXIF, XMP, IPTC and the color profile. Colors are converted to sRGB when the output carries no profile, which is also the case for GIF and raw pixels. <code>strip: 'metadata'</code> keeps the profile and the colors as they are, and <code>none</code> keeps the rest too. GIF color profiles are not read. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.</p>
 <h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
 <p>A failure is a <code>ChopkitError</code> with <code>code</code>, <code>status</code> and <code>message</code>.</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">

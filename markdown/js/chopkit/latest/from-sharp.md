@@ -32,7 +32,7 @@ await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quali
 
 ## Differences that change output
 
-- chopkit does not convert colors to sRGB when it drops a profile. Keep the profile with `strip: 'metadata'` for wide gamut sources.
+- Colors are converted to sRGB when the profile is dropped, as sharp does by default. Keep the profile with `strip: 'metadata'` for wide gamut output. chopkit has no `ignoreIcc`.
 - EXIF orientation is applied without asking.
 - `resize` needs both sides.
 - The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.
