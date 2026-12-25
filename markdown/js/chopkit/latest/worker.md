@@ -64,10 +64,12 @@ export default {
 
 A refused job throws from `transform()`. Damaged input fails the stream, after the response has started. The handler of the package holds output back so that you get an error status instead.
 
-`GET /stats` reports wasm memory:
+An upload the client gives up on frees its memory. While the images in progress hold much memory, the handler answers 503 to the next one, so send it again.
+
+`GET /stats` reports wasm memory and the images in progress:
 
 ```text
-{"wasmMemoryBytes":2424832,"peakWasmMemoryBytes":2424832}
+{"wasmMemoryBytes":2424832,"peakWasmMemoryBytes":2424832,"openSessions":0}
 ```
 
 ## Errors

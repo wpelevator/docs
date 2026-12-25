@@ -35,6 +35,7 @@ import { inspect, plan, render, renderAll, thumbnail, ChopkitError } from '@wpel
 | `lossless` | lossless WebP | `false` |
 | `strip` | `all`, `metadata` or `none` | `all` |
 | `maxPixels` | most pixels the source may have, all frames counted, and most the result may have | 100000000 |
+| `maxMemoryBytes` | refuse a job whose [plan](#plan-a-job) needs more memory than this | none |
 
 Values are whole numbers, and a negative one is refused. A `speed` over 3 becomes 3, and `threads` is kept from 1 to 16. A key that is not in this table is refused.
 
@@ -44,7 +45,7 @@ The same keys are in [`job.schema.json`](../job.schema.json), a JSON Schema to v
 
 ## Several outputs
 
-`renderAll()` reads and decodes the input once. Each entry of `outputs` is a job, and the keys beside the list are the defaults of all of them. `maxPixels` can only be beside the list.
+`renderAll()` reads and decodes the input once. Each entry of `outputs` is a job, and the keys beside the list are the defaults of all of them. `maxPixels` and `maxMemoryBytes` can only be beside the list.
 
 ```js
 const [ large, small ] = await renderAll( input, {
@@ -90,9 +91,10 @@ A failure is a `ChopkitError` with `code`, `status` and `message`.
 | `code` | `status` | Meaning |
 |---|---|---|
 | `ERR_INVALID_JOB` | 400 | The job is wrong or does not fit the picture |
-| `ERR_TOO_LARGE` | 413 | Over `maxPixels` |
+| `ERR_TOO_LARGE` | 413 | Over `maxPixels` or `maxMemoryBytes` |
 | `ERR_UNSUPPORTED` | 415 | Not an image chopkit reads |
 | `ERR_MALFORMED` | 422 | Damaged, cut short, or it crashed the decoder |
+| `ERR_BUSY` | 503 | The Worker is full of other images. Try again |
 
 An add-on that does not load, or an `input` that is not a `Buffer` or `Uint8Array`, fails with a plain `Error`, not a `ChopkitError`.
 

@@ -212,8 +212,9 @@ Content-Type: image/avif</code></pre>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>A refused job throws from <code>transform()</code>. Damaged input fails the stream, after the response has started. The handler of the package holds output back so that you get an error status instead.</p>
-<p><code>GET /stats</code> reports wasm memory:</p>
-<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{&quot;wasmMemoryBytes&quot;:2424832,&quot;peakWasmMemoryBytes&quot;:2424832}</code></pre>
+<p>An upload the client gives up on frees its memory. While the images in progress hold much memory, the handler answers 503 to the next one, so send it again.</p>
+<p><code>GET /stats</code> reports wasm memory and the images in progress:</p>
+<div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{&quot;wasmMemoryBytes&quot;:2424832,&quot;peakWasmMemoryBytes&quot;:2424832,&quot;openSessions&quot;:0}</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
 <div class="code"><pre class="language-text" tabindex="0"><code class="language-text">{&quot;error&quot;:&quot;width must be 0 to 8192&quot;}</code></pre>
