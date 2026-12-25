@@ -119,6 +119,7 @@
     <li class="nav-heading">Reference</li>
     <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
     <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+    <li><a href="/docs/js/chopkit/latest/cli.html">Command line</a></li>
   </ul>
 </nav>
 
@@ -268,6 +269,11 @@
 <p>Values are whole numbers, and a negative one is refused. A <code>speed</code> over 3 becomes 3, and <code>threads</code> is kept from 1 to 16. A key that is not in this table is refused.</p>
 <p><code>speed</code> and <code>threads</code> change AVIF file sizes by a few percent. The wasm build always uses one thread.</p>
 <p>The same keys are in <a href="../job.schema.json"><code>job.schema.json</code></a>, a JSON Schema to validate jobs or to complete them in an editor. It is exported as <code>@wpelevator/chopkit/job.schema.json</code>.</p>
+<h2 id="stop-a-render" tabindex="-1"><a class="header-anchor" href="#stop-a-render">Stop a render</a></h2>
+<p><code>render()</code>, <code>renderAll()</code> and <code>thumbnail()</code> take a <code>signal</code>, and reject with its reason:</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> job<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">signal</span><span class="token operator">:</span> AbortSignal<span class="token punctuation">.</span><span class="token function">timeout</span><span class="token punctuation">(</span> <span class="token number">5000</span> <span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>The work stops between rows and frames. An AVIF or WebP encoder that already has the whole picture finishes it first. <code>chopkit/wasm</code> runs on the calling thread, so it only checks the signal before it starts.</p>
 <h2 id="several-outputs" tabindex="-1"><a class="header-anchor" href="#several-outputs">Several outputs</a></h2>
 <p><code>renderAll()</code> reads and decodes the input once. Each entry of <code>outputs</code> is a job, and the keys beside the list are the defaults of all of them. <code>maxPixels</code> and <code>maxMemoryBytes</code> can only be beside the list.</p>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">[</span> large<span class="token punctuation">,</span> small <span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">renderAll</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>

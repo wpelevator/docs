@@ -44,6 +44,16 @@ Values are whole numbers, and a negative one is refused. A `speed` over 3 become
 
 The same keys are in [`job.schema.json`](../job.schema.json), a JSON Schema to validate jobs or to complete them in an editor. It is exported as `@wpelevator/chopkit/job.schema.json`.
 
+## Stop a render
+
+`render()`, `renderAll()` and `thumbnail()` take a `signal`, and reject with its reason:
+
+```js
+await render( input, job, { signal: AbortSignal.timeout( 5000 ) } );
+```
+
+The work stops between rows and frames. An AVIF or WebP encoder that already has the whole picture finishes it first. `chopkit/wasm` runs on the calling thread, so it only checks the signal before it starts.
+
 ## Several outputs
 
 `renderAll()` reads and decodes the input once. Each entry of `outputs` is a job, and the keys beside the list are the defaults of all of them. `maxPixels` and `maxMemoryBytes` can only be beside the list.
