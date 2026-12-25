@@ -61,6 +61,8 @@ Put the 24 [Kodak images](https://r0k.us/graphics/kodak/) in `.cache/kodak/` at 
 npm run harness:avif -- crates/avif-decode/harness/decode.cjs
 ```
 
+CI runs `harness/fuzz.ts` and `harness/worker.ts`, which fail on a crash, a timeout, or a Worker answer that differs from the native tool.
+
 After you change `harness/Dockerfile`, run `docker compose --profile chopkit build chopkit-harness`.
 
 ## AVIF encoder
