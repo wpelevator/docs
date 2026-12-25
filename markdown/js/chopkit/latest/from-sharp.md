@@ -24,6 +24,7 @@ await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quali
 | `png( { palette: true } )` | `format: 'png'`, `palette` |
 | `webp( { lossless: true } )` | `format: 'webp'`, `lossless` |
 | `avif( { effort } )` | `format: 'avif'`, `speed` (higher is faster, the reverse of `effort`) |
+| `avif( { chromaSubsampling } )` | `chromaSubsampling`, `4:4:4` by default in both |
 | `keepIccProfile()` | `strip: 'metadata'` |
 | `keepMetadata()` | `strip: 'none'` |
 | `{ limitInputPixels }` | `maxPixels` |

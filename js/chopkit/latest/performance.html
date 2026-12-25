@@ -229,21 +229,21 @@
 </tr>
 <tr>
 <td>JPEG 4000x3000, AVIF, 1600 wide</td>
-<td>444</td>
-<td>262</td>
-<td>203</td>
+<td>632</td>
+<td>304</td>
+<td>219</td>
 <td>5</td>
-<td>123</td>
-<td>160749</td>
-<td>157117</td>
+<td>146</td>
+<td>169634</td>
+<td>164638</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>File sizes are only comparable at equal quality. Run <code>npm run harness -- harness/bench.ts</code> to see PSNR beside them and to measure your machine. The AVIF row compares chopkit at speed 2, its default, with sharp at effort 0, its fastest.</p>
+<p>File sizes are only comparable at equal quality. Run <code>npm run harness -- harness/bench.ts</code> to see PSNR beside them and to measure your machine. The AVIF row compares chopkit at speed 2, its default, with sharp at effort 0, its fastest, both at 4:4:4. It was measured on 2026-12-25, as were the other AVIF numbers on this page.</p>
 <p>The wasm module is 2.9 MB (1.0 MB gzipped).</p>
 <h2 id="avif-at-equal-quality" tabindex="-1"><a class="header-anchor" href="#avif-at-equal-quality">AVIF at equal quality</a></h2>
-<p>On the 24 Kodak images, at the same SSIMULACRA2 score, timing the encoder alone (<code>npm run harness:avif -- harness/kodak.ts</code>):</p>
+<p>On the 24 Kodak images, at the same SSIMULACRA2 score, timing the encoder alone (<code>npm run harness:avif -- harness/kodak.ts</code>), both at 4:4:4:</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
 <thead>
@@ -258,29 +258,55 @@
 <tbody>
 <tr>
 <td>50</td>
-<td>-14%</td>
-<td>5.2x</td>
-<td>+2%</td>
-<td>0.11x</td>
+<td>-13%</td>
+<td>10x</td>
+<td>+4%</td>
+<td>0.19x</td>
 </tr>
 <tr>
 <td>70</td>
 <td>-9%</td>
-<td>4.2x</td>
-<td>+6%</td>
-<td>0.09x</td>
+<td>8.0x</td>
+<td>+7%</td>
+<td>0.15x</td>
 </tr>
 <tr>
 <td>80</td>
 <td>-7%</td>
-<td>3.0x</td>
+<td>5.5x</td>
 <td>+9%</td>
-<td>0.06x</td>
+<td>0.10x</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>The efforts are sharp's. chopkit is at speed 2, the default.</p>
+<h2 id="avif-color-resolution" tabindex="-1"><a class="header-anchor" href="#avif-color-resolution">AVIF color resolution</a></h2>
+<p>4:4:4, the default, against 4:2:0 on the 12 even-numbered Kodak images, which were not used to choose the settings. Size is at the same SSIMULACRA2 score:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>50</th>
+<th>70</th>
+<th>80</th>
+<th>85</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size of 4:4:4 against 4:2:0</td>
+<td>+0.4%</td>
+<td>-0.9%</td>
+<td>-2.2%</td>
+<td>-4.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On the same photographs saved as 4:2:0 JPEG first, the differences are +0.2%, -1.7%, -1.5% and -2.0%. At 4:4:4 the encoder takes about twice as long: 174 to 230 ms per Kodak image against 90 to 103 ms.</p>
+<p>Drawn pictures gain more. A chart with thin colored lines at quality 80 has a PSNR of 43.0 dB at 4:4:4 against 31.3 dB at 4:2:0, for 8% more bytes.</p>
 <h2 id="lossy-webp-at-equal-quality" tabindex="-1"><a class="header-anchor" href="#lossy-webp-at-equal-quality">Lossy WebP at equal quality</a></h2>
 <p>Measured the same way (<code>npm run harness:avif -- harness/kodak.ts webp</code>). The efforts are sharp's, and 4 is its default.</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
@@ -320,7 +346,7 @@
 </table>
 </div>
 <h2 id="avif-speed-levels" tabindex="-1"><a class="header-anchor" href="#avif-speed-levels">AVIF speed levels</a></h2>
-<p>On Kodak images not used to choose the settings, against speed 0, at SSIMULACRA2 scores 50, 70 and 80, on one thread (<code>harness/speed.ts</code>):</p>
+<p>On Kodak images not used to choose the settings, against speed 0, at SSIMULACRA2 scores 50, 70 and 80, at 4:4:4 on one thread (<code>npm run harness:avif -- harness/speed.ts held 5 n1 n2 n3</code>):</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
 <thead>
@@ -333,29 +359,30 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>0.82x</td>
-<td>+0.6%, +0.7%, +1.8%</td>
+<td>0.85x</td>
+<td>+0.2%, -0.1%, -0.1%</td>
 </tr>
 <tr>
 <td>2</td>
-<td>0.37x</td>
-<td>+1.5%, +2.2%, +3.3%</td>
+<td>0.54x</td>
+<td>+0.7%, +1.4%, +1.7%</td>
 </tr>
 <tr>
 <td>3</td>
-<td>0.18x</td>
-<td>+4.5%, +7.4%, +8.6%</td>
+<td>0.32x</td>
+<td>+3.1%, +4.2%, +5.1%</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Drawn pictures can cost more. One test pattern is 31% larger at speed 2. Four threads encode a 1600x1200 picture about 3 times faster for 1% to 2% more bytes.</p>
+<p>Drawn pictures can cost more. In a measurement at 4:2:0, one test pattern was 31% larger at speed 2. Four threads encode a 1600x1200 picture about 3 times faster for 1% to 2% more bytes.</p>
 <h2 id="where-chopkit-is-weaker" tabindex="-1"><a class="header-anchor" href="#where-chopkit-is-weaker">Where chopkit is weaker</a></h2>
 <ul>
 <li>Animated WebP is often 1.1 to 2.2 times the size of sharp's.</li>
 <li>Animated GIF is about 1 dB behind sharp's at the same size. Still GIF is within 0.6 dB on photographs.</li>
 <li>Lossless WebP is within 1% of sharp's on the test pictures, but 34% larger on a 12 megapixel photograph with synthetic grain. At 4 megapixels it takes about 100 MB in wasm, against about 40 MB for GIF.</li>
-<li>AVIF takes 3 to 5 times as long as sharp at effort 0, for a file 7% to 14% smaller.</li>
+<li>AVIF takes 5 to 10 times as long as sharp at effort 0, for a file 7% to 13% smaller.</li>
+<li>AVIF of screenshots can be much larger than sharp's at the same quality, since chopkit does not use AV1's tools for screen content.</li>
 <li>WebP input is slower than in sharp: 431 ms against 299 ms.</li>
 <li>Large AVIF results are slow in wasm, which has one thread.</li>
 </ul>

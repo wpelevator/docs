@@ -219,6 +219,11 @@
 <td>2</td>
 </tr>
 <tr>
+<td><code>chromaSubsampling</code></td>
+<td>AVIF only, <code>4:4:4</code> or <code>4:2:0</code>. See <a href="#avif-color-resolution">AVIF color resolution</a></td>
+<td><code>4:4:4</code></td>
+</tr>
+<tr>
 <td><code>threads</code></td>
 <td>AVIF threads of the native add-on, 1 to 16</td>
 <td>4</td>
@@ -274,6 +279,15 @@
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> job<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">signal</span><span class="token operator">:</span> AbortSignal<span class="token punctuation">.</span><span class="token function">timeout</span><span class="token punctuation">(</span> <span class="token number">5000</span> <span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>The work stops between rows and frames. An AVIF or WebP encoder that already has the whole picture finishes it first. <code>chopkit/wasm</code> runs on the calling thread, so it only checks the signal before it starts.</p>
+<h2 id="avif-color-resolution" tabindex="-1"><a class="header-anchor" href="#avif-color-resolution">AVIF color resolution</a></h2>
+<p><code>chromaSubsampling</code> sets how much color detail an AVIF file keeps.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">{</span> data <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'avif'</span><span class="token punctuation">,</span> <span class="token literal-property property">chromaSubsampling</span><span class="token operator">:</span> <span class="token string">'4:2:0'</span> <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<ul>
+<li><code>4:4:4</code>, the default, keeps color at full resolution, so colored text and thin lines stay sharp. Photographs are about the same size as with <code>4:2:0</code>, or smaller, at the same SSIMULACRA2 score. Encoding takes about twice as long, and the files use AV1's High profile. See <a href="performance.html#avif-color-resolution">the measurements</a>.</li>
+<li><code>4:2:0</code> halves the color each way. Use it for a decoder that only reads AV1's Main profile, such as some hardware decoders, or to encode faster.</li>
+</ul>
+<p>The same <code>quality</code> writes a somewhat larger and closer picture at <code>4:4:4</code>. The alpha channel is the same in both.</p>
 <h2 id="several-outputs" tabindex="-1"><a class="header-anchor" href="#several-outputs">Several outputs</a></h2>
 <p><code>renderAll()</code> reads and decodes the input once. Each entry of <code>outputs</code> is a job, and the keys beside the list are the defaults of all of them. <code>maxPixels</code> and <code>maxMemoryBytes</code> can only be beside the list.</p>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">[</span> large<span class="token punctuation">,</span> small <span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">renderAll</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>

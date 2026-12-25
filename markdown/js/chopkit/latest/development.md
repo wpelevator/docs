@@ -65,7 +65,7 @@ After you change `harness/Dockerfile`, run `docker compose --profile chopkit bui
 
 ## AVIF encoder
 
-`crates/avif` is a still picture AV1 encoder that depends on no other encoder. It writes 8-bit 4:2:0 AVIF, BT.601 full range, intra only, with blocks of 4x4 to 32x32. Speed levels 1 to 3 ask small networks which options to skip, with weights in `crates/avif/models/flickr.bin`, trained on photos by Kaspars Dambis (CC BY 2.0). `crates/train` trains new weights from a folder of pictures. Never train on the Kodak images, which are the test set.
+`crates/avif` is a still picture AV1 encoder that depends on no other encoder. It writes 8-bit 4:4:4 or 4:2:0 AVIF (AV1 high or main profile), BT.601 full range, intra only, with blocks of 4x4 to 32x32. Speed levels 1 to 3 ask small networks which options to skip, with weights in `crates/avif/models/flickr.bin`, trained on photos by Kaspars Dambis (CC BY 2.0). `crates/train` trains new weights from a folder of pictures. Never train on the Kodak images, which are the test set. The bundled weights were trained on 4:2:0 and are used for 4:4:4 too.
 
 ## Third party code
 

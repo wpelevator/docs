@@ -28,6 +28,7 @@ import { inspect, plan, render, renderAll, thumbnail, ChopkitError } from '@wpel
 | `pad` | `{ width, height, color }` | none |
 | `quality` | 1 to 100. Larger values become 100 and 0 becomes 1 | 80 |
 | `speed` | AVIF only, 0 (smallest files) to 3 | 2 |
+| `chromaSubsampling` | AVIF only, `4:4:4` or `4:2:0`. See [AVIF color resolution](#avif-color-resolution) | `4:4:4` |
 | `threads` | AVIF threads of the native add-on, 1 to 16 | 4 |
 | `animated` | keep every frame of GIF and WebP | `false` |
 | `progressive` | progressive JPEG | `false` |
@@ -53,6 +54,19 @@ await render( input, job, { signal: AbortSignal.timeout( 5000 ) } );
 ```
 
 The work stops between rows and frames. An AVIF or WebP encoder that already has the whole picture finishes it first. `chopkit/wasm` runs on the calling thread, so it only checks the signal before it starts.
+
+## AVIF color resolution
+
+`chromaSubsampling` sets how much color detail an AVIF file keeps.
+
+```js
+const { data } = await render( input, { format: 'avif', chromaSubsampling: '4:2:0' } );
+```
+
+- `4:4:4`, the default, keeps color at full resolution, so colored text and thin lines stay sharp. Photographs are about the same size as with `4:2:0`, or smaller, at the same SSIMULACRA2 score. Encoding takes about twice as long, and the files use AV1's High profile. See [the measurements](performance.md#avif-color-resolution).
+- `4:2:0` halves the color each way. Use it for a decoder that only reads AV1's Main profile, such as some hardware decoders, or to encode faster.
+
+The same `quality` writes a somewhat larger and closer picture at `4:4:4`. The alpha channel is the same in both.
 
 ## Several outputs
 
