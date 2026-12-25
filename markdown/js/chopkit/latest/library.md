@@ -25,7 +25,7 @@ import { inspect, render, thumbnail, ChopkitError } from '@wpelevator/chopkit';
 | `resize` | `{ width, height, cover, gravity }`. Without `height` it follows the width, which `cover` does not allow | none |
 | `pad` | `{ width, height, color }` | none |
 | `quality` | 1 to 100. Larger values become 100 and 0 becomes 1 | 80 |
-| `speed` | AVIF only, 0 (smallest files) to 3 | 0 |
+| `speed` | AVIF only, 0 (smallest files) to 3 | 2 |
 | `threads` | AVIF threads of the native add-on, 1 to 16 | 4 |
 | `animated` | keep every frame of GIF and WebP | `false` |
 | `progressive` | progressive JPEG | `false` |

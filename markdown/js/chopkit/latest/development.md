@@ -53,7 +53,7 @@ npm run harness -- harness/png.ts
 | `harness/fuzz.ts` | Truncated and bit-flipped files do not crash |
 | `harness/wasm.ts`, `harness/worker.ts`, `harness/formats.ts` | wasm and the Worker against the native tool |
 | `harness/bench.ts` | Time, memory, bytes and PSNR against sharp |
-| `harness/kodak.ts`, `harness/speed.ts` | AVIF size and SSIMULACRA2 score. Needs the Kodak images |
+| `harness/kodak.ts`, `harness/speed.ts` | AVIF (and, for `kodak.ts`, lossy WebP) size at equal SSIMULACRA2 score. Needs the Kodak images |
 
 Put the 24 [Kodak images](https://r0k.us/graphics/kodak/) in `.cache/kodak/` at the root as `kodim01.png` to `kodim24.png`. The AVIF decoder and encoder have harnesses of their own, in `crates/avif-decode/harness/`:
 

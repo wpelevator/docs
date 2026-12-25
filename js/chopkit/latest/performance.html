@@ -178,12 +178,12 @@
 </tr>
 <tr>
 <td>progressive JPEG 4000x3000, JPEG</td>
-<td>225</td>
-<td>172</td>
-<td>120</td>
-<td>53</td>
+<td>183</td>
+<td>189</td>
+<td>136</td>
+<td>39</td>
 <td>106</td>
-<td>37089</td>
+<td>37506</td>
 <td>37262</td>
 </tr>
 <tr>
@@ -208,12 +208,12 @@
 </tr>
 <tr>
 <td>GIF 1600x1200, GIF</td>
-<td>93</td>
-<td>195</td>
-<td>139</td>
-<td>6</td>
+<td>146</td>
+<td>250</td>
+<td>153</td>
+<td>22</td>
 <td>88</td>
-<td>214209</td>
+<td>183122</td>
 <td>197333</td>
 </tr>
 <tr>
@@ -228,18 +228,18 @@
 </tr>
 <tr>
 <td>JPEG 4000x3000, AVIF, 1600 wide</td>
-<td>1218</td>
-<td>248</td>
-<td>182</td>
-<td>4</td>
+<td>444</td>
+<td>262</td>
+<td>203</td>
+<td>5</td>
 <td>123</td>
-<td>151589</td>
+<td>160749</td>
 <td>157117</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>File sizes are only comparable at equal quality. Run <code>npm run harness -- harness/bench.ts</code> to see PSNR beside them and to measure your machine. The AVIF row compares chopkit at speed 0, its slowest, with sharp at effort 0, its fastest.</p>
+<p>File sizes are only comparable at equal quality. Run <code>npm run harness -- harness/bench.ts</code> to see PSNR beside them and to measure your machine. The AVIF row compares chopkit at speed 2, its default, with sharp at effort 0, its fastest.</p>
 <p>The wasm module is 2.9 MB (1.0 MB gzipped).</p>
 <h2 id="avif-at-equal-quality" tabindex="-1"><a class="header-anchor" href="#avif-at-equal-quality">AVIF at equal quality</a></h2>
 <p>On the 24 Kodak images, at the same SSIMULACRA2 score, timing the encoder alone (<code>npm run harness:avif -- harness/kodak.ts</code>):</p>
@@ -257,29 +257,67 @@
 <tbody>
 <tr>
 <td>50</td>
-<td>-15%</td>
-<td>11.1x</td>
-<td>+1%</td>
-<td>0.21x</td>
+<td>-14%</td>
+<td>5.2x</td>
+<td>+2%</td>
+<td>0.11x</td>
 </tr>
 <tr>
 <td>70</td>
-<td>-10%</td>
-<td>10.2x</td>
-<td>+5%</td>
-<td>0.19x</td>
+<td>-9%</td>
+<td>4.2x</td>
+<td>+6%</td>
+<td>0.09x</td>
 </tr>
 <tr>
 <td>80</td>
-<td>-9%</td>
-<td>9.8x</td>
-<td>+6%</td>
-<td>0.19x</td>
+<td>-7%</td>
+<td>3.0x</td>
+<td>+9%</td>
+<td>0.06x</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The efforts are sharp's. chopkit is at speed 0.</p>
+<p>The efforts are sharp's. chopkit is at speed 2, the default.</p>
+<h2 id="lossy-webp-at-equal-quality" tabindex="-1"><a class="header-anchor" href="#lossy-webp-at-equal-quality">Lossy WebP at equal quality</a></h2>
+<p>Measured the same way (<code>npm run harness:avif -- harness/kodak.ts webp</code>). The efforts are sharp's, and 4 is its default.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Size, against effort 0</th>
+<th>Time, against effort 0</th>
+<th>Size, against effort 4</th>
+<th>Time, against effort 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>-17%</td>
+<td>3.3x</td>
+<td>0%</td>
+<td>0.84x</td>
+</tr>
+<tr>
+<td>70</td>
+<td>-15%</td>
+<td>3.2x</td>
+<td>0%</td>
+<td>0.83x</td>
+</tr>
+<tr>
+<td>80</td>
+<td>-11%</td>
+<td>2.7x</td>
+<td>+3%</td>
+<td>0.86x</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h2 id="avif-speed-levels" tabindex="-1"><a class="header-anchor" href="#avif-speed-levels">AVIF speed levels</a></h2>
 <p>On Kodak images not used to choose the settings, against speed 0, at SSIMULACRA2 scores 50, 70 and 80, on one thread (<code>harness/speed.ts</code>):</p>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
@@ -314,11 +352,10 @@
 <h2 id="where-chopkit-is-weaker" tabindex="-1"><a class="header-anchor" href="#where-chopkit-is-weaker">Where chopkit is weaker</a></h2>
 <ul>
 <li>Animated WebP is often 1.1 to 2.2 times the size of sharp's.</li>
-<li>The GIF quantizer is weaker than sharp's, by 1 to 4 dB on photographs.</li>
-<li>Lossless WebP is 4% to 9% larger than sharp's on photographs, and 35% larger on a screenshot.</li>
-<li>AVIF at speed 0 takes about 10 times as long as sharp at effort 0, for a file 9% to 15% smaller.</li>
-<li>Progressive JPEG and WebP input are slower than in sharp: 225 ms against 172 ms, and 431 ms against 299 ms.</li>
-<li>Progressive JPEG loses some detail when downscaled: PSNR 33.7 against sharp's 35.1.</li>
+<li>Animated GIF is about 1 dB behind sharp's at the same size. Still GIF is within 0.6 dB on photographs.</li>
+<li>Lossless WebP is within 1% of sharp's on the test pictures, but 34% larger on a 12 megapixel photograph with synthetic grain. At 4 megapixels it takes about 100 MB in wasm, against about 40 MB for GIF.</li>
+<li>AVIF takes 3 to 5 times as long as sharp at effort 0, for a file 7% to 14% smaller.</li>
+<li>WebP input is slower than in sharp: 431 ms against 299 ms.</li>
 <li>Large AVIF results are slow in wasm, which has one thread.</li>
 </ul>
 

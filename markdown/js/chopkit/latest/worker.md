@@ -33,7 +33,7 @@ For a resize, use these:
 | `width` | `w` | 1 to 8192, or 0 to keep the source width. The height follows | 0 |
 | `format` | `f` | `jpeg` (or `jpg`), `png`, `gif`, `webp`, `avif`, `raw` | `jpeg` |
 | `quality` | `q` | 1 to 100 | 80 |
-| `speed` | `s` | AVIF only, 0 to 3 | 0 |
+| `speed` | `s` | AVIF only, 0 to 3 | 2 |
 
 For anything else, send `job` with a [job](library.md#job) as JSON. The other parameters are then ignored:
 
@@ -112,7 +112,7 @@ Up to 8 MB of output is held back, so damage anywhere in the input still gets an
 | PNG | Row by row |
 | JPEG | Row by row above 8 megapixels. Below that the coefficients are kept to fit the Huffman tables |
 | AVIF | One 64 line row of blocks of input plus the compressed output, sent at the end |
-| GIF, WebP | The whole picture, at most 4 megapixels |
+| GIF, WebP | The whole picture, at most 4 megapixels. Lossless WebP takes the most, about 100 MB of wasm memory at that size |
 
 A rotated or flipped source also holds the resized picture until the last row. One request fits in the 128 MB of a Worker. Several buffered requests in one isolate at once could go over it, and workerd does not enforce the limit locally.
 
