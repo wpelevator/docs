@@ -19,7 +19,6 @@ await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quali
 | `resize( w, h, { fit, position, withoutEnlargement, background } )` | `resize: { width, height, fit, gravity, enlarge, background }`. The default `fit` is `inside`, not `cover` |
 | `extract( region )` | `crop` |
 | `extend()` | `pad`, which centers the picture on a canvas of a given size |
-| `resize( w, h, { fit: 'contain' } )` | a `resize` you compute to fit inside `w` by `h`, then `pad` |
 | `jpeg( { quality, progressive } )` | `format: 'jpeg'`, `quality`, `progressive` |
 | `png( { palette: true } )` | `format: 'png'`, `palette` |
 | `webp( { lossless: true } )` | `format: 'webp'`, `lossless` |
@@ -35,6 +34,6 @@ await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quali
 
 - Colors are converted to sRGB when the profile is dropped, as sharp does by default. Keep the profile with `strip: 'metadata'` for wide gamut output. For sharp's `ignoreIcc`, set `ignoreIcc` in the job.
 - EXIF orientation is applied without asking.
-- `resize` needs both sides.
+- `cover` and `contain` need both sides.
 - The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.
-- There is no SVG, text, compositing, blur, sharpen or color adjustment.
+- There is no SVG, text, compositing, blur, sharpen or color adjustment. [Compatibility](compatibility.md) lists everything that is missing or behaves differently.

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en" data-base="/docs/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
+  <title>Compatibility with sharp and libvips – chopkit | WP Elevator Docs</title>
+  <meta name="description" content="What chopkit covers of sharp and libvips, and where the same request gives a different result.">
+  <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html">
+  <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/compatibility.md">
+  <meta property="og:site_name" content="WP Elevator Docs">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Compatibility with sharp and libvips – chopkit">
+  <meta property="og:description" content="What chopkit covers of sharp and libvips, and where the same request gives a different result.">
+  <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@konstruktors">
+  <link rel="icon" href="/docs/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs/assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wpelevator.github.io/docs/#website",
+      "url": "https://wpelevator.github.io/docs/",
+      "name": "WP Elevator Docs",
+      "description": "Documentation for WP Elevator packages and plugins.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://wpelevator.github.io/docs/#organization",
+      "name": "WP Elevator",
+      "url": "https://wpelevator.com",
+      "logo": "https://wpelevator.github.io/docs/assets/icon.svg",
+      "sameAs": ["https://github.com/wpelevator", "https://x.com/konstruktors"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html#article",
+      "headline": "Compatibility with sharp and libvips",
+      "description": "What chopkit covers of sharp and libvips, and where the same request gives a different result.",
+      "url": "https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html",
+      "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://wpelevator.github.io/docs/#website" },
+      "author": { "@id": "https://wpelevator.github.io/docs/#organization" },
+      "publisher": { "@id": "https://wpelevator.github.io/docs/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Docs", "item": "https://wpelevator.github.io/docs/" },
+        { "@type": "ListItem", "position": 2, "name": "chopkit", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "latest", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/index.html" },
+        { "@type": "ListItem", "position": 4, "name": "Compatibility with sharp and libvips", "item": "https://wpelevator.github.io/docs/js/chopkit/latest/compatibility.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+   <div class="wrap">
+    <a class="brand" href="/docs/" aria-label="WP Elevator Docs home">
+      <svg class="logo" aria-hidden="true" focusable="false"><use href="/docs/assets/logo.svg#logo"></use></svg>
+      <span>Packages</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="https://wpelevator.com">Home</a>
+      <a href="https://github.com/wpelevator">GitHub</a>
+    </nav>
+   </div>
+  </header>
+  <div class="layout">
+  <aside class="sidebar" id="menu" tabindex="-1" aria-label="Documentation menu" data-pagefind-ignore><div class="search" id="search" role="search"></div>
+<div class="switchers">
+  <label class="field">
+    <span>Package</span>
+    <select data-navigate autocomplete="off">
+      <optgroup label="JS">
+        <option value="/docs/js/changesets/latest/index.html">changesets</option>
+        <option value="/docs/js/checksums/latest/index.html">checksums</option>
+        <option value="/docs/js/chop/latest/index.html">chop</option>
+        <option value="/docs/js/chopkit/latest/index.html" selected>chopkit</option>
+        <option value="/docs/js/fileset/latest/index.html">fileset</option>
+        <option value="/docs/js/signatures/latest/index.html">signatures</option>
+        <option value="/docs/js/subtree-split/latest/index.html">subtree-split</option>
+        <option value="/docs/js/wp-gettext/latest/index.html">wp-gettext</option>
+        <option value="/docs/js/wp-release/latest/index.html">wp-release</option>
+        <option value="/docs/js/zip/latest/index.html">zip</option>
+      </optgroup>
+      <optgroup label="PHP">
+        <option value="/docs/php/php-changesets/latest/index.html">php-changesets</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<nav aria-label="chopkit documentation">
+  <ul class="nav-list">
+    <li><a href="/docs/js/chopkit/latest/index.html">Overview</a></li>
+    <li><a href="/docs/js/chopkit/latest/quickstart.html">Quickstart</a></li>
+    <li class="nav-heading">Make images</li>
+    <li><a href="/docs/js/chopkit/latest/resize-and-crop.html">Resize and crop images</a></li>
+    <li><a href="/docs/js/chopkit/latest/library.html">Library reference</a></li>
+    <li class="nav-heading">Run it</li>
+    <li><a href="/docs/js/chopkit/latest/worker.html">Run the Worker</a></li>
+    <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
+    <li class="nav-heading">Migrate</li>
+    <li><a href="/docs/js/chopkit/latest/from-sharp.html">Move from sharp</a></li>
+    <li><a href="/docs/js/chopkit/latest/compatibility.html" aria-current="page">Compatibility with sharp and libvips</a></li>
+    <li class="nav-heading">Reference</li>
+    <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
+    <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
+    <li><a href="/docs/js/chopkit/latest/cli.html">Command line</a></li>
+  </ul>
+</nav>
+
+  </aside>
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/docs/">Docs</a></li>
+    <li><a href="/docs/js/chopkit/latest/index.html">chopkit</a></li>
+    <li><span aria-current="page">latest</span></li>
+  </ol>
+</nav>
+<article data-pagefind-body>
+  <header class="page-head">
+    <h1>Compatibility with sharp and libvips</h1><p class="lede">What chopkit covers of sharp and libvips, and where the same request gives a different result.</p>
+    <div class="actions" data-pagefind-ignore>
+      <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/compatibility.md">Copy as Markdown</button>
+      <a href="/docs/markdown/js/chopkit/latest/compatibility.md">Open as Markdown</a>
+    </div>
+  </header>
+  <div class="prose">
+    <p>chopkit covers the part of sharp that makes web pictures from uploaded ones: read, orient, crop, resize, pad, convert colors and encode. It is not a general image processing library, and libvips is one.</p>
+<p>Compared with sharp 0.35.5 (libvips 8.18.7). The behavior below is from running both on the same inputs:</p>
+<div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> run harness -- harness/compat.ts</code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="formats" tabindex="-1"><a class="header-anchor" href="#formats">Formats</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>sharp reads</th>
+<th>sharp writes</th>
+<th>chopkit reads</th>
+<th>chopkit writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, except arithmetic coding</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, 8 bits a channel</td>
+</tr>
+<tr>
+<td>GIF</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AVIF</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, 8 and 10 bit</td>
+<td>Yes, 8 bit</td>
+</tr>
+<tr>
+<td>Raw pixels</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>RGBA only</td>
+</tr>
+<tr>
+<td>TIFF</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>HEIC (HEVC)</td>
+<td>Not in the prebuilt binaries</td>
+<td>No</td>
+<td>No. There is an unpublished decoder, not wired in</td>
+<td>No</td>
+</tr>
+<tr>
+<td>JPEG 2000, JPEG XL, PDF, FITS, OpenSlide, ImageMagick's formats</td>
+<td>Only with a custom libvips</td>
+<td>Some</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Deep Zoom tiles</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>libvips also has CSV, matrix, MATLAB, NIfTI, PPM, QOI, Radiance, UltraHDR, camera raw and OpenEXR support. chopkit has none of these.</p>
+<h2 id="sharps-methods" tabindex="-1"><a class="header-anchor" href="#sharps-methods">sharp's methods</a></h2>
+<p>&quot;No&quot; means there is no way to get the result with chopkit.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>sharp</th>
+<th>chopkit</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata()</code></td>
+<td>Partly</td>
+<td><code>inspect</code> gives format, size, orientation, frame count and whether there is alpha, CMYK, EXIF, XMP, IPTC or ICC. Not color space, channels, bit depth, density, chroma subsampling, loop, delays or the metadata itself</td>
+</tr>
+<tr>
+<td><code>stats()</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resize</code></td>
+<td>Partly</td>
+<td>All five fits, <code>position</code> as <code>gravity</code>, <code>withoutEnlargement</code> as <code>enlarge: false</code>, <code>background</code>. No corner positions, <code>entropy</code>, <code>withoutReduction</code> or choice of <code>kernel</code> (always Lanczos3)</td>
+</tr>
+<tr>
+<td><code>extract</code></td>
+<td>Partly</td>
+<td><code>crop</code>, only before the resize</td>
+</tr>
+<tr>
+<td><code>extend</code></td>
+<td>Partly</td>
+<td><code>pad</code> centers the picture on a canvas. No separate sides, and no copying or mirroring of edges</td>
+</tr>
+<tr>
+<td><code>autoOrient</code></td>
+<td>Always on</td>
+<td>It can't be turned off</td>
+</tr>
+<tr>
+<td><code>rotate</code> by an angle, <code>flip</code>, <code>flop</code>, <code>affine</code></td>
+<td>No</td>
+<td>Only the EXIF orientation is applied</td>
+</tr>
+<tr>
+<td><code>trim</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>composite</code></td>
+<td>No</td>
+<td>No watermarks or overlays</td>
+</tr>
+<tr>
+<td><code>flatten</code></td>
+<td>Partly</td>
+<td>JPEG is flattened onto white. No other color, and no flattening of other formats</td>
+</tr>
+<tr>
+<td><code>blur</code>, <code>sharpen</code>, <code>median</code>, <code>dilate</code>, <code>erode</code>, <code>convolve</code>, <code>clahe</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>modulate</code>, <code>tint</code>, <code>greyscale</code>, <code>negate</code>, <code>normalise</code>, <code>gamma</code>, <code>linear</code>, <code>recomb</code>, <code>threshold</code>, <code>boolean</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ensureAlpha</code>, <code>removeAlpha</code>, <code>extractChannel</code>, <code>joinChannel</code>, <code>bandbool</code>, <code>unflatten</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>toColourspace</code>, <code>pipelineColourspace</code></td>
+<td>No</td>
+<td>Output is sRGB, or the input's profile with <code>strip: 'metadata'</code> or <code>'none'</code>. CMYK becomes RGB</td>
+</tr>
+<tr>
+<td><code>keepMetadata</code>, <code>keepIccProfile</code></td>
+<td>Yes</td>
+<td><code>strip: 'none'</code> and <code>strip: 'metadata'</code></td>
+</tr>
+<tr>
+<td><code>keepExif</code>, <code>keepXmp</code> on their own</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>withExif</code>, <code>withXmp</code>, <code>withIccProfile</code>, <code>withDensity</code>, <code>withMetadata</code></td>
+<td>No</td>
+<td>Nothing can be written that the input did not have</td>
+</tr>
+<tr>
+<td><code>keepGainMap</code>, <code>withGainMap</code></td>
+<td>No</td>
+<td>HDR gain maps are lost</td>
+</tr>
+<tr>
+<td><code>toBuffer</code></td>
+<td>Yes</td>
+<td><code>render</code>. The result has <code>data</code>, <code>width</code> and <code>height</code></td>
+</tr>
+<tr>
+<td><code>toFile</code>, Node streams</td>
+<td>Partly</td>
+<td>Bytes in and out. Write files yourself. <a href="worker.html">The Worker</a> streams</td>
+</tr>
+<tr>
+<td><code>clone</code></td>
+<td>Yes</td>
+<td><code>renderAll</code> makes several outputs of one decode</td>
+</tr>
+<tr>
+<td><code>tile</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>Yes</td>
+<td><code>signal: AbortSignal.timeout()</code>. AVIF and WebP encoders finish once they have the picture</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="sharps-options" tabindex="-1"><a class="header-anchor" href="#sharps-options">sharp's options</a></h2>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>sharp</th>
+<th>chopkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input <code>limitInputPixels</code> (268 million)</td>
+<td><code>maxPixels</code> (100 million)</td>
+</tr>
+<tr>
+<td>Input <code>failOn</code></td>
+<td>Damaged input is always refused</td>
+</tr>
+<tr>
+<td>Input <code>animated</code></td>
+<td><code>animated: true</code></td>
+</tr>
+<tr>
+<td>Input <code>pages</code>, <code>page</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Input <code>ignoreIcc</code></td>
+<td><code>ignoreIcc</code></td>
+</tr>
+<tr>
+<td>Input <code>raw</code>, <code>create</code>, <code>text</code>, <code>join</code>, <code>density</code></td>
+<td>No. The input is an encoded file</td>
+</tr>
+<tr>
+<td>JPEG <code>quality</code>, <code>progressive</code></td>
+<td>Same names. Always 4:2:0</td>
+</tr>
+<tr>
+<td>JPEG <code>chromaSubsampling</code>, <code>mozjpeg</code>, <code>trellisQuantisation</code>, quantization tables</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PNG <code>palette</code></td>
+<td><code>palette</code>, used only when smaller</td>
+</tr>
+<tr>
+<td>PNG <code>compressionLevel</code>, <code>adaptiveFiltering</code>, <code>progressive</code>, <code>colours</code>, <code>dither</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>WebP <code>quality</code>, <code>lossless</code></td>
+<td>Same names</td>
+</tr>
+<tr>
+<td>WebP <code>nearLossless</code>, <code>alphaQuality</code>, <code>effort</code>, <code>preset</code>, <code>smartSubsample</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>AVIF <code>quality</code>, <code>chromaSubsampling</code></td>
+<td>Same names</td>
+</tr>
+<tr>
+<td>AVIF <code>effort</code> (0 to 9, higher is smaller)</td>
+<td><code>speed</code> (0 to 3, lower is smaller)</td>
+</tr>
+<tr>
+<td>AVIF <code>lossless</code>, <code>bitdepth</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>GIF <code>colours</code>, <code>dither</code>, <code>effort</code>, <code>reuse</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>GIF and WebP <code>loop</code>, <code>delay</code></td>
+<td>Kept from the input. They can't be set</td>
+</tr>
+<tr>
+<td><code>sharp.cache</code>, <code>sharp.concurrency</code>, <code>sharp.simd</code></td>
+<td>None needed. <code>threads</code> sets AVIF's threads</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="same-request-different-result" tabindex="-1"><a class="header-anchor" href="#same-request-different-result">Same request, different result</a></h2>
+<p>Check these before you switch.</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>sharp</th>
+<th>chopkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A JPEG with EXIF orientation 6</td>
+<td>Keeps the stored pixels unless you call <code>autoOrient</code></td>
+<td>Turns the picture</td>
+</tr>
+<tr>
+<td>Transparency to JPEG</td>
+<td>Black</td>
+<td>White</td>
+</tr>
+<tr>
+<td>AVIF with no quality set</td>
+<td>Quality 50</td>
+<td>Quality 80, so about three times the bytes on a photo</td>
+</tr>
+<tr>
+<td><code>fit: 'fill'</code> with one side</td>
+<td>Keeps the other side of the source</td>
+<td>Scales it in proportion</td>
+</tr>
+<tr>
+<td>Grayscale input to JPEG or PNG</td>
+<td>Three channels</td>
+<td>One channel</td>
+</tr>
+<tr>
+<td><code>quality</code> of 0 or over 100</td>
+<td>Error</td>
+<td>Clamped to 1 to 100</td>
+</tr>
+<tr>
+<td>A very large result, such as a thin strip to <code>cover</code> 1999 by 1001</td>
+<td>Made</td>
+<td>Refused when the scaled picture passes <code>maxPixels</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These match: output sizes for <code>inside</code> and <code>contain</code>, <code>outside</code> and <code>cover</code> apart from the case above, <code>cover</code> crops (mean difference under 0.4 of 255), downscaled pixels (0.5), JPEG chroma subsampling and size at the same quality, which metadata each format keeps, refusal of truncated files, and animation frames, delays and loop count. Upscaled pixels differ more (mean 2.2).</p>
+<h2 id="libvips" tabindex="-1"><a class="header-anchor" href="#libvips">libvips</a></h2>
+<p>libvips has around 300 operations. Outside loading and saving:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Examples</th>
+<th>chopkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resample</td>
+<td><code>resize</code>, <code>thumbnail</code>, <code>reduce</code>, <code>shrink</code>, <code>affine</code>, <code>similarity</code>, <code>mapim</code></td>
+<td>Resize and thumbnail only</td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td><code>extract_area</code>, <code>embed</code>, <code>smartcrop</code>, <code>rot</code>, <code>flip</code>, <code>insert</code>, <code>arrayjoin</code></td>
+<td>Crop, pad, attention crop, EXIF rotation</td>
+</tr>
+<tr>
+<td>Color</td>
+<td><code>colourspace</code>, <code>icc_transform</code>, <code>dE00</code>, <code>falsecolour</code>, <code>flatten</code>, <code>premultiply</code></td>
+<td>Conversion to sRGB, flattening to white</td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td><code>gaussblur</code>, <code>sharpen</code>, <code>sobel</code>, <code>canny</code>, <code>conv</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Arithmetic and boolean</td>
+<td><code>add</code>, <code>linear</code>, <code>math</code>, <code>relational</code>, <code>ifthenelse</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Histogram and statistics</td>
+<td><code>stats</code>, <code>hist_find</code>, <code>hist_equal</code>, <code>maplut</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Morphology</td>
+<td><code>morph</code>, <code>rank</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Draw, text and composite</td>
+<td><code>draw_rect</code>, <code>text</code>, <code>composite</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Frequency, mosaicing, generators</td>
+<td><code>fwfft</code>, <code>mosaic</code>, <code>gaussnoise</code>, <code>perlin</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="for-chop" tabindex="-1"><a class="header-anchor" href="#for-chop">For chop</a></h2>
+<p><code>chop</code> accepts JPEG, PNG, GIF, WebP and AVIF, all of which chopkit reads. Its opt-in chopkit engine uses it for resizing and encoding and passed 408 of chop's 411 tests; the other three expect particular file sizes from tiny pictures. The engine still reads headers with sharp. <code>inspect</code> appears to report what chop needs from them, which has not been tried.</p>
+
+  </div>
+</article>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/from-sharp.html"><small>Previous</small>Move from sharp</a><a rel="next" href="/docs/js/chopkit/latest/performance.html"><small>Next</small>Performance</a>
+</nav>
+
+  </main>
+</div>
+<div class="bottom-bar" data-pagefind-ignore>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-icon" aria-hidden="true"></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <div class="bar-search"></div>
+</div>
+<div class="scrim" hidden></div>
+
+  <footer class="site-footer">
+   <div class="wrap">
+    <p>&copy; <a href="https://wpelevator.com">WP Elevator</a> &middot; <a href="https://github.com/wpelevator">GitHub</a> &middot; <a href="/docs/colophon.html">Colophon</a></p>
+   </div>
+  </footer>
+  <script src="/docs/assets/site.js" defer></script>
+</body>
+</html>

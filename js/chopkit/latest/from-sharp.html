@@ -116,6 +116,7 @@
     <li><a href="/docs/js/chopkit/latest/troubleshooting.html">Troubleshooting</a></li>
     <li class="nav-heading">Migrate</li>
     <li><a href="/docs/js/chopkit/latest/from-sharp.html" aria-current="page">Move from sharp</a></li>
+    <li><a href="/docs/js/chopkit/latest/compatibility.html">Compatibility with sharp and libvips</a></li>
     <li class="nav-heading">Reference</li>
     <li><a href="/docs/js/chopkit/latest/performance.html">Performance</a></li>
     <li><a href="/docs/js/chopkit/latest/development.html">Development</a></li>
@@ -178,10 +179,6 @@
 <td><code>pad</code>, which centers the picture on a canvas of a given size</td>
 </tr>
 <tr>
-<td><code>resize( w, h, { fit: 'contain' } )</code></td>
-<td>a <code>resize</code> you compute to fit inside <code>w</code> by <code>h</code>, then <code>pad</code></td>
-</tr>
-<tr>
 <td><code>jpeg( { quality, progressive } )</code></td>
 <td><code>format: 'jpeg'</code>, <code>quality</code>, <code>progressive</code></td>
 </tr>
@@ -228,14 +225,14 @@
 <ul>
 <li>Colors are converted to sRGB when the profile is dropped, as sharp does by default. Keep the profile with <code>strip: 'metadata'</code> for wide gamut output. For sharp's <code>ignoreIcc</code>, set <code>ignoreIcc</code> in the job.</li>
 <li>EXIF orientation is applied without asking.</li>
-<li><code>resize</code> needs both sides.</li>
+<li><code>cover</code> and <code>contain</code> need both sides.</li>
 <li>The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.</li>
-<li>There is no SVG, text, compositing, blur, sharpen or color adjustment.</li>
+<li>There is no SVG, text, compositing, blur, sharpen or color adjustment. <a href="compatibility.html">Compatibility</a> lists everything that is missing or behaves differently.</li>
 </ul>
 
   </div>
 </article>
-<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/troubleshooting.html"><small>Previous</small>Troubleshooting</a><a rel="next" href="/docs/js/chopkit/latest/performance.html"><small>Next</small>Performance</a>
+<nav class="pager" aria-label="Pages" data-pagefind-ignore><a rel="prev" href="/docs/js/chopkit/latest/troubleshooting.html"><small>Previous</small>Troubleshooting</a><a rel="next" href="/docs/js/chopkit/latest/compatibility.html"><small>Next</small>Compatibility with sharp and libvips</a>
 </nav>
 
   </main>
