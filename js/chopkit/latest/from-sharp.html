@@ -221,7 +221,7 @@
 </div>
 <h2 id="differences-that-change-output" tabindex="-1"><a class="header-anchor" href="#differences-that-change-output">Differences that change output</a></h2>
 <ul>
-<li>Colors are converted to sRGB when the profile is dropped, as sharp does by default. Keep the profile with <code>strip: 'metadata'</code> for wide gamut output. chopkit has no <code>ignoreIcc</code>.</li>
+<li>Colors are converted to sRGB when the profile is dropped, as sharp does by default. Keep the profile with <code>strip: 'metadata'</code> for wide gamut output. For sharp's <code>ignoreIcc</code>, set <code>ignoreIcc</code> in the job.</li>
 <li>EXIF orientation is applied without asking.</li>
 <li><code>resize</code> needs both sides.</li>
 <li>The default quality is 80 for every format. The same number does not mean the same quality in two encoders, so compare results before you pick one.</li>

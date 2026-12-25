@@ -34,6 +34,7 @@ import { inspect, plan, render, renderAll, thumbnail, ChopkitError } from '@wpel
 | `palette` | PNG with at most 256 colors, when that is smaller | `false` |
 | `lossless` | lossless WebP | `false` |
 | `strip` | `all`, `metadata` or `none` | `all` |
+| `ignoreIcc` | leave the colors as stored instead of converting with the input's profile | `false` |
 | `maxPixels` | most pixels the source may have, all frames counted, and most the result may have | 100000000 |
 | `maxMemoryBytes` | refuse a job whose [plan](#plan-a-job) needs more memory than this | none |
 
