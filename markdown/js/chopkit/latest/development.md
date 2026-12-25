@@ -63,6 +63,14 @@ npm run harness:avif -- crates/avif-decode/harness/decode.cjs
 
 CI runs `harness/fuzz.ts` and `harness/worker.ts`, which fail on a crash, a timeout, or a Worker answer that differs from the native tool.
 
+Coverage-guided fuzzing uses libFuzzer with AddressSanitizer, in Docker. `render` takes any bytes as an input image, `heic` as a HEIC file or HEVC stream. The corpus and any crashes are under `.cache/chopkit/fuzz` at the root:
+
+```bash
+npm run fuzz -- render 600
+```
+
+It is not part of CI. Run it after you change a decoder or parser.
+
 After you change `harness/Dockerfile`, run `docker compose --profile chopkit build chopkit-harness`.
 
 ## AVIF encoder
