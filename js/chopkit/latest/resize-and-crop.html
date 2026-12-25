@@ -143,7 +143,7 @@
     <p>Every change is a key of the job. Operations apply in this order, on the picture as displayed, with EXIF orientation already applied: <code>crop</code>, <code>resize</code>, <code>pad</code>.</p>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">{</span> data<span class="token punctuation">,</span> width<span class="token punctuation">,</span> height <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>
 	<span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span>
-	<span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">cover</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token literal-property property">gravity</span><span class="token operator">:</span> <span class="token string">'attention'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">fit</span><span class="token operator">:</span> <span class="token string">'cover'</span><span class="token punctuation">,</span> <span class="token literal-property property">gravity</span><span class="token operator">:</span> <span class="token string">'attention'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
 <span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>For a 768 by 512 photo, <code>width</code> and <code>height</code> are 300 and <code>data.length</code> is 15392.</p>
@@ -155,7 +155,40 @@
 <span class="token keyword">const</span> job <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">400</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span> <span class="token punctuation">(</span> h <span class="token operator">*</span> <span class="token number">400</span> <span class="token punctuation">)</span> <span class="token operator">/</span> w <span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <h3 id="fill-a-box" tabindex="-1"><a class="header-anchor" href="#fill-a-box">Fill a box</a></h3>
-<p><code>cover: true</code> keeps the shape, fills the size and cuts off the rest. <code>gravity</code> chooses what stays: <code>center</code> (default), <code>north</code>, <code>south</code>, <code>east</code>, <code>west</code> or <code>attention</code>, which looks for edges, saturated color and skin tones. Without <code>cover</code>, the picture is stretched.</p>
+<p><code>fit</code> says what happens when the size has another shape than the picture:</p>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>fit</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inside</code> (default)</td>
+<td>Keeps the shape, at most the size</td>
+</tr>
+<tr>
+<td><code>outside</code></td>
+<td>Keeps the shape, at least the size</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>Fills the size and cuts off the rest</td>
+</tr>
+<tr>
+<td><code>contain</code></td>
+<td>At most the size, with <code>background</code> around it</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>Stretches to the size</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>gravity</code> chooses what <code>cover</code> keeps: <code>center</code> (default), <code>north</code>, <code>south</code>, <code>east</code>, <code>west</code> or <code>attention</code>, which looks for edges, saturated color and skin tones. <code>enlarge: false</code> keeps the result no larger than the source.</p>
 <h3 id="cut-a-region" tabindex="-1"><a class="header-anchor" href="#cut-a-region">Cut a region</a></h3>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'png'</span><span class="token punctuation">,</span> <span class="token literal-property property">crop</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">left</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token literal-property property">top</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">200</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">100</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>

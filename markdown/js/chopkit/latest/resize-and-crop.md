@@ -7,7 +7,7 @@ Every change is a key of the job. Operations apply in this order, on the picture
 ```js
 const { data, width, height } = await render( input, {
 	format: 'jpeg',
-	resize: { width: 300, height: 300, cover: true, gravity: 'attention' },
+	resize: { width: 300, height: 300, fit: 'cover', gravity: 'attention' },
 } );
 ```
 
@@ -27,7 +27,17 @@ const job = { format: 'jpeg', resize: { width: 400, height: Math.round( ( h * 40
 
 ### Fill a box
 
-`cover: true` keeps the shape, fills the size and cuts off the rest. `gravity` chooses what stays: `center` (default), `north`, `south`, `east`, `west` or `attention`, which looks for edges, saturated color and skin tones. Without `cover`, the picture is stretched.
+`fit` says what happens when the size has another shape than the picture:
+
+| `fit` | Result |
+|---|---|
+| `inside` (default) | Keeps the shape, at most the size |
+| `outside` | Keeps the shape, at least the size |
+| `cover` | Fills the size and cuts off the rest |
+| `contain` | At most the size, with `background` around it |
+| `fill` | Stretches to the size |
+
+`gravity` chooses what `cover` keeps: `center` (default), `north`, `south`, `east`, `west` or `attention`, which looks for edges, saturated color and skin tones. `enlarge: false` keeps the result no larger than the source.
 
 ### Cut a region
 

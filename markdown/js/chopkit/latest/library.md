@@ -5,16 +5,18 @@ Functions, job keys, defaults and errors of the chopkit JavaScript API.
 `@wpelevator/chopkit` runs a native add-on and `@wpelevator/chopkit/wasm` a wasm module. Both export the same functions and take the same job.
 
 ```js
-import { inspect, render, thumbnail, ChopkitError } from '@wpelevator/chopkit';
+import { inspect, plan, render, renderAll, thumbnail, ChopkitError } from '@wpelevator/chopkit';
 ```
 
 | Function | Returns |
 |---|---|
 | `inspect( input, { maxPixels } )` | Header facts, without decoding pixels: `format`, `width`, `height`, `orientation`, `frames`, `alpha`, `cmyk`, `exif`, `xmp`, `iptc`, `icc` |
+| `plan( input, job )` | What the job would do, without decoding. See [Plan a job](#plan-a-job) |
 | `render( input, job )` | `{ data, width, height }` |
+| `renderAll( input, job )` | One `{ data, width, height }` for each of the job's `outputs` |
 | `thumbnail( input, job, side )` | The result of the job as sRGB RGBA pixels, at most `side` wide and high |
 
-`input` is a `Buffer` or `Uint8Array`. All three return promises.
+`input` is a `Buffer` or `Uint8Array`. All of them return promises.
 
 ## Job
 
@@ -22,7 +24,7 @@ import { inspect, render, thumbnail, ChopkitError } from '@wpelevator/chopkit';
 |---|---|---|
 | `format` | `jpeg`, `png`, `gif`, `webp`, `avif`, or `raw` for RGBA pixels | required |
 | `crop` | `{ left, top, width, height }` | none |
-| `resize` | `{ width, height, cover, gravity }`. Without `height` it follows the width, which `cover` does not allow | none |
+| `resize` | `{ width, height, fit, gravity, enlarge, background }`. One side can be left out, except with `cover` and `contain`. See [Resize and crop images](resize-and-crop.md) | none |
 | `pad` | `{ width, height, color }` | none |
 | `quality` | 1 to 100. Larger values become 100 and 0 becomes 1 | 80 |
 | `speed` | AVIF only, 0 (smallest files) to 3 | 2 |
@@ -37,6 +39,45 @@ import { inspect, render, thumbnail, ChopkitError } from '@wpelevator/chopkit';
 Values are whole numbers, and a negative one is refused. A `speed` over 3 becomes 3, and `threads` is kept from 1 to 16. A key that is not in this table is refused.
 
 `speed` and `threads` change AVIF file sizes by a few percent. The wasm build always uses one thread.
+
+The same keys are in [`job.schema.json`](../job.schema.json), a JSON Schema to validate jobs or to complete them in an editor. It is exported as `@wpelevator/chopkit/job.schema.json`.
+
+## Several outputs
+
+`renderAll()` reads and decodes the input once. Each entry of `outputs` is a job, and the keys beside the list are the defaults of all of them. `maxPixels` can only be beside the list.
+
+```js
+const [ large, small ] = await renderAll( input, {
+	quality: 80,
+	outputs: [
+		{ format: 'webp', resize: { width: 1600 } },
+		{ format: 'jpeg', resize: { width: 400 } },
+	],
+} );
+```
+
+A job takes up to 32 outputs. Each is resized from what the largest of them needs, so a small one can differ slightly from the same job rendered alone. The stream of `chopkit/worker` takes one output.
+
+For four widths from a 4000x3000 PNG or WebP, one call takes about half the time of four calls. For a JPEG source it saves 10% to 15%.
+
+## Plan a job
+
+`plan()` reads the header and takes a job with or without `outputs`. It refuses what `render()` would refuse for the job and the size of the source. It can't see damage further into the file.
+
+```js
+const { streams, memoryBytes, outputs } = await plan( input, {
+	format: 'webp',
+	resize: { width: 800 },
+} );
+```
+
+| Key | Meaning |
+|---|---|
+| `outputs` | `{ format, width, height }` of each result |
+| `streams` | The source can be read row by row |
+| `memoryBytes` | An estimate of the peak working memory. It counts the input file when the decoder has to hold it, but not your buffers |
+
+The estimate is fitted to the wasm backend. Over 168 jobs, it was never under the measured peak, and at most 40 MB over it.
 
 ## Color and metadata
 

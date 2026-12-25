@@ -38,7 +38,7 @@ For a resize, use these:
 For anything else, send `job` with a [job](library.md#job) as JSON. The other parameters are then ignored:
 
 ```sh
-curl -sS --data-binary @kodim23.png -o square.webp 'http://127.0.0.1:8787/' --url-query 'job={"format":"webp","resize":{"width":200,"height":200,"cover":true}}'
+curl -sS --data-binary @kodim23.png -o square.webp 'http://127.0.0.1:8787/' --url-query 'job={"format":"webp","resize":{"width":200,"height":200,"fit":"cover"}}'
 ```
 
 The input streams through, so the Worker refuses `animated` and any `strip` other than `all`. It uses the first frame of an animation, applies EXIF orientation and drops all metadata. `threads` has no effect.

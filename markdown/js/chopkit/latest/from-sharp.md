@@ -9,14 +9,14 @@ chopkit takes one object instead of a chain.
 await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quality: 80 } ).toBuffer();
 
 // chopkit
-( await render( input, { format: 'jpeg', quality: 80, resize: { width: 300, height: 300, cover: true } } ) ).data;
+( await render( input, { format: 'jpeg', quality: 80, resize: { width: 300, height: 300, fit: 'cover' } } ) ).data;
 ```
 
 | sharp | chopkit |
 |---|---|
 | `metadata()` | `inspect( input )` |
 | `resize( w, h, { fit: 'fill' } )` | `resize: { width, height }` |
-| `resize( w, h, { fit: 'cover', position } )` | `resize: { width, height, cover: true, gravity }` |
+| `resize( w, h, { fit, position, withoutEnlargement, background } )` | `resize: { width, height, fit, gravity, enlarge, background }`. The default `fit` is `inside`, not `cover` |
 | `extract( region )` | `crop` |
 | `extend()` | `pad`, which centers the picture on a canvas of a given size |
 | `resize( w, h, { fit: 'contain' } )` | a `resize` you compute to fit inside `w` by `h`, then `pad` |

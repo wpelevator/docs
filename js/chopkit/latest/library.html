@@ -141,7 +141,7 @@
   </header>
   <div class="prose">
     <p><code>@wpelevator/chopkit</code> runs a native add-on and <code>@wpelevator/chopkit/wasm</code> a wasm module. Both export the same functions and take the same job.</p>
-<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> inspect<span class="token punctuation">,</span> render<span class="token punctuation">,</span> thumbnail<span class="token punctuation">,</span> ChopkitError <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/chopkit'</span><span class="token punctuation">;</span></code></pre>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> inspect<span class="token punctuation">,</span> plan<span class="token punctuation">,</span> render<span class="token punctuation">,</span> renderAll<span class="token punctuation">,</span> thumbnail<span class="token punctuation">,</span> ChopkitError <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@wpelevator/chopkit'</span><span class="token punctuation">;</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
@@ -157,8 +157,16 @@
 <td>Header facts, without decoding pixels: <code>format</code>, <code>width</code>, <code>height</code>, <code>orientation</code>, <code>frames</code>, <code>alpha</code>, <code>cmyk</code>, <code>exif</code>, <code>xmp</code>, <code>iptc</code>, <code>icc</code></td>
 </tr>
 <tr>
+<td><code>plan( input, job )</code></td>
+<td>What the job would do, without decoding. See <a href="#plan-a-job">Plan a job</a></td>
+</tr>
+<tr>
 <td><code>render( input, job )</code></td>
 <td><code>{ data, width, height }</code></td>
+</tr>
+<tr>
+<td><code>renderAll( input, job )</code></td>
+<td>One <code>{ data, width, height }</code> for each of the job's <code>outputs</code></td>
 </tr>
 <tr>
 <td><code>thumbnail( input, job, side )</code></td>
@@ -167,7 +175,7 @@
 </tbody>
 </table>
 </div>
-<p><code>input</code> is a <code>Buffer</code> or <code>Uint8Array</code>. All three return promises.</p>
+<p><code>input</code> is a <code>Buffer</code> or <code>Uint8Array</code>. All of them return promises.</p>
 <h2 id="job" tabindex="-1"><a class="header-anchor" href="#job">Job</a></h2>
 <div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
 <table>
@@ -191,7 +199,7 @@
 </tr>
 <tr>
 <td><code>resize</code></td>
-<td><code>{ width, height, cover, gravity }</code>. Without <code>height</code> it follows the width, which <code>cover</code> does not allow</td>
+<td><code>{ width, height, fit, gravity, enlarge, background }</code>. One side can be left out, except with <code>cover</code> and <code>contain</code>. See <a href="resize-and-crop.html">Resize and crop images</a></td>
 <td>none</td>
 </tr>
 <tr>
@@ -249,6 +257,51 @@
 </div>
 <p>Values are whole numbers, and a negative one is refused. A <code>speed</code> over 3 becomes 3, and <code>threads</code> is kept from 1 to 16. A key that is not in this table is refused.</p>
 <p><code>speed</code> and <code>threads</code> change AVIF file sizes by a few percent. The wasm build always uses one thread.</p>
+<p>The same keys are in <a href="../job.schema.json"><code>job.schema.json</code></a>, a JSON Schema to validate jobs or to complete them in an editor. It is exported as <code>@wpelevator/chopkit/job.schema.json</code>.</p>
+<h2 id="several-outputs" tabindex="-1"><a class="header-anchor" href="#several-outputs">Several outputs</a></h2>
+<p><code>renderAll()</code> reads and decodes the input once. Each entry of <code>outputs</code> is a job, and the keys beside the list are the defaults of all of them. <code>maxPixels</code> can only be beside the list.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">[</span> large<span class="token punctuation">,</span> small <span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">renderAll</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">quality</span><span class="token operator">:</span> <span class="token number">80</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">outputs</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+		<span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'webp'</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">1600</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+		<span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">400</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p>A job takes up to 32 outputs. Each is resized from what the largest of them needs, so a small one can differ slightly from the same job rendered alone. The stream of <code>chopkit/worker</code> takes one output.</p>
+<p>For four widths from a 4000x3000 PNG or WebP, one call takes about half the time of four calls. For a JPEG source it saves 10% to 15%.</p>
+<h2 id="plan-a-job" tabindex="-1"><a class="header-anchor" href="#plan-a-job">Plan a job</a></h2>
+<p><code>plan()</code> reads the header and takes a job with or without <code>outputs</code>. It refuses what <code>render()</code> would refuse for the job and the size of the source. It can't see damage further into the file.</p>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">{</span> streams<span class="token punctuation">,</span> memoryBytes<span class="token punctuation">,</span> outputs <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">plan</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+	<span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'webp'</span><span class="token punctuation">,</span>
+	<span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">800</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> <span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="table-scroll" role="group" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>outputs</code></td>
+<td><code>{ format, width, height }</code> of each result</td>
+</tr>
+<tr>
+<td><code>streams</code></td>
+<td>The source can be read row by row</td>
+</tr>
+<tr>
+<td><code>memoryBytes</code></td>
+<td>An estimate of the peak working memory. It counts the input file when the decoder has to hold it, but not your buffers</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The estimate is fitted to the wasm backend. Over 168 jobs, it was never under the measured peak, and at most 40 MB over it.</p>
 <h2 id="color-and-metadata" tabindex="-1"><a class="header-anchor" href="#color-and-metadata">Color and metadata</a></h2>
 <p><code>strip: 'all'</code> removes EXIF, XMP, IPTC and the color profile. Colors are not converted, so a wide gamut picture looks different without its profile. Use <code>strip: 'metadata'</code> to keep the profile, or <code>none</code> to keep the rest too. CMYK input is converted to sRGB. JPEG output puts transparency on white. EXIF orientation is applied to the pixels of still images.</p>
 <h2 id="errors" tabindex="-1"><a class="header-anchor" href="#errors">Errors</a></h2>
