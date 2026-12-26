@@ -142,7 +142,7 @@
     </div>
   </header>
   <div class="prose">
-    <p>chopkit covers the part of sharp that makes web pictures from uploaded ones: read, orient, crop, resize, pad, convert colors and encode. It is not a general image processing library, and libvips is one.</p>
+    <p>chopkit covers the part of sharp that makes web pictures from uploaded ones: read, orient, rotate, crop, resize, pad, convert colors and encode. It is not a general image processing library, and libvips is one.</p>
 <p>Compared with sharp 0.35.5 (libvips 8.18.7). The behavior below is from running both on the same inputs:</p>
 <div class="code"><pre class="language-bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> run harness -- harness/compat.ts</code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -283,9 +283,14 @@
 <td>It can't be turned off</td>
 </tr>
 <tr>
-<td><code>rotate</code> by an angle, <code>flip</code>, <code>flop</code>, <code>affine</code></td>
+<td><code>rotate</code>, <code>flip</code>, <code>flop</code></td>
+<td>Partly</td>
+<td>0, 90, 180 and 270 degrees. The pixels match sharp's for every EXIF orientation</td>
+</tr>
+<tr>
+<td><code>affine</code>, <code>rotate</code> by another angle</td>
 <td>No</td>
-<td>Only the EXIF orientation is applied</td>
+<td></td>
 </tr>
 <tr>
 <td><code>trim</code></td>
@@ -299,8 +304,8 @@
 </tr>
 <tr>
 <td><code>flatten</code></td>
-<td>Partly</td>
-<td>JPEG is flattened onto white. No other color, and no flattening of other formats</td>
+<td>Yes</td>
+<td>A color for any output format. JPEG uses white without it</td>
 </tr>
 <tr>
 <td><code>blur</code>, <code>sharpen</code>, <code>median</code>, <code>dilate</code>, <code>erode</code>, <code>convolve</code>, <code>clahe</code></td>
@@ -526,12 +531,12 @@
 <tr>
 <td>Geometry</td>
 <td><code>extract_area</code>, <code>embed</code>, <code>smartcrop</code>, <code>rot</code>, <code>flip</code>, <code>insert</code>, <code>arrayjoin</code></td>
-<td>Crop, pad, attention crop, EXIF rotation</td>
+<td>Crop, pad, attention crop, flips and quarter turns</td>
 </tr>
 <tr>
 <td>Color</td>
 <td><code>colourspace</code>, <code>icc_transform</code>, <code>dE00</code>, <code>falsecolour</code>, <code>flatten</code>, <code>premultiply</code></td>
-<td>Conversion to sRGB, flattening to white</td>
+<td>Conversion to sRGB, flattening</td>
 </tr>
 <tr>
 <td>Convolution</td>

@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1f2628" media="(prefers-color-scheme: dark)">
   <title>Resize and crop images – chopkit | WP Elevator Docs</title>
-  <meta name="description" content="Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.">
+  <meta name="description" content="Recipes for resize, crop, padding, rotation, transparency, smaller files and placeholders with chopkit.">
   <link rel="canonical" href="https://wpelevator.github.io/docs/js/chopkit/latest/resize-and-crop.html">
   <link rel="alternate" type="text/markdown" href="https://wpelevator.github.io/docs/markdown/js/chopkit/latest/resize-and-crop.md">
   <meta property="og:site_name" content="WP Elevator Docs">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Resize and crop images – chopkit">
-  <meta property="og:description" content="Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.">
+  <meta property="og:description" content="Recipes for resize, crop, padding, rotation, transparency, smaller files and placeholders with chopkit.">
   <meta property="og:url" content="https://wpelevator.github.io/docs/js/chopkit/latest/resize-and-crop.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@konstruktors">
@@ -45,7 +45,7 @@
       "@type": "TechArticle",
       "@id": "https://wpelevator.github.io/docs/js/chopkit/latest/resize-and-crop.html#article",
       "headline": "Resize and crop images",
-      "description": "Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.",
+      "description": "Recipes for resize, crop, padding, rotation, transparency, smaller files and placeholders with chopkit.",
       "url": "https://wpelevator.github.io/docs/js/chopkit/latest/resize-and-crop.html",
       "mainEntityOfPage": "https://wpelevator.github.io/docs/js/chopkit/latest/resize-and-crop.html",
       "inLanguage": "en",
@@ -135,14 +135,14 @@
 </nav>
 <article data-pagefind-body>
   <header class="page-head">
-    <h1>Resize and crop images</h1><p class="lede">Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.</p>
+    <h1>Resize and crop images</h1><p class="lede">Recipes for resize, crop, padding, rotation, transparency, smaller files and placeholders with chopkit.</p>
     <div class="actions" data-pagefind-ignore>
       <button type="button" data-copy-markdown="/docs/markdown/js/chopkit/latest/resize-and-crop.md">Copy as Markdown</button>
       <a href="/docs/markdown/js/chopkit/latest/resize-and-crop.md">Open as Markdown</a>
     </div>
   </header>
   <div class="prose">
-    <p>Every change is a key of the job. Operations apply in this order, on the picture as displayed, with EXIF orientation already applied: <code>crop</code>, <code>resize</code>, <code>pad</code>.</p>
+    <p>Every change is a key of the job. Operations apply in this order, on the picture as displayed, starting from the picture with its EXIF orientation applied: <code>flip</code> and <code>flop</code>, <code>rotate</code>, <code>crop</code>, <code>resize</code>, <code>pad</code>. <code>crop</code> and <code>resize</code> count in the turned picture.</p>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token keyword">const</span> <span class="token punctuation">{</span> data<span class="token punctuation">,</span> width<span class="token punctuation">,</span> height <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">render</span><span class="token punctuation">(</span> input<span class="token punctuation">,</span> <span class="token punctuation">{</span>
 	<span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span>
 	<span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">fit</span><span class="token operator">:</span> <span class="token string">'cover'</span><span class="token punctuation">,</span> <span class="token literal-property property">gravity</span><span class="token operator">:</span> <span class="token string">'attention'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
@@ -200,6 +200,14 @@
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'png'</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">200</span> <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token literal-property property">pad</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">320</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">320</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'ffffff'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p><code>color</code> is six hexadecimal digits, without <code>#</code>.</p>
+<h3 id="turn-or-mirror" tabindex="-1"><a class="header-anchor" href="#turn-or-mirror">Turn or mirror</a></h3>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'jpeg'</span><span class="token punctuation">,</span> <span class="token literal-property property">rotate</span><span class="token operator">:</span> <span class="token number">90</span><span class="token punctuation">,</span> <span class="token literal-property property">resize</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">width</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token literal-property property">height</span><span class="token operator">:</span> <span class="token number">300</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>rotate</code> turns clockwise by 90, 180 or 270 degrees. <code>flip: true</code> mirrors top to bottom and <code>flop: true</code> left to right, both before the rotation, as in sharp. Other angles are not supported.</p>
+<h3 id="replace-transparency" tabindex="-1"><a class="header-anchor" href="#replace-transparency">Replace transparency</a></h3>
+<div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'png'</span><span class="token punctuation">,</span> <span class="token literal-property property">flatten</span><span class="token operator">:</span> <span class="token string">'222222'</span> <span class="token punctuation">}</span></code></pre>
+<button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p><code>flatten</code> puts transparent pixels onto a color and writes no alpha channel. JPEG has no alpha, so it uses white unless you set a color.</p>
 <h3 id="make-a-smaller-file" tabindex="-1"><a class="header-anchor" href="#make-a-smaller-file">Make a smaller file</a></h3>
 <div class="code"><pre class="language-js" tabindex="0"><code class="language-js"><span class="token punctuation">{</span> <span class="token literal-property property">format</span><span class="token operator">:</span> <span class="token string">'png'</span><span class="token punctuation">,</span> <span class="token literal-property property">palette</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span></code></pre>
 <button class="copy-code" type="button" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="icon-failed" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -210,7 +218,7 @@
 <p>For the test photo, <code>width</code> and <code>height</code> are 100 and 67, and <code>data</code> holds 26800 bytes of sRGB RGBA pixels, which is what a ThumbHash is made from. <code>format</code> is required and does not change the pixels.</p>
 <p>Leave <code>resize</code> and <code>pad</code> out unless the placeholder has to show what they do. The picture is then scaled once, and a JPEG is decoded at a reduced size: one of 99 megapixels takes 10 MB in <code>chopkit/wasm</code>, the 8 MB file included.</p>
 <h3 id="keep-an-animation" tabindex="-1"><a class="header-anchor" href="#keep-an-animation">Keep an animation</a></h3>
-<p><code>animated: true</code> keeps every frame for GIF and WebP output. Crop and resize apply to each frame. <code>pad</code> and EXIF orientation do not, and <code>attention</code> falls back to <code>center</code>.</p>
+<p><code>animated: true</code> keeps every frame for GIF and WebP output. <code>flip</code>, <code>flop</code>, <code>rotate</code>, <code>crop</code>, <code>resize</code> and <code>flatten</code> apply to each frame. <code>pad</code> and EXIF orientation do not, and <code>attention</code> falls back to <code>center</code>.</p>
 <h2 id="next-steps" tabindex="-1"><a class="header-anchor" href="#next-steps">Next steps</a></h2>
 <p><a href="library.html">Library reference</a></p>
 

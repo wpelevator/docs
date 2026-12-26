@@ -2,7 +2,7 @@
 
 What chopkit covers of sharp and libvips, and where the same request gives a different result.
 
-chopkit covers the part of sharp that makes web pictures from uploaded ones: read, orient, crop, resize, pad, convert colors and encode. It is not a general image processing library, and libvips is one.
+chopkit covers the part of sharp that makes web pictures from uploaded ones: read, orient, rotate, crop, resize, pad, convert colors and encode. It is not a general image processing library, and libvips is one.
 
 Compared with sharp 0.35.5 (libvips 8.18.7). The behavior below is from running both on the same inputs:
 
@@ -40,10 +40,11 @@ libvips also has CSV, matrix, MATLAB, NIfTI, PPM, QOI, Radiance, UltraHDR, camer
 | `extract` | Partly | `crop`, only before the resize |
 | `extend` | Partly | `pad` centers the picture on a canvas. No separate sides, and no copying or mirroring of edges |
 | `autoOrient` | Always on | It can't be turned off |
-| `rotate` by an angle, `flip`, `flop`, `affine` | No | Only the EXIF orientation is applied |
+| `rotate`, `flip`, `flop` | Partly | 0, 90, 180 and 270 degrees. The pixels match sharp's for every EXIF orientation |
+| `affine`, `rotate` by another angle | No | |
 | `trim` | No | |
 | `composite` | No | No watermarks or overlays |
-| `flatten` | Partly | JPEG is flattened onto white. No other color, and no flattening of other formats |
+| `flatten` | Yes | A color for any output format. JPEG uses white without it |
 | `blur`, `sharpen`, `median`, `dilate`, `erode`, `convolve`, `clahe` | No | |
 | `modulate`, `tint`, `greyscale`, `negate`, `normalise`, `gamma`, `linear`, `recomb`, `threshold`, `boolean` | No | |
 | `ensureAlpha`, `removeAlpha`, `extractChannel`, `joinChannel`, `bandbool`, `unflatten` | No | |
@@ -104,8 +105,8 @@ libvips has around 300 operations. Outside loading and saving:
 | Group | Examples | chopkit |
 |---|---|---|
 | Resample | `resize`, `thumbnail`, `reduce`, `shrink`, `affine`, `similarity`, `mapim` | Resize and thumbnail only |
-| Geometry | `extract_area`, `embed`, `smartcrop`, `rot`, `flip`, `insert`, `arrayjoin` | Crop, pad, attention crop, EXIF rotation |
-| Color | `colourspace`, `icc_transform`, `dE00`, `falsecolour`, `flatten`, `premultiply` | Conversion to sRGB, flattening to white |
+| Geometry | `extract_area`, `embed`, `smartcrop`, `rot`, `flip`, `insert`, `arrayjoin` | Crop, pad, attention crop, flips and quarter turns |
+| Color | `colourspace`, `icc_transform`, `dE00`, `falsecolour`, `flatten`, `premultiply` | Conversion to sRGB, flattening |
 | Convolution | `gaussblur`, `sharpen`, `sobel`, `canny`, `conv` | None |
 | Arithmetic and boolean | `add`, `linear`, `math`, `relational`, `ifthenelse` | None |
 | Histogram and statistics | `stats`, `hist_find`, `hist_equal`, `maplut` | None |

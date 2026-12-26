@@ -1,8 +1,8 @@
 # Resize and crop images
 
-Recipes for stretch, cover, crop, padding, smaller files and placeholders with chopkit.
+Recipes for resize, crop, padding, rotation, transparency, smaller files and placeholders with chopkit.
 
-Every change is a key of the job. Operations apply in this order, on the picture as displayed, with EXIF orientation already applied: `crop`, `resize`, `pad`.
+Every change is a key of the job. Operations apply in this order, on the picture as displayed, starting from the picture with its EXIF orientation applied: `flip` and `flop`, `rotate`, `crop`, `resize`, `pad`. `crop` and `resize` count in the turned picture.
 
 ```js
 const { data, width, height } = await render( input, {
@@ -57,6 +57,22 @@ A small region of a large JPEG takes less time than the whole picture, since onl
 
 `color` is six hexadecimal digits, without `#`.
 
+### Turn or mirror
+
+```js
+{ format: 'jpeg', rotate: 90, resize: { width: 300, height: 300 } }
+```
+
+`rotate` turns clockwise by 90, 180 or 270 degrees. `flip: true` mirrors top to bottom and `flop: true` left to right, both before the rotation, as in sharp. Other angles are not supported.
+
+### Replace transparency
+
+```js
+{ format: 'png', flatten: '222222' }
+```
+
+`flatten` puts transparent pixels onto a color and writes no alpha channel. JPEG has no alpha, so it uses white unless you set a color.
+
 ### Make a smaller file
 
 ```js
@@ -77,7 +93,7 @@ Leave `resize` and `pad` out unless the placeholder has to show what they do. Th
 
 ### Keep an animation
 
-`animated: true` keeps every frame for GIF and WebP output. Crop and resize apply to each frame. `pad` and EXIF orientation do not, and `attention` falls back to `center`.
+`animated: true` keeps every frame for GIF and WebP output. `flip`, `flop`, `rotate`, `crop`, `resize` and `flatten` apply to each frame. `pad` and EXIF orientation do not, and `attention` falls back to `center`.
 
 ## Next steps
 

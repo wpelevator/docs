@@ -23,9 +23,12 @@ import { inspect, plan, render, renderAll, thumbnail, ChopkitError } from '@wpel
 | Key | Values | Default |
 |---|---|---|
 | `format` | `jpeg`, `png`, `gif`, `webp`, `avif`, or `raw` for RGBA pixels | required |
+| `flip`, `flop` | mirror top to bottom, and left to right | `false` |
+| `rotate` | 0, 90, 180 or 270 degrees clockwise. See [Turn or mirror](resize-and-crop.md#turn-or-mirror) | 0 |
 | `crop` | `{ left, top, width, height }` | none |
 | `resize` | `{ width, height, fit, gravity, enlarge, background }`. One side can be left out, except with `cover` and `contain`. See [Resize and crop images](resize-and-crop.md) | none |
 | `pad` | `{ width, height, color }` | none |
+| `flatten` | color to put transparency onto, six hexadecimal digits | none, and white for JPEG |
 | `quality` | 1 to 100. Larger values become 100 and 0 becomes 1 | 80 |
 | `speed` | AVIF only, 0 (smallest files) to 3 | 2 |
 | `chromaSubsampling` | AVIF only, `4:4:4` or `4:2:0`. See [AVIF color resolution](#avif-color-resolution) | `4:4:4` |

@@ -17,6 +17,8 @@ await sharp( input ).rotate().resize( 300, 300, { fit: 'cover' } ).jpeg( { quali
 | `metadata()` | `inspect( input )` |
 | `resize( w, h, { fit: 'fill' } )` | `resize: { width, height }` |
 | `resize( w, h, { fit, position, withoutEnlargement, background } )` | `resize: { width, height, fit, gravity, enlarge, background }`. The default `fit` is `inside`, not `cover` |
+| `rotate( 90 )`, `flip()`, `flop()` | `rotate`, `flip`, `flop`. Only 0, 90, 180 and 270 degrees |
+| `flatten( { background: '#222222' } )` | `flatten: '222222'` |
 | `extract( region )` | `crop` |
 | `extend()` | `pad`, which centers the picture on a canvas of a given size |
 | `jpeg( { quality, progressive } )` | `format: 'jpeg'`, `quality`, `progressive` |
