@@ -105,13 +105,13 @@ Up to 8 MB of output is held back, so damage anywhere in the input still gets an
 | PNG, not interlaced | Row by row. 12000x8000 uses under 7 MB of wasm memory |
 | JPEG, sequential Huffman (the common baseline file) | Row by row, decoded at 1/2, 1/4 or 1/8 size when the result is small enough |
 | GIF, not interlaced | Row by row |
-| JPEG, progressive, CMYK or several scans | The whole file, then the whole picture or its coefficients. Up to about 110 MB |
+| JPEG, progressive, CMYK or several scans | The whole file, then the whole picture or its coefficients. Up to about 115 MB |
 | PNG and GIF, interlaced | The whole picture |
 | WebP | The whole file and the whole picture. Up to about 76 MB |
 
 | Output | Memory |
 |---|---|
-| PNG | Row by row |
+| PNG | About 256 KB of rows at a time, or up to 1 MB for a very wide result |
 | JPEG | Row by row above 8 megapixels. Below that the coefficients are kept to fit the Huffman tables |
 | AVIF | One 64 line row of blocks of input plus the compressed output, sent at the end |
 | GIF, WebP | The whole picture, at most 4 megapixels. Lossless WebP takes the most, about 100 MB of wasm memory at that size |

@@ -186,6 +186,11 @@
 <td>Convert it first</td>
 </tr>
 <tr>
+<td><code>unsupported AVIF: a grid of this many tiles smaller than 64x64</code></td>
+<td>An AVIF put together from more than 64 tiles that are under 64 pixels wide or high, which the format does not allow</td>
+<td>Write it again with tiles of 64x64 or more, or as one picture</td>
+</tr>
+<tr>
 <td><code>damaged input: PNG ends early</code> (or <code>JPEG ends early</code>)</td>
 <td>The file is cut short</td>
 <td>Fetch the whole file</td>

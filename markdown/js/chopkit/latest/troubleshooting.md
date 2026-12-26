@@ -16,6 +16,7 @@ invalid request: job: unknown field `qualty`, expected one of `format`, `crop`, 
 | `invalid request: resize to nothing` | A side of `resize` is 0 | Give both sides |
 | `invalid request: color must be six hexadecimal digits` | A color name or `#` in `pad.color` | Write `ffffff` |
 | `unsupported input: not a supported image` | Not JPEG, PNG, GIF, WebP or AVIF | Convert it first |
+| `unsupported AVIF: a grid of this many tiles smaller than 64x64` | An AVIF put together from more than 64 tiles that are under 64 pixels wide or high, which the format does not allow | Write it again with tiles of 64x64 or more, or as one picture |
 | `damaged input: PNG ends early` (or `JPEG ends early`) | The file is cut short | Fetch the whole file |
 | `damaged input: input is too short to be an image` | The Worker got a few bytes only, or an empty upload. The library answers `unsupported input` | Check what you send |
 | `not a JPEG, PNG, GIF, WebP or AVIF image` | The same as `not a supported image` | Convert it first |

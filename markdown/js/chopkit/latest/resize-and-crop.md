@@ -47,6 +47,8 @@ const job = { format: 'jpeg', resize: { width: 400, height: Math.round( ( h * 40
 
 The region must be inside the picture.
 
+A small region of a large JPEG takes less time than the whole picture, since only the pixels of the region are computed. The whole file is still read, so damage outside the region is an error too. CMYK files are decoded whole, and so is a file when another of the `outputs` uses all of the picture.
+
 ### Center on a canvas
 
 ```js
@@ -70,6 +72,8 @@ const { data, width, height } = await thumbnail( input, { format: 'png' }, 100 )
 ```
 
 For the test photo, `width` and `height` are 100 and 67, and `data` holds 26800 bytes of sRGB RGBA pixels, which is what a ThumbHash is made from. `format` is required and does not change the pixels.
+
+Leave `resize` and `pad` out unless the placeholder has to show what they do. The picture is then scaled once, and a JPEG is decoded at a reduced size: one of 99 megapixels takes 10 MB in `chopkit/wasm`, the 8 MB file included.
 
 ### Keep an animation
 
